@@ -9,7 +9,6 @@
     font-family: "Figtree", sans-serif;
 }
 
-
 /* KATALOG TOOLBAR */
 .member-katalog-toolbar {
     position: relative;
@@ -58,7 +57,6 @@
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
 }
-
 
 /* FILTER KATALOG */
 .member-katalog-filter {
@@ -170,7 +168,6 @@
     border-radius: 10px;
 }
 
-
 /* CARD KATALOG */
 .member-katalog-card {
     width: 100%;
@@ -181,14 +178,12 @@
     box-shadow: 0 4px 14px rgba(46, 78, 102, 0.05);
 }
 
-
 /* GRID KATALOG */
 .member-katalog-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(150px, 1fr));
     gap: 18px;
 }
-
 
 /* ITEM KATALOG */
 .member-katalog-item {
@@ -209,7 +204,6 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 13px rgba(47, 83, 107, 0.12);
 }
-
 
 /* COVER KATALOG */
 .member-katalog-cover {
@@ -236,7 +230,6 @@
     color: #45a0e2;
     font-size: 28px;
 }
-
 
 /* CONTENT KATALOG */
 .member-katalog-content {
@@ -266,7 +259,6 @@
     white-space: nowrap;
 }
 
-
 /* STOK KATALOG */
 .member-katalog-stock {
     display: flex;
@@ -286,7 +278,6 @@
     font-size: 12px;
     font-weight: 700;
 }
-
 
 /* FOOTER KATALOG */
 .member-katalog-footer {
@@ -325,7 +316,6 @@
     color: #e34b54;
 }
 
-
 /* EMPTY KATALOG */
 .member-katalog-empty {
     min-height: 240px;
@@ -338,7 +328,6 @@
 .member-katalog-empty.show {
     display: flex;
 }
-
 
 /* PAGINATION KATALOG */
 .member-katalog-pagination {
@@ -378,7 +367,6 @@
 .member-katalog-pagination button:disabled {
     color: #b5c1ca;
 }
-
 
 /* DETAIL BUKU MEMBER */
 .member-book-detail-card {
@@ -486,7 +474,6 @@
     color: #329ce8;
 }
 
-
 /* STOK DETAIL */
 .member-book-stock {
     display: flex;
@@ -521,7 +508,6 @@
     background: #ffd9dd;
     color: #e34b54;
 }
-
 
 /* STATUS DETAIL */
 .member-book-detail-bottom {
@@ -594,8 +580,7 @@
     line-height: 1.45;
 }
 
-
-/* ACTION DETAIL */
+/* ACTION DETAIL - KODE ASLI */
 .member-book-action {
     display: flex;
     align-items: flex-end;
@@ -633,7 +618,7 @@
     transform: none;
 }
 
-/* ACTION DETAIL */
+/* ACTION DETAIL - LANJUTAN CSS ASLI */
 .member-book-action {
     display: flex;
     align-items: flex-end;
@@ -670,7 +655,6 @@
     cursor: default;
     transform: none;
 }
-
 
 /* FORM PENGAJUAN */
 .member-detail-card {
@@ -760,7 +744,6 @@
     font-size: 11px;
 }
 
-
 /* ACTION FORM */
 .member-detail-actions {
     width: 100%;
@@ -815,6 +798,162 @@
     transform: none;
 }
 
+/* JUMLAH BUKU - FITUR BARU */
+.member-detail-page .member-jumlah-row {
+    align-items: center;
+}
+
+.member-detail-page .member-jumlah-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.member-detail-page .member-jumlah-control {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    overflow: hidden;
+    border: 1px solid #55a8e7;
+    border-radius: 6px;
+    background: #f2f8fd;
+}
+
+.member-detail-page .member-jumlah-btn {
+    width: 46px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #3da1ed;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.member-detail-page .member-jumlah-btn:hover:not(:disabled) {
+    background: #dcefff;
+}
+
+.member-detail-page .member-jumlah-btn:disabled {
+    color: #aecce0;
+    cursor: not-allowed;
+}
+
+.member-detail-page .member-jumlah-control input {
+    width: 66px;
+    height: 44px;
+    padding: 0 5px;
+    border: none;
+    border-left: 1px solid #b7dff7;
+    border-right: 1px solid #b7dff7;
+    outline: none;
+    background: #ffffff;
+    color: #3da1ed;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.member-detail-page .member-jumlah-control input:focus {
+    background: #ffffff;
+    outline: none;
+}
+
+.member-detail-page .member-jumlah-control input::-webkit-inner-spin-button,
+.member-detail-page .member-jumlah-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.member-detail-page .member-jumlah-hint {
+    color: #72a8ca;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.member-detail-page .member-jumlah-hint.error {
+    color: #dc5058;
+}
+
+/* TOMBOL TAMBAH KE KERANJANG - FITUR BARU */
+.member-detail-page .member-konfirmasi-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.member-detail-page .member-detail-cart {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: 1px solid #5aa9e6;
+    border-radius: 6px;
+    background: #edf7fe;
+    color: #3da1ed;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.member-detail-page .member-detail-cart i {
+    font-size: 17px;
+}
+
+.member-detail-page .member-detail-cart:hover:not(:disabled) {
+    background: #dcefff;
+    border-color: #329ce9;
+    color: #258fdd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(50, 156, 233, 0.10);
+}
+
+.member-detail-page .member-detail-cart:active {
+    transform: translateY(0);
+}
+
+.member-detail-page .member-detail-cart:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.member-detail-page .member-konfirmasi-stok-habis {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: 14px 0 0;
+    color: #dc5058;
+    font-size: 13px;
+}
+
+.member-detail-page .member-konfirmasi-stok-habis i {
+    font-size: 15px;
+}
 
 /* RESPONSIVE KATALOG */
 @media (max-width: 1200px) {
@@ -891,7 +1030,6 @@
         font-size: 10px;
     }
 }
-
 
 /* RESPONSIVE DETAIL BUKU */
 @media (max-width: 1000px) {
@@ -1199,5 +1337,41 @@
 
     .member-detail-field small {
         font-size: 10px;
+    }
+}
+
+/* RESPONSIVE JUMLAH BUKU DAN TOMBOL KERANJANG */
+@media (max-width: 700px) {
+    .member-detail-page .member-jumlah-container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .member-detail-page .member-konfirmasi-actions {
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .member-detail-page .member-detail-cart {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 500px) {
+    .member-detail-page .member-konfirmasi-actions {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .member-detail-page .member-konfirmasi-actions > a,
+    .member-detail-page .member-konfirmasi-actions > button {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .member-detail-page .member-konfirmasi-stok-habis {
+        justify-content: flex-start;
     }
 }

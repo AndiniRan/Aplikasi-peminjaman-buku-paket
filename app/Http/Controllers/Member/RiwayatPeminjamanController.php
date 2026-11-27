@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
-use App\Models\Transaksi;
+use App\Models\Peminjaman;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,10 +11,11 @@ class RiwayatPeminjamanController extends Controller
 {
     public function index(Request $request)
     {
-        $riwayat = Transaksi::with([
+        $riwayat = Peminjaman::with([
             'user',
-            'buku.kategori',
             'pengajuan',
+            'detailPeminjaman.buku.kategori',
+            'pengembalian.detailPengembalian',
         ])
             ->where('user_id', Auth::id())
             ->orderByDesc('tanggal_pinjam')

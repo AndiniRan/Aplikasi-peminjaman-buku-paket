@@ -1,8 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
-
-    /* DROPDOWN */
-    const dropdowns =
-        document.querySelectorAll('[data-dropdown]');
+    /*
+    |--------------------------------------------------------------------------
+    | DROPDOWN
+    |--------------------------------------------------------------------------
+    */
+    const dropdowns = document.querySelectorAll('[data-dropdown]');
 
     function closeDropdowns(except = null) {
         dropdowns.forEach(function (dropdown) {
@@ -13,8 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     dropdowns.forEach(function (dropdown) {
-        const button =
-            dropdown.querySelector('[data-dropdown-button]');
+        const button = dropdown.querySelector('[data-dropdown-button]');
 
         if (!button) return;
 
@@ -22,8 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             event.stopPropagation();
 
-            const isOpen =
-                dropdown.classList.contains('open');
+            const isOpen = dropdown.classList.contains('open');
 
             closeDropdowns();
 
@@ -37,24 +37,17 @@ document.addEventListener('DOMContentLoaded', function () {
         closeDropdowns();
     });
 
-    /* TABLE */
-    const table =
-        document.getElementById('transaksiTable');
-
-    const searchInput =
-        document.getElementById('transaksiSearch');
-
-    const infoText =
-        document.getElementById('transaksiInfo');
-
-    const pagination =
-        document.getElementById('transaksiPagination');
-
-    const searchEmpty =
-        document.getElementById('transaksiSearchEmpty');
-
-    const refreshButton =
-        document.getElementById('transaksiRefresh');
+    /*
+    |--------------------------------------------------------------------------
+    | TABLE
+    |--------------------------------------------------------------------------
+    */
+    const table = document.getElementById('transaksiTable');
+    const searchInput = document.getElementById('transaksiSearch');
+    const infoText = document.getElementById('transaksiInfo');
+    const pagination = document.getElementById('transaksiPagination');
+    const searchEmpty = document.getElementById('transaksiSearchEmpty');
+    const refreshButton = document.getElementById('transaksiRefresh');
 
     let entriesPerPage = 10;
     let currentPage = 1;
@@ -65,57 +58,36 @@ document.addEventListener('DOMContentLoaded', function () {
             return [];
         }
 
-        return Array.from(
-            table.querySelectorAll('[data-transaksi-row]')
-        );
+        return Array.from(table.querySelectorAll('[data-transaksi-row]'));
     }
 
     function getFilteredRows() {
-        const keyword =
-            searchInput
-                ? searchInput.value
-                    .trim()
-                    .toLowerCase()
-                : '';
+        const keyword = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
         return getRows().filter(function (row) {
-            const text =
-                row.textContent.toLowerCase();
+            // Search tetap dapat menemukan semua judul buku,
+            // termasuk judul yang tidak ditampilkan di tabel.
+            const text = (row.dataset.search || row.textContent).toLowerCase();
+            const status = row.dataset.status || '';
 
-            const status =
-                row.dataset.status || '';
-
-            const matchSearch =
-                keyword === '' ||
-                text.includes(keyword);
-
-            const matchStatus =
-                selectedStatus === '' ||
-                status === selectedStatus;
+            const matchSearch = keyword === '' || text.includes(keyword);
+            const matchStatus = selectedStatus === '' || status === selectedStatus;
 
             return matchSearch && matchStatus;
         });
     }
 
-    function createPageButton(
-        text,
-        page,
-        active = false,
-        disabled = false
-    ) {
-        const button =
-            document.createElement('button');
+    function createPageButton(text, page, active = false, disabled = false) {
+        const button = document.createElement('button');
 
         button.type = 'button';
         button.className = 'transaksi-page-btn';
         button.disabled = disabled;
 
         if (text === 'prev') {
-            button.innerHTML =
-                '<i class="bi bi-chevron-left"></i>';
+            button.innerHTML = '<i class="bi bi-chevron-left"></i>';
         } else if (text === 'next') {
-            button.innerHTML =
-                '<i class="bi bi-chevron-right"></i>';
+            button.innerHTML = '<i class="bi bi-chevron-right"></i>';
         } else {
             button.textContent = text;
         }
@@ -125,13 +97,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if (!disabled && page !== null) {
-            button.addEventListener(
-                'click',
-                function () {
-                    currentPage = page;
-                    renderTable();
-                }
-            );
+            button.addEventListener('click', function () {
+                currentPage = page;
+                renderTable();
+            });
         }
 
         return button;
@@ -146,57 +115,25 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        pagination.appendChild(
-            createPageButton(
-                'prev',
-                currentPage - 1,
-                false,
-                currentPage === 1
-            )
-        );
+        pagination.appendChild(createPageButton('prev', currentPage - 1, false, currentPage === 1));
 
         const maxVisiblePages = 5;
 
-        let startPage =
-            Math.max(
-                1,
-                currentPage - 2
-            );
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
-        let endPage =
-            Math.min(
-                totalPages,
-                startPage + maxVisiblePages - 1
-            );
-
-        if (
-            endPage - startPage + 1 <
-            maxVisiblePages
-        ) {
-            startPage =
-                Math.max(
-                    1,
-                    endPage - maxVisiblePages + 1
-                );
+        if (endPage - startPage + 1 < maxVisiblePages) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
         }
 
         if (startPage > 1) {
-            pagination.appendChild(
-                createPageButton(
-                    '1',
-                    1,
-                    currentPage === 1
-                )
-            );
+            pagination.appendChild(createPageButton('1', 1, currentPage === 1));
 
             if (startPage > 2) {
-                const dots =
-                    document.createElement('button');
+                const dots = document.createElement('button');
 
                 dots.type = 'button';
-                dots.className =
-                    'transaksi-page-btn';
-
+                dots.className = 'transaksi-page-btn';
                 dots.textContent = '...';
                 dots.disabled = true;
 
@@ -204,65 +141,34 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        for (
-            let page = startPage;
-            page <= endPage;
-            page++
-        ) {
-            pagination.appendChild(
-                createPageButton(
-                    String(page),
-                    page,
-                    page === currentPage
-                )
-            );
+        for (let page = startPage; page <= endPage; page++) {
+            pagination.appendChild(createPageButton(String(page), page, page === currentPage));
         }
 
         if (endPage < totalPages) {
             if (endPage < totalPages - 1) {
-                const dots =
-                    document.createElement('button');
+                const dots = document.createElement('button');
 
                 dots.type = 'button';
-                dots.className =
-                    'transaksi-page-btn';
-
+                dots.className = 'transaksi-page-btn';
                 dots.textContent = '...';
                 dots.disabled = true;
 
                 pagination.appendChild(dots);
             }
 
-            pagination.appendChild(
-                createPageButton(
-                    String(totalPages),
-                    totalPages,
-                    currentPage === totalPages
-                )
-            );
+            pagination.appendChild(createPageButton(String(totalPages), totalPages, currentPage === totalPages));
         }
 
-        pagination.appendChild(
-            createPageButton(
-                'next',
-                currentPage + 1,
-                false,
-                currentPage === totalPages
-            )
-        );
+        pagination.appendChild(createPageButton('next', currentPage + 1, false, currentPage === totalPages));
     }
 
     function renderTable() {
         if (!table) return;
 
-        const allRows =
-            getRows();
-
-        const filteredRows =
-            getFilteredRows();
-
-        const totalItems =
-            filteredRows.length;
+        const allRows = getRows();
+        const filteredRows = getFilteredRows();
+        const totalItems = filteredRows.length;
 
         allRows.forEach(function (row) {
             row.style.display = 'none';
@@ -275,22 +181,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (totalItems === 0) {
             currentPage = 1;
 
-            const hasRealData =
-                allRows.length > 0;
+            const hasRealData = allRows.length > 0;
 
-            if (
-                searchEmpty &&
-                hasRealData
-            ) {
-                searchEmpty.style.display =
-                    'table-row';
+            if (searchEmpty && hasRealData) {
+                searchEmpty.style.display = 'table-row';
             }
 
             if (infoText) {
-                infoText.textContent =
-                    hasRealData
-                        ? 'Tidak ada transaksi ditemukan'
-                        : 'Belum ada data transaksi';
+                infoText.textContent = hasRealData ? 'Tidak ada transaksi ditemukan' : 'Belum ada data transaksi';
             }
 
             if (pagination) {
@@ -300,443 +198,384 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const totalPages =
-            Math.max(
-                1,
-                Math.ceil(
-                    totalItems /
-                    entriesPerPage
-                )
-            );
+        const totalPages = Math.max(1, Math.ceil(totalItems / entriesPerPage));
 
         if (currentPage > totalPages) {
             currentPage = totalPages;
         }
 
-        const startIndex =
-            (currentPage - 1) *
-            entriesPerPage;
+        const startIndex = (currentPage - 1) * entriesPerPage;
+        const endIndex = Math.min(startIndex + entriesPerPage, totalItems);
+        const visibleRows = filteredRows.slice(startIndex, endIndex);
 
-        const endIndex =
-            Math.min(
-                startIndex +
-                entriesPerPage,
-                totalItems
-            );
+        visibleRows.forEach(function (row, index) {
+            row.style.display = '';
 
-        const visibleRows =
-            filteredRows.slice(
-                startIndex,
-                endIndex
-            );
+            // Tetap kompatibel apabila ada kolom nomor
+            // pada halaman lain yang memakai class ini.
+            const number = row.querySelector('.transaksi-number');
 
-        visibleRows.forEach(
-            function (row, index) {
-                row.style.display = '';
-
-                const number =
-                    row.querySelector(
-                        '.transaksi-number'
-                    );
-
-                if (number) {
-                    number.textContent =
-                        startIndex +
-                        index +
-                        1;
-                }
+            if (number) {
+                number.textContent = startIndex + index + 1;
             }
-        );
+        });
 
         if (infoText) {
-            infoText.textContent =
-                `Menampilkan ${startIndex + 1} - ${endIndex} dari ${totalItems} transaksi`;
+            infoText.textContent = `Menampilkan ${startIndex + 1} - ${endIndex} dari ${totalItems} transaksi`;
         }
 
         renderPagination(totalPages);
     }
 
-    /* SEARCH */
-    searchInput?.addEventListener(
-        'input',
-        function () {
-            currentPage = 1;
-            renderTable();
-        }
-    );
+    /*
+    |--------------------------------------------------------------------------
+    | SEARCH
+    |--------------------------------------------------------------------------
+    */
+    searchInput?.addEventListener('input', function () {
+        currentPage = 1;
+        renderTable();
+    });
 
-    /* SHOW ENTRIES */
-    document.querySelectorAll('[data-entries]')
-        .forEach(function (option) {
-            option.addEventListener(
-                'click',
-                function (event) {
-                    event.preventDefault();
-                    event.stopPropagation();
+    /*
+    |--------------------------------------------------------------------------
+    | SHOW ENTRIES
+    |--------------------------------------------------------------------------
+    */
+    document.querySelectorAll('[data-entries]').forEach(function (option) {
+        option.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
 
-                    entriesPerPage =
-                        Number(
-                            option.dataset.entries
-                        ) || 10;
-
-                    currentPage = 1;
-
-                    document
-                        .querySelectorAll(
-                            '[data-entries]'
-                        )
-                        .forEach(
-                            function (item) {
-                                item.classList.remove(
-                                    'active'
-                                );
-                            }
-                        );
-
-                    option.classList.add(
-                        'active'
-                    );
-
-                    const text =
-                        document.querySelector(
-                            '[data-entries-text]'
-                        );
-
-                    if (text) {
-                        text.textContent =
-                            entriesPerPage;
-                    }
-
-                    closeDropdowns();
-                    renderTable();
-                }
-            );
-        });
-
-    /* STATUS FILTER */
-    document.querySelectorAll('[data-status]')
-        .forEach(function (option) {
-            option.addEventListener(
-                'click',
-                function (event) {
-                    event.preventDefault();
-                    event.stopPropagation();
-
-                    selectedStatus =
-                        option.dataset.status || '';
-
-                    currentPage = 1;
-
-                    document
-                        .querySelectorAll(
-                            '[data-status]'
-                        )
-                        .forEach(
-                            function (item) {
-                                item.classList.remove(
-                                    'active'
-                                );
-                            }
-                        );
-
-                    option.classList.add(
-                        'active'
-                    );
-
-                    const text =
-                        document.querySelector(
-                            '[data-status-text]'
-                        );
-
-                    if (text) {
-                        text.textContent =
-                            option.textContent.trim();
-                    }
-
-                    closeDropdowns();
-                    renderTable();
-                }
-            );
-        });
-
-    /* REFRESH */
-    refreshButton?.addEventListener(
-        'click',
-        function () {
-            selectedStatus = '';
-            entriesPerPage = 10;
+            entriesPerPage = Number(option.dataset.entries) || 10;
             currentPage = 1;
 
-            if (searchInput) {
-                searchInput.value = '';
-            }
+            document.querySelectorAll('[data-entries]').forEach(function (item) {
+                item.classList.remove('active');
+            });
 
-            document
-                .querySelectorAll(
-                    '[data-status]'
-                )
-                .forEach(
-                    function (item) {
-                        item.classList.remove(
-                            'active'
-                        );
-                    }
-                );
+            option.classList.add('active');
 
-            const allStatus =
-                document.querySelector(
-                    '[data-status=""]'
-                );
+            const text = document.querySelector('[data-entries-text]');
 
-            if (allStatus) {
-                allStatus.classList.add(
-                    'active'
-                );
-            }
-
-            const statusText =
-                document.querySelector(
-                    '[data-status-text]'
-                );
-
-            if (statusText) {
-                statusText.textContent =
-                    'Semua';
-            }
-
-            document
-                .querySelectorAll(
-                    '[data-entries]'
-                )
-                .forEach(
-                    function (item) {
-                        item.classList.remove(
-                            'active'
-                        );
-                    }
-                );
-
-            const defaultEntries =
-                document.querySelector(
-                    '[data-entries="10"]'
-                );
-
-            if (defaultEntries) {
-                defaultEntries.classList.add(
-                    'active'
-                );
-            }
-
-            const entriesText =
-                document.querySelector(
-                    '[data-entries-text]'
-                );
-
-            if (entriesText) {
-                entriesText.textContent =
-                    '10';
+            if (text) {
+                text.textContent = entriesPerPage;
             }
 
             closeDropdowns();
             renderTable();
+        });
+    });
 
-            const icon =
-                refreshButton.querySelector('i');
+    /*
+    |--------------------------------------------------------------------------
+    |  STATUS FILTER
+    |  KHUSUS TOMBOL DROPDOWN, BUKAN BARIS TABEL
+    |--------------------------------------------------------------------------
+    */
+    const statusOptions = document.querySelectorAll('.transaksi-dropdown-menu button[data-status]');
 
-            if (icon) {
-                icon.classList.remove(
-                    'refresh-spin'
-                );
+    statusOptions.forEach(function (option) {
+        option.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
 
-                void icon.offsetWidth;
+            selectedStatus = option.dataset.status || '';
+            currentPage = 1;
 
-                icon.classList.add(
-                    'refresh-spin'
-                );
+            statusOptions.forEach(function (item) {
+                item.classList.remove('active');
+            });
 
-                setTimeout(function () {
-                    icon.classList.remove(
-                        'refresh-spin'
-                    );
-                }, 450);
+            option.classList.add('active');
+
+            const text = document.querySelector('[data-status-text]');
+
+            if (text) {
+                text.textContent = option.textContent.trim();
             }
-        }
-    );
 
-    /* DETAIL MODAL */
-    const detailModal =
-        document.getElementById(
-            'transaksiDetailModal'
-        );
+            closeDropdowns();
+            renderTable();
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | REFRESH
+    |--------------------------------------------------------------------------
+    */
+    refreshButton?.addEventListener('click', function () {
+        selectedStatus = '';
+        entriesPerPage = 10;
+        currentPage = 1;
+
+        if (searchInput) {
+            searchInput.value = '';
+        }
+
+        statusOptions.forEach(function (item) {
+            item.classList.remove('active');
+        });
+
+        const allStatus = document.querySelector('.transaksi-dropdown-menu button[data-status=""]');
+
+        if (allStatus) {
+            allStatus.classList.add('active');
+        }
+
+        const statusText = document.querySelector('[data-status-text]');
+
+        if (statusText) {
+            statusText.textContent = 'Semua';
+        }
+
+        document.querySelectorAll('[data-entries]').forEach(function (item) {
+            item.classList.remove('active');
+        });
+
+        const defaultEntries = document.querySelector('[data-entries="10"]');
+
+        if (defaultEntries) {
+            defaultEntries.classList.add('active');
+        }
+
+        const entriesText = document.querySelector('[data-entries-text]');
+
+        if (entriesText) {
+            entriesText.textContent = '10';
+        }
+
+        closeDropdowns();
+        renderTable();
+
+        const icon = refreshButton.querySelector('i');
+
+        if (icon) {
+            icon.classList.remove('refresh-spin');
+
+            void icon.offsetWidth;
+
+            icon.classList.add('refresh-spin');
+
+            setTimeout(function () {
+                icon.classList.remove('refresh-spin');
+            }, 450);
+        }
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | DETAIL MODAL
+    |--------------------------------------------------------------------------
+    */
+    const detailModal = document.getElementById('transaksiDetailModal');
 
     function setDetail(id, value) {
-        const element =
-            document.getElementById(id);
+        const element = document.getElementById(id);
 
         if (!element) return;
 
-        element.textContent =
-            value &&
-            value.trim() !== ''
-                ? value
-                : '-';
+        element.textContent = value !== null && value !== undefined && String(value).trim() !== ''
+            ? value
+            : '-';
     }
 
-    document
-        .querySelectorAll('[data-detail]')
-        .forEach(function (button) {
-            button.addEventListener(
-                'click',
-                function () {
-                    if (!detailModal) {
-                        return;
-                    }
+    /*
+    |--------------------------------------------------------------------------
+    |  NAVIGASI BUKU PAKET
+    |  DIPINDAHKAN DARI BLADE KE FILE JS INI
+    |--------------------------------------------------------------------------
+    */
+    let activeBooks = [];
+    let activeIndex = 0;
 
-                    setDetail(
-                        'detailMember',
-                        button.dataset.member
-                    );
+    const navigation = detailModal?.querySelector('[data-book-navigation]');
+    const previous = detailModal?.querySelector('[data-book-prev]');
+    const next = detailModal?.querySelector('[data-book-next]');
+    const counter = detailModal?.querySelector('[data-book-counter]');
+    const quantity = detailModal?.querySelector('[data-book-quantity]');
+    const cover = detailModal?.querySelector('#detailSampul');
 
-                    setDetail(
-                        'detailKelas',
-                        button.dataset.kelas
-                    );
+    function setBookDetail(id, value) {
+        setDetail(id, value);
+    }
 
-                    setDetail(
-                        'detailBuku',
-                        button.dataset.buku
-                    );
+    function renderBook() {
+        const book = activeBooks[activeIndex];
 
-                    setDetail(
-                        'detailPenerbit',
-                        button.dataset.penerbit
-                    );
+        if (!book) {
+            setBookDetail('detailBuku', '-');
+            setBookDetail('detailPenerbit', '-');
+            setBookDetail('detailKategori', '-');
 
-                    setDetail(
-                        'detailKategori',
-                        button.dataset.kategori
-                    );
+            if (cover) {
+                cover.removeAttribute('src');
+                cover.style.visibility = 'hidden';
+            }
 
-                    setDetail(
-                        'detailPengajuan',
-                        button.dataset.pengajuan
-                    );
+            if (quantity) {
+                quantity.textContent = '';
+            }
 
-                    setDetail(
-                        'detailPinjam',
-                        button.dataset.pinjam
-                    );
+            if (navigation) {
+                navigation.style.display = 'none';
+            }
 
-                    setDetail(
-                        'detailJatuhTempo',
-                        button.dataset.jatuhTempo
-                    );
+            return;
+        }
 
-                    setDetail(
-                        'detailKembali',
-                        button.dataset.kembali
-                    );
+        setBookDetail('detailBuku', book.judul);
+        setBookDetail('detailPenerbit', book.penerbit);
+        setBookDetail('detailKategori', book.kategori);
 
-                    const sampul =
-                        document.getElementById(
-                            'detailSampul'
-                        );
+        if (cover) {
+            if (book.sampul) {
+                cover.style.visibility = 'visible';
+                cover.src = book.sampul;
+            } else {
+                cover.removeAttribute('src');
+                cover.style.visibility = 'hidden';
+            }
+        }
 
-                    if (sampul) {
-                        sampul.src =
-                            button.dataset.sampul ||
-                            '';
-                    }
+        if (quantity) {
+            quantity.textContent = 'Jumlah: ' + (Number(book.jumlah) || 1) + ' buku';
+        }
 
-                    const status =
-                        document.getElementById(
-                            'detailStatus'
-                        );
+        if (counter) {
+            counter.textContent = (activeIndex + 1) + ' / ' + activeBooks.length;
+        }
 
-                    if (status) {
-                        status.className =
-                            'transaksi-badge';
+        if (navigation) {
+            navigation.style.display = activeBooks.length > 1 ? 'flex' : 'none';
+        }
+    }
 
-                        if (
-                            button.dataset.status ===
-                            'dipinjam'
-                        ) {
-                            status.classList.add(
-                                'badge-dipinjam'
-                            );
+    function loadBooks(button) {
+        try {
+            activeBooks = JSON.parse(button.dataset.books || '[]');
 
-                            status.textContent =
-                                'Dipinjam';
+            if (!Array.isArray(activeBooks)) {
+                activeBooks = [];
+            }
+        } catch (error) {
+            activeBooks = [];
+        }
 
-                        } else if (
-                            button.dataset.status ===
-                            'terlambat'
-                        ) {
-                            status.classList.add(
-                                'badge-terlambat'
-                            );
-
-                            status.textContent =
-                                'Terlambat';
-
-                        } else {
-                            status.classList.add(
-                                'badge-selesai'
-                            );
-
-                            status.textContent =
-                                'Selesai';
-                        }
-                    }
-
-                    detailModal.classList.add(
-                        'open'
-                    );
-
-                    document.body.style.overflow =
-                        'hidden';
+        // Fallback untuk data peminjaman lama.
+        if (activeBooks.length === 0 && button.dataset.buku) {
+            activeBooks = [
+                {
+                    judul: button.dataset.buku,
+                    penerbit: button.dataset.penerbit || '-',
+                    kategori: button.dataset.kategori || '-',
+                    jumlah: 1,
+                    sampul: button.dataset.sampul || ''
                 }
-            );
-        });
+            ];
+        }
 
+        activeIndex = 0;
+
+        renderBook();
+    }
+
+    previous?.addEventListener('click', function () {
+        if (activeBooks.length < 2) {
+            return;
+        }
+
+        activeIndex = (activeIndex - 1 + activeBooks.length) % activeBooks.length;
+
+        renderBook();
+    });
+
+    next?.addEventListener('click', function () {
+        if (activeBooks.length < 2) {
+            return;
+        }
+
+        activeIndex = (activeIndex + 1) % activeBooks.length;
+
+        renderBook();
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | BUKA DETAIL MODAL
+    |--------------------------------------------------------------------------
+    */
+    document.querySelectorAll('[data-detail]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (!detailModal) {
+                return;
+            }
+
+            setDetail('detailMember', button.dataset.member);
+            setDetail('detailKelas', button.dataset.kelas);
+            setDetail('detailPengajuan', button.dataset.pengajuan);
+            setDetail('detailPinjam', button.dataset.pinjam);
+            setDetail('detailJatuhTempo', button.dataset.jatuhTempo);
+            setDetail('detailKembali', button.dataset.kembali);
+
+            const status = document.getElementById('detailStatus');
+
+            if (status) {
+                status.className = 'transaksi-badge';
+
+                if (button.dataset.status === 'dipinjam') {
+                    status.classList.add('badge-dipinjam');
+                    status.textContent = 'Dipinjam';
+                } else if (button.dataset.status === 'terlambat') {
+                    status.classList.add('badge-terlambat');
+                    status.textContent = 'Terlambat';
+                } else {
+                    status.classList.add('badge-selesai');
+                    status.textContent = 'Selesai';
+                }
+            }
+
+            // Data buku dan navigasinya diurus
+            // oleh fungsi yang sama.
+            loadBooks(button);
+
+            detailModal.classList.add('open');
+
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | TUTUP DETAIL MODAL
+    |--------------------------------------------------------------------------
+    */
     function closeDetailModal() {
         if (!detailModal) {
             return;
         }
 
-        detailModal.classList.remove(
-            'open'
-        );
+        detailModal.classList.remove('open');
 
-        document.body.style.overflow =
-            '';
+        document.body.style.overflow = '';
     }
 
-    document
-        .querySelectorAll(
-            '[data-modal-close]'
-        )
-        .forEach(function (button) {
-            button.addEventListener(
-                'click',
-                closeDetailModal
-            );
-        });
+    document.querySelectorAll('[data-modal-close]').forEach(function (button) {
+        button.addEventListener('click', closeDetailModal);
+    });
 
-    document.addEventListener(
-        'keydown',
-        function (event) {
-            if (
-                event.key === 'Escape' &&
-                detailModal?.classList.contains(
-                    'open'
-                )
-            ) {
-                closeDetailModal();
-            }
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && detailModal?.classList.contains('open')) {
+            closeDetailModal();
         }
-    );
+    });
 
+    /*
+    |--------------------------------------------------------------------------
+    | INITIAL TABLE
+    |--------------------------------------------------------------------------
+    */
     if (table) {
         renderTable();
     }

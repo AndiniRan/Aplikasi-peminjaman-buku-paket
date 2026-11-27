@@ -3,13 +3,14 @@
 @section('content')
 
 <x-guest-layout>
-    @vite(['resources/css/login.css'])
+    @vite(['resources/css/login.css', 'resources/js/login.js'])
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')"/>
+    <!-- SESSION STATUS -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <div class="login-page">
-        <!-- Login Container -->
+
+        <!-- LOGIN CONTAINER -->
         <main class="login-container">
             <div class="login-card">
                 <a href="/" class="login-back">
@@ -19,53 +20,40 @@
                 <div class="login-logo">
                     <img src="{{ asset('images/logo-login.png') }}" alt="Logo Perpustakaan">
                 </div>
-                
-                <h1>Login</h1>
 
+                <h1>Login</h1>
                 <p class="login-description">Masuk untuk akses layanan perpustakaan</p>
+
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
-                    <!-- NIS / Email -->
+
+                    <!-- NIS / EMAIL -->
                     <div class="login-input-group">
                         <span class="login-input-icon">
                             <i class="bi bi-person"></i>
                         </span>
 
-                        <x-text-input
-                            id="login"
-                            class="login-input"
-                            type="text"
-                            name="login"
-                            :value="old('login')"
-                            required
-                            autofocus
-                            autocomplete="username"
-                            placeholder="Masukan NIS atau Email"
-                        />
+                        <x-text-input id="login" class="login-input" type="text" name="login" :value="old('login')" required autofocus autocomplete="username" placeholder="Masukan NIS atau Email" />
                     </div>
 
-                    <x-input-error :messages="$errors->get('login')" class="login-error"/>
+                    <x-input-error :messages="$errors->get('login')" class="login-error" />
 
-                    <!-- Password -->
+                    <!-- PASSWORD -->
                     <div class="login-input-group">
                         <span class="login-input-icon">
-                            <i class="bi bi-lock"></i>
+                            <i class="bi bi-key"></i>
                         </span>
 
-                        <x-text-input
-                            id="password"
-                            class="login-input"
-                            type="password"
-                            name="password"
-                            required
-                            autocomplete="current-password"
-                            placeholder="Masukan Kata Sandi"
-                        />
+                        <x-text-input id="password" class="login-input login-password-input" type="password" name="password" required autocomplete="current-password" placeholder="Masukan Kata Sandi" />
+
+                        <button type="button" class="login-password-toggle" id="loginPasswordToggle" aria-label="Tampilkan password">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
                     </div>
 
-                    <x-input-error :messages="$errors->get('password')" class="login-error"/>
+                    <x-input-error :messages="$errors->get('password')" class="login-error" />
 
-                    <!-- Tombol Masuk -->
+                    <!-- TOMBOL MASUK -->
                     <button type="submit" class="login-button">
                         <span>Masuk</span>
 
@@ -74,7 +62,7 @@
                         </span>
                     </button>
 
-                    <!-- Bantuan -->
+                    <!-- BANTUAN -->
                     <div class="login-help">
                         <div class="login-help-line"></div>
                         <span>Perlu bantuan?</span>

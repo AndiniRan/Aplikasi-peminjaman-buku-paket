@@ -7,7 +7,9 @@
 
 @vite([
     'resources/css/adminMember.css',
-    'resources/js/adminMember.js'
+    'resources/js/adminMember.js',
+    'resources/css/adminImportGuide.css',
+    'resources/js/adminImportGuide.js'
 ])
 
 <div class="member-page" data-member-type="guru">
@@ -25,11 +27,17 @@
             <form action="{{ route('admin.member.guru.import') }}" method="POST" enctype="multipart/form-data" id="importGuruForm" class="member-import-form">
                 @csrf
                 <input type="file" name="file_excel" id="importGuruFile" accept=".xlsx,.xls,.csv" hidden>
+
                 <button type="button" class="member-btn member-btn-import" id="importGuruButton">
                     <i class="bi bi-file-earmark-arrow-up"></i>
                     <span>Import Excel</span>
                 </button>
             </form>
+
+            <button type="button" class="import-guide-trigger" data-import-guide-open="importGuideGuru" aria-haspopup="dialog" aria-controls="importGuideGuru" aria-expanded="false">
+                <i class="bi bi-info-circle"></i>
+                <span>Panduan Import</span>
+            </button>
         </div>
 
         @if(session('success'))
@@ -56,7 +64,6 @@
         <div class="member-control-row">
             <div class="member-show-control">
                 <span>Show</span>
-
                 <input type="hidden" id="memberEntries" value="10">
 
                 <div class="entries-filter-select">
@@ -97,9 +104,7 @@
 
                 <tbody>
                     @forelse($guru as $item)
-                        <tr class="member-row"
-                            data-search="{{ strtolower($item->email . ' ' . $item->name . ' ' . $item->status) }}">
-
+                        <tr class="member-row" data-search="{{ strtolower($item->email . ' ' . $item->name . ' ' . $item->status) }}">
                             <td class="text-center member-number"></td>
 
                             <td class="text-center">
@@ -126,17 +131,7 @@
 
                             <td>
                                 <div class="member-actions">
-                                    <button
-                                        type="button"
-                                        class="member-action-btn view member-detail"
-                                        title="Detail Guru"
-                                        data-name="{{ $item->name }}"
-                                        data-email="{{ $item->email }}"
-                                        data-role="Guru"
-                                        data-status="{{ $item->status }}"
-                                        data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
-                                        data-edit="{{ route('admin.member.guru.edit', $item) }}"
-                                        data-form="deleteGuru{{ $item->id }}">
+                                    <button type="button" class="member-action-btn view member-detail" title="Detail Guru" data-name="{{ $item->name }}" data-email="{{ $item->email }}" data-role="Guru" data-status="{{ $item->status }}" data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}" data-edit="{{ route('admin.member.guru.edit', $item) }}" data-form="deleteGuru{{ $item->id }}">
                                         <i class="bi bi-eye-fill"></i>
                                     </button>
 
@@ -202,7 +197,6 @@
             <div class="member-detail-photo-area">
                 <div class="member-detail-photo">
                     <i class="bi bi-person-fill" id="detailPhotoIcon"></i>
-
                     <img src="" alt="Foto Member" id="detailPhoto">
                 </div>
             </div>
@@ -288,5 +282,7 @@
         </div>
     </div>
 </div>
+
+@include('admin.components.importGuru')
 
 @endsection

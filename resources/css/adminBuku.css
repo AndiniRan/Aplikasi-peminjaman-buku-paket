@@ -903,7 +903,6 @@
     box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
 }
 
-
 /* FILTER KATALOG */
 .katalog-filter {
     position: relative;
@@ -1588,5 +1587,59 @@
 
     .buku-detail-actions {
         margin-top: 35px;
+    }
+}
+
+/* =========================================================
+   EMPTY STATE DATA BUKU - SAMA SEPERTI KATEGORI
+   ========================================================= */
+
+.buku-table tbody tr.buku-empty-row td {
+    padding: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: #ffffff;
+}
+
+.buku-empty {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #8b949b;
+    text-align: center;
+}
+
+.buku-empty i {
+    font-size: 28px;
+}
+
+.buku-empty strong {
+    font-size: 14px;
+}
+
+.buku-empty span {
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .buku-empty strong {
+        font-size: 15px;
+    }
+
+    .buku-empty span {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .buku-empty strong {
+        font-size: 16px;
+    }
+
+    .buku-empty span {
+        font-size: 14px;
     }
 }

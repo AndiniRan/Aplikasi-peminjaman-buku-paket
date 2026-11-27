@@ -10,9 +10,9 @@
 <?php $attributes = $attributes->except(\App\View\Components\GuestLayout::ignoredParameterNames()); ?>
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
-    <?php echo app('Illuminate\Foundation\Vite')(['resources/css/login.css']); ?>
+    <?php echo app('Illuminate\Foundation\Vite')(['resources/css/login.css', 'resources/js/login.js']); ?>
 
-    <!-- Session Status -->
+    <!-- SESSION STATUS -->
     <?php if (isset($component)) { $__componentOriginal7c1bf3a9346f208f66ee83b06b607fb5 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal7c1bf3a9346f208f66ee83b06b607fb5 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.auth-session-status','data' => ['class' => 'mb-4','status' => session('status')]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -35,7 +35,8 @@
 <?php endif; ?>
 
     <div class="login-page">
-        <!-- Login Container -->
+
+        <!-- LOGIN CONTAINER -->
         <main class="login-container">
             <div class="login-card">
                 <a href="/" class="login-back">
@@ -45,13 +46,14 @@
                 <div class="login-logo">
                     <img src="<?php echo e(asset('images/logo-login.png')); ?>" alt="Logo Perpustakaan">
                 </div>
-                
-                <h1>Login</h1>
 
+                <h1>Login</h1>
                 <p class="login-description">Masuk untuk akses layanan perpustakaan</p>
+
                 <form method="POST" action="<?php echo e(route('login')); ?>">
                     <?php echo csrf_field(); ?>
-                    <!-- NIS / Email -->
+
+                    <!-- NIS / EMAIL -->
                     <div class="login-input-group">
                         <span class="login-input-icon">
                             <i class="bi bi-person"></i>
@@ -100,22 +102,22 @@
 <?php unset($__componentOriginalf94ed9c5393ef72725d159fe01139746); ?>
 <?php endif; ?>
 
-                    <!-- Password -->
+                    <!-- PASSWORD -->
                     <div class="login-input-group">
                         <span class="login-input-icon">
-                            <i class="bi bi-lock"></i>
+                            <i class="bi bi-key"></i>
                         </span>
 
                         <?php if (isset($component)) { $__componentOriginal18c21970322f9e5c938bc954620c12bb = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal18c21970322f9e5c938bc954620c12bb = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['id' => 'password','class' => 'login-input','type' => 'password','name' => 'password','required' => true,'autocomplete' => 'current-password','placeholder' => 'Masukan Kata Sandi']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.text-input','data' => ['id' => 'password','class' => 'login-input login-password-input','type' => 'password','name' => 'password','required' => true,'autocomplete' => 'current-password','placeholder' => 'Masukan Kata Sandi']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('text-input'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['id' => 'password','class' => 'login-input','type' => 'password','name' => 'password','required' => true,'autocomplete' => 'current-password','placeholder' => 'Masukan Kata Sandi']); ?>
+<?php $component->withAttributes(['id' => 'password','class' => 'login-input login-password-input','type' => 'password','name' => 'password','required' => true,'autocomplete' => 'current-password','placeholder' => 'Masukan Kata Sandi']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal18c21970322f9e5c938bc954620c12bb)): ?>
@@ -126,6 +128,10 @@
 <?php $component = $__componentOriginal18c21970322f9e5c938bc954620c12bb; ?>
 <?php unset($__componentOriginal18c21970322f9e5c938bc954620c12bb); ?>
 <?php endif; ?>
+
+                        <button type="button" class="login-password-toggle" id="loginPasswordToggle" aria-label="Tampilkan password">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
                     </div>
 
                     <?php if (isset($component)) { $__componentOriginalf94ed9c5393ef72725d159fe01139746 = $component; } ?>
@@ -149,7 +155,7 @@
 <?php unset($__componentOriginalf94ed9c5393ef72725d159fe01139746); ?>
 <?php endif; ?>
 
-                    <!-- Tombol Masuk -->
+                    <!-- TOMBOL MASUK -->
                     <button type="submit" class="login-button">
                         <span>Masuk</span>
 
@@ -158,7 +164,7 @@
                         </span>
                     </button>
 
-                    <!-- Bantuan -->
+                    <!-- BANTUAN -->
                     <div class="login-help">
                         <div class="login-help-line"></div>
                         <span>Perlu bantuan?</span>

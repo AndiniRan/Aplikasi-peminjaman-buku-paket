@@ -1,23 +1,24 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Laporan Peminjaman')
-@section('page-title', 'Laporan Peminjaman')
-
-@vite([
-    'resources/css/adminLaporan.css',
-    'resources/js/adminLaporan.js'
-])
+@section('title', 'Laporan Peminjaman Aktif')
+@section('page-title', 'Laporan Peminjaman Aktif')
 
 @section('content')
 
+@vite(['resources/css/adminLaporan.css', 'resources/js/adminLaporan.js'])
+
 <div class="laporan-page">
     <div class="laporan-card">
+
         <div class="laporan-title">
-            <h2>Laporan Peminjaman</h2>
-            <p>Daftar seluruh transaksi peminjaman buku</p>
+            <h2>Laporan Peminjaman Aktif</h2>
+            <p>Daftar buku yang masih dipinjam dan belum dikembalikan</p>
         </div>
 
+        <!-- FILTER -->
         <form action="{{ route('admin.laporan.peminjaman') }}" method="GET" class="laporan-filter-form">
+
+            <!-- TANGGAL AWAL -->
             <div class="laporan-filter-group">
                 <label>Tanggal Awal</label>
 
@@ -57,6 +58,7 @@
                 </div>
             </div>
 
+            <!-- TANGGAL AKHIR -->
             <div class="laporan-filter-group">
                 <label>Tanggal Akhir</label>
 
@@ -96,6 +98,7 @@
                 </div>
             </div>
 
+            <!-- TOMBOL FILTER DAN EXPORT -->
             <div class="laporan-filter-actions">
                 <button type="submit" class="laporan-btn-filter">
                     <i class="bi bi-search"></i>
@@ -127,8 +130,10 @@
                     </div>
                 </div>
             </div>
+
         </form>
 
+        <!-- SHOW ENTRIES DAN SEARCH -->
         <div class="laporan-control-row">
             <div class="laporan-show-control">
                 <span>Show</span>
@@ -152,11 +157,11 @@
 
             <div class="laporan-search">
                 <i class="bi bi-search"></i>
-
-                <input type="text" class="laporan-search-input" placeholder="Cari peminjaman..." value="{{ request('search') }}" autocomplete="off">
+                <input type="text" class="laporan-search-input" placeholder="Cari peminjaman aktif..." value="{{ request('search') }}" autocomplete="off">
             </div>
         </div>
 
+        <!-- TABEL LAPORAN PEMINJAMAN -->
         <div class="laporan-table-wrapper">
             <table class="laporan-table peminjaman-table">
                 <thead>
@@ -164,6 +169,7 @@
                         <th class="col-no">No</th>
                         <th>Member</th>
                         <th>Buku</th>
+                        <th>Jumlah</th>
                         <th>Tanggal Pengajuan</th>
                         <th>Tanggal Pinjam</th>
                         <th>Jatuh Tempo</th>
@@ -173,70 +179,46 @@
 
                 <tbody class="laporan-table-body">
                     @forelse($peminjaman as $item)
-                        <tr
-                            class="laporan-row"
-                            data-search="
-                                {{ $item->user?->nis ?? '' }}
-                                {{ $item->user?->name ?? '' }}
-                                {{ $item->buku?->judul ?? '' }}
-                                {{ $item->status }}
-                            "
-                        >
-                            <td class="text-center row-number">
-                                {{ $loop->iteration }}
-                            </td>
+                        <tr class="laporan-row"
+                            data-search="{{ $item->peminjaman_id }} {{ $item->user?->nis ?? '' }} {{ $item->user?->name ?? '' }} {{ $item->buku?->judul ?? '' }} {{ $item->status }}">
 
+                            <!-- NOMOR -->
+                            <td class="text-center row-number">{{ $loop->iteration }}</td>
+
+                            <!-- MEMBER -->
                             <td>
-                                <strong>
-                                    {{ $item->user?->name ?? '-' }}
-                                </strong>
+                                <strong>{{ $item->user?->name ?? '-' }}</strong>
 
                                 @if($item->user?->nis)
-                                    <small class="laporan-subtext">
-                                        {{ $item->user->nis }}
-                                    </small>
+                                    <small class="laporan-subtext">{{ $item->user->nis }}</small>
                                 @endif
                             </td>
 
-                            <td>
-                                {{ $item->buku?->judul ?? '-' }}
-                            </td>
+                            <!-- BUKU DAN JUMLAH -->
+                            <td>{{ $item->buku?->judul ?? '-' }}</td>
+                            <td class="text-center">{{ $item->jumlah }}×</td>
 
-                            <td class="text-center">
-                                {{ $item->pengajuan?->tanggal_pengajuan?->format('d/m/Y') ?? '-' }}
-                            </td>
+                            <!-- TANGGAL -->
+                            <td class="text-center">{{ $item->pengajuan?->tanggal_pengajuan?->format('d/m/Y') ?? '-' }}</td>
+                            <td class="text-center">{{ $item->tanggal_pinjam?->format('d/m/Y') ?? '-' }}</td>
+                            <td class="text-center">{{ $item->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}</td>
 
+                            <!-- STATUS -->
                             <td class="text-center">
-                                {{ $item->tanggal_pinjam?->format('d/m/Y') ?? '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                @if($item->status === 'dikembalikan')
-                                    <span class="laporan-status selesai">
-                                        Selesai
-                                    </span>
-                                @elseif($item->status === 'terlambat')
-                                    <span class="laporan-status terlambat">
-                                        Terlambat
-                                    </span>
+                                @if($item->status === 'terlambat')
+                                    <span class="laporan-status terlambat">Terlambat</span>
                                 @else
-                                    <span class="laporan-status dipinjam">
-                                        Dipinjam
-                                    </span>
+                                    <span class="laporan-status dipinjam">Dipinjam</span>
                                 @endif
                             </td>
                         </tr>
                     @empty
                         <tr class="database-empty-row">
-                            <td colspan="7">
+                            <td colspan="8">
                                 <div class="laporan-empty">
                                     <i class="bi bi-inbox"></i>
-                                    <strong>Belum ada data peminjaman</strong>
-                                    <span>Data peminjaman belum tersedia.</span>
+                                    <strong>Belum ada peminjaman aktif</strong>
+                                    <span>Tidak ada buku yang masih dipinjam.</span>
                                 </div>
                             </td>
                         </tr>
@@ -245,13 +227,12 @@
             </table>
         </div>
 
+        <!-- FOOTER TABEL -->
         <div class="laporan-table-footer">
-            <div class="laporan-info">
-                Belum ada data peminjaman
-            </div>
-
+            <div class="laporan-info">Belum ada data peminjaman aktif</div>
             <div class="laporan-pagination"></div>
         </div>
+
     </div>
 </div>
 

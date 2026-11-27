@@ -28,13 +28,13 @@ class ProfileController extends Controller
                 'required',
                 'image',
                 'mimes:jpg,jpeg,png',
-                'max:2048',
+                'max:10240',
             ],
         ], [
             'foto.required' => 'Pilih foto terlebih dahulu.',
             'foto.image' => 'File foto harus berupa gambar.',
             'foto.mimes' => 'Foto harus berformat JPG, JPEG, atau PNG.',
-            'foto.max' => 'Ukuran foto maksimal 2 MB.',
+            'foto.max' => 'Ukuran foto maksimal 10 MB.',
         ]);
 
         if (

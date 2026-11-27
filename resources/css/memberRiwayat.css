@@ -4,6 +4,7 @@
 
 .transaksi-page {
     width: 100%;
+    min-width: 0;
     font-family: "Figtree", sans-serif;
 }
 
@@ -29,6 +30,7 @@
 /* CARD */
 .transaksi-card {
     width: 100%;
+    min-width: 0;
     padding: 26px 28px 20px;
     background: #ffffff;
     border: 1px solid #84c4ee;
@@ -368,6 +370,8 @@
 /* TABLE */
 .transaksi-table-wrapper {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     border: 1px solid #68b8ee;
     border-radius: 12px;
@@ -375,7 +379,7 @@
 
 .transaksi-table {
     width: 100%;
-    min-width: 1250px;
+    min-width: 760px;
     border-collapse: collapse;
     table-layout: fixed;
 }
@@ -407,10 +411,18 @@
     color: #202326;
     font-size: 14px;
     font-weight: 500;
-    text-align: center;
+    text-align: left;
     vertical-align: middle;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.45;
     transition: background 0.15s ease;
 }
+
+.transaksi-table tbody td:nth-last-child(-n+2) {
+    text-align: center;
+}
+
 
 .transaksi-table tbody tr:nth-child(odd) td {
     background: #f0f9ff;
@@ -420,16 +432,21 @@
     border-bottom: 0;
 }
 
+.transaksi-table thead th:nth-last-child(-n+2),
+.transaksi-table tbody td:nth-last-child(-n+2) {
+    text-align: center;
+}
+
 .col-no {
-    width: 65px;
+    width: 6%;
 }
 
 .col-status {
-    width: 115px;
+    width: 13%;
 }
 
 .col-action {
-    width: 100px;
+    width: 10%;
 }
 
 .transaksi-member-name,
@@ -991,5 +1008,50 @@
     .transaksi-modal-footer {
         padding-left: 16px;
         padding-right: 16px;
+    }
+}
+
+/* =====================================================
+   PENYESUAIAN TABEL RIWAYAT SEPERTI PENGAJUAN
+   TANPA MENGUBAH HOVER DAN MODAL
+===================================================== */
+
+@media (max-width: 900px) {
+    .transaksi-table {
+        min-width: 760px;
+    }
+
+    .transaksi-table thead th,
+    .transaksi-table tbody td {
+        padding-left: 9px;
+        padding-right: 9px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 700px) {
+    .transaksi-page,
+    .transaksi-card,
+    .transaksi-table-wrapper {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .transaksi-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .transaksi-table {
+        min-width: 760px;
+    }
+
+    .transaksi-controls-left {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .transaksi-pagination {
+        flex-wrap: wrap;
     }
 }

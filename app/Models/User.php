@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -12,11 +11,6 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'kelas',
@@ -28,21 +22,11 @@ class User extends Authenticatable
         'foto',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -53,11 +37,55 @@ class User extends Authenticatable
 
     public function pengajuan()
     {
-        return $this->hasMany(Pengajuan::class, 'user_id');
+        return $this->hasMany(
+            Pengajuan::class,
+            'user_id',
+            'id'
+        );
     }
 
-    public function transaksi()
+    public function peminjaman()
     {
-        return $this->hasMany(Transaksi::class, 'user_id');
+        return $this->hasMany(
+            Peminjaman::class,
+            'user_id',
+            'id'
+        );
+    }
+
+    // Notifikasi yang dibuat oleh Admin
+    public function notifikasiDikirim()
+    {
+        return $this->hasMany(
+            Notifikasi::class,
+            'pengirim_id',
+            'id'
+        );
+    }
+
+    // Daftar status penerimaan notifikasi
+    public function notifikasiPenerima()
+    {
+        return $this->hasMany(
+            NotifikasiPenerima::class,
+            'user_id',
+            'id'
+        );
+    }
+
+    // Semua notifikasi yang diterima
+    public function notifikasi()
+    {
+        return $this->belongsToMany(
+            Notifikasi::class,
+            'notifikasi_penerima',
+            'user_id',
+            'notifikasi_id',
+            'id',
+            'notifikasi_id'
+        )->withPivot([
+            'notifikasi_penerima_id',
+            'read_at',
+        ])->withTimestamps();
     }
 }

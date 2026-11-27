@@ -47,7 +47,7 @@ class ProfileController extends Controller
                 'nullable',
                 'image',
                 'mimes:jpg,jpeg,png',
-                'max:2048',
+                'max:10240',
             ],
         ], [
             'name.required' => 'Nama wajib diisi.',
@@ -57,7 +57,7 @@ class ProfileController extends Controller
             'password.min' => 'Password minimal 8 karakter.',
             'foto.image' => 'File foto harus berupa gambar.',
             'foto.mimes' => 'Foto harus berformat JPG, JPEG, atau PNG.',
-            'foto.max' => 'Ukuran foto maksimal 2 MB.',
+            'foto.max' => 'Ukuran foto maksimal 10 MB.',
         ]);
 
         $user->name = $validated['name'];

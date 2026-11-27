@@ -1,0 +1,486 @@
+/* TOMBOL PANDUAN IMPORT */
+.import-guide-trigger {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #d5ebff;
+    color: #3f9be8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.import-guide-trigger i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.import-guide-trigger:hover {
+    background: #d5ebff;
+    color: #3f9be8;
+    transform: translateY(-1px);
+}
+
+.import-guide-trigger:active {
+    background: #d5ebff;
+    color: #3f9be8;
+    transform: translateY(0);
+}
+
+.import-guide-trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.15);
+}
+
+/* MODAL PANDUAN IMPORT */
+.import-guide-modal,
+.import-guide-modal * {
+    box-sizing: border-box;
+}
+
+.import-guide-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 15000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: "Figtree", sans-serif;
+}
+
+.import-guide-modal.show {
+    display: flex;
+}
+
+.import-guide-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 34, 44, 0.32);
+}
+
+.import-guide-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 800px;
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #62b6ed;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 14px 40px rgba(34, 72, 98, 0.16);
+}
+
+.import-guide-modal.show .import-guide-dialog {
+    animation: importGuideModalIn 0.2s ease;
+}
+
+@keyframes importGuideModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER MODAL */
+.import-guide-header {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 30px;
+    border-bottom: 1px solid #9ed2f3;
+    background: #ffffff;
+}
+
+.import-guide-title {
+    min-width: 0;
+}
+
+.import-guide-title h3 {
+    margin: 0;
+    color: #202326;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* BODY MODAL */
+.import-guide-body {
+    min-height: 0;
+    padding: 24px 30px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(77, 160, 219, 0.45) transparent;
+}
+
+.import-guide-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.import-guide-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.import-guide-body::-webkit-scrollbar-thumb {
+    background: rgba(77, 160, 219, 0.45);
+    border-radius: 20px;
+}
+
+/* SECTION */
+.import-guide-section {
+    margin-bottom: 22px;
+}
+
+.import-guide-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: #296aa1;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.import-guide-section h4 i {
+    color: #339fed;
+    font-size: 17px;
+}
+
+.import-guide-section > p {
+    margin: 0 0 13px;
+    color: #68737b;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* TABEL FORMAT EXCEL */
+.import-guide-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #68b8ee;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(77, 160, 219, 0.45) transparent;
+}
+
+.import-guide-table-wrapper::-webkit-scrollbar {
+    height: 5px;
+}
+
+.import-guide-table-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.import-guide-table-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(77, 160, 219, 0.45);
+    border-radius: 20px;
+}
+
+.import-guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.import-guide-table th,
+.import-guide-table td {
+    height: 40px;
+    padding: 8px 11px;
+    border-right: 1px solid #71bdef;
+    border-bottom: 1px solid #71bdef;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.import-guide-table th:last-child,
+.import-guide-table td:last-child {
+    border-right: 0;
+}
+
+.import-guide-table tbody tr:last-child th,
+.import-guide-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.import-guide-table .import-guide-column-row th {
+    height: 30px;
+    padding: 5px 10px;
+    background: #edf3f7;
+    color: #68737b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.import-guide-table tbody th {
+    min-width: 35px;
+    padding: 8px;
+    background: #edf3f7;
+    color: #68737b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.import-guide-table .import-guide-header-row td {
+    background: #bfe3fa;
+    color: #202326;
+    font-weight: 700;
+}
+
+.import-guide-table tbody td {
+    background: #ffffff;
+    color: #202326;
+    font-weight: 500;
+}
+
+.import-guide-table tbody tr:not(.import-guide-header-row):nth-child(odd) td {
+    background: #f0f9ff;
+}
+
+.import-guide-table-caption {
+    display: block;
+    margin-top: 8px;
+    color: #838383;
+    font-size: 12px;
+}
+
+/* KETENTUAN FILE */
+.import-guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.import-guide-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #59656e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.import-guide-list li i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #339fed;
+    font-size: 14px;
+}
+
+.import-guide-list li strong {
+    color: #296aa1;
+    font-weight: 600;
+}
+
+/* CATATAN PENTING */
+.import-guide-notes {
+    padding: 14px 16px;
+    border: 1px solid #b7dff7;
+    border-radius: 7px;
+    background: #edf7fd;
+}
+
+.import-guide-notes-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #348fd0;
+    font-size: 14px;
+}
+
+.import-guide-notes-title i {
+    font-size: 16px;
+}
+
+.import-guide-notes-title strong {
+    font-weight: 700;
+}
+
+.import-guide-notes ul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding-left: 23px;
+}
+
+.import-guide-notes li {
+    color: #487da3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FOOTER MODAL */
+.import-guide-footer {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 15px;
+    padding: 14px 30px;
+    border-top: 1px solid #d0e6f4;
+    background: #fbfdff;
+}
+
+.import-guide-button {
+    min-width: 90px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid #76bce9;
+    border-radius: 6px;
+    background: #edf7fe;
+    color: #349de8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(0);
+    transition: transform 0.25s ease;
+}
+
+.import-guide-button:hover {
+    border-color: #76bce9;
+    background: #edf7fe;
+    color: #349de8;
+    transform: translateY(-2px);
+}
+
+.import-guide-button:active {
+    border-color: #76bce9;
+    background: #edf7fe;
+    color: #349de8;
+    transform: translateY(0);
+}
+
+.import-guide-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .import-guide-modal {
+        padding: 15px;
+    }
+
+    .import-guide-dialog {
+        max-height: calc(100vh - 30px);
+    }
+
+    .import-guide-header {
+        min-height: 60px;
+        padding: 0 20px;
+    }
+
+    .import-guide-body {
+        padding: 24px 20px;
+    }
+
+    .import-guide-footer {
+        padding: 14px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .import-guide-trigger {
+        width: 100%;
+    }
+
+    .import-guide-modal {
+        padding: 10px;
+    }
+
+    .import-guide-dialog {
+        max-height: calc(100vh - 20px);
+    }
+
+    .import-guide-header {
+        min-height: 58px;
+        padding: 0 16px;
+    }
+
+    .import-guide-title h3 {
+        font-size: 20px;
+    }
+
+    .import-guide-body {
+        padding: 20px 16px;
+    }
+
+    .import-guide-footer {
+        padding: 14px 16px;
+    }
+
+    .import-guide-button {
+        width: 100%;
+    }
+
+    .import-guide-section h4 {
+        font-size: 14px;
+    }
+
+    .import-guide-table {
+        font-size: 12px;
+    }
+
+    .import-guide-table th,
+    .import-guide-table td {
+        padding: 7px 9px;
+    }
+
+    .import-guide-notes {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .import-guide-modal,
+    .import-guide-dialog,
+    .import-guide-trigger,
+    .import-guide-button {
+        transition: none;
+    }
+
+    .import-guide-modal.show .import-guide-dialog {
+        animation: none;
+    }
+
+    .import-guide-trigger:hover,
+    .import-guide-button:hover {
+        transform: none;
+    }
+}

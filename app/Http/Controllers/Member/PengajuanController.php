@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Member;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Pengajuan;
-use App\Models\Transaksi;
+use App\Models\Peminjaman;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -54,10 +54,7 @@ class PengajuanController extends Controller
 
         return view(
             'member.pengajuan.index',
-            compact(
-                'pengajuan',
-                'statusFilter'
-            )
+            compact('pengajuan', 'statusFilter')
         );
     }
 
@@ -76,17 +73,13 @@ class PengajuanController extends Controller
 
         return view(
             'member.pengajuan.create',
-            compact(
-                'buku',
-                'user'
-            )
+            compact('buku', 'user')
         );
     }
 
     public function store(Request $request)
     {
-        // Bisa menerima form satu buku lama,
-        // atau form multi-buku baru.
+        // Mendukung form satu buku maupun multi-buku.
         if ($request->has('buku_ids')) {
             $validated = $request->validate([
                 'buku_ids' => [
@@ -153,15 +146,13 @@ class PengajuanController extends Controller
             DB::transaction(function () use ($daftarBuku) {
                 $userId = Auth::id();
 
-                // Kunci user agar pengajuan bersamaan
-                // milik member yang sama tidak bentrok.
+                // Mencegah pengajuan bersamaan dari Member yang sama.
                 User::whereKey($userId)
                     ->lockForUpdate()
                     ->firstOrFail();
 
                 $bukuIds = array_keys($daftarBuku);
 
-                // Kunci seluruh buku secara berurutan.
                 $bukuTerkunci = Buku::whereIn(
                     'id',
                     $bukuIds
@@ -194,6 +185,7 @@ class PengajuanController extends Controller
                         );
                     }
 
+                    // Periksa pengajuan aktif untuk buku yang sama.
                     $pengajuanAktif = Pengajuan::where(
                         'user_id',
                         $userId
@@ -207,15 +199,15 @@ class PengajuanController extends Controller
                                 'buku_id',
                                 $bukuId
                             )
-                            ->orWhereHas(
-                                'detailPengajuan',
-                                function ($detail) use ($bukuId) {
-                                    $detail->where(
-                                        'buku_id',
-                                        $bukuId
-                                    );
-                                }
-                            );
+                                ->orWhereHas(
+                                    'detailPengajuan',
+                                    function ($detail) use ($bukuId) {
+                                        $detail->where(
+                                            'buku_id',
+                                            $bukuId
+                                        );
+                                    }
+                                );
                         })
                         ->exists();
 
@@ -226,21 +218,37 @@ class PengajuanController extends Controller
                         );
                     }
 
-                    // Validasi transaksi lama.
-                    $sedangDipinjam = Transaksi::where(
+                    // Cek peminjaman aktif dengan buku
+                    // yang masih belum dikembalikan seluruhnya.
+                    $sedangDipinjam = Peminjaman::where(
                         'user_id',
                         $userId
                     )
-                        ->where('buku_id', $bukuId)
                         ->whereIn('status', [
                             'dipinjam',
                             'terlambat',
                         ])
+                        ->whereHas(
+                            'detailPeminjaman',
+                            function ($query) use ($bukuId) {
+                                $query->where('buku_id', $bukuId)
+                                    ->whereRaw(
+                                        'detail_peminjaman.jumlah > ' .
+                                        '(SELECT COALESCE(SUM(dp.jumlah), 0) ' .
+                                        'FROM detail_pengembalian dp ' .
+                                        'INNER JOIN pengembalian p ' .
+                                        'ON p.pengembalian_id = dp.pengembalian_id ' .
+                                        'WHERE dp.detail_peminjaman_id = ' .
+                                        'detail_peminjaman.detail_peminjaman_id)'
+                                    );
+                            }
+                        )
                         ->exists();
 
                     if ($sedangDipinjam) {
                         throw new Exception(
-                            'Buku "' . $buku->judul .
+                            'Buku "' .
+                            $buku->judul .
                             '" masih sedang kamu pinjam.'
                         );
                     }
@@ -249,8 +257,8 @@ class PengajuanController extends Controller
                 $pengajuan = Pengajuan::create([
                     'user_id' => $userId,
 
-                    // Kolom lama sementara diisi
-                    // agar halaman lama tetap kompatibel.
+                    // Dipertahankan sementara agar
+                    // bagian halaman lama tetap kompatibel.
                     'buku_id' => $bukuIds[0],
 
                     'tanggal_pengajuan' => now(),
@@ -262,13 +270,12 @@ class PengajuanController extends Controller
                 ]);
 
                 foreach ($daftarBuku as $bukuId => $jumlah) {
-                    // Simpan detail buku pengajuan.
                     $pengajuan->detailPengajuan()->create([
                         'buku_id' => $bukuId,
                         'jumlah' => $jumlah,
                     ]);
 
-                    // Stok berkurang sejak diajukan.
+                    // Stok berkurang saat Member mengajukan.
                     $bukuTerkunci
                         ->get($bukuId)
                         ->decrement(
@@ -284,6 +291,7 @@ class PengajuanController extends Controller
                     'success',
                     'Pengajuan peminjaman berhasil dikirim.'
                 );
+
         } catch (Exception $e) {
             return back()
                 ->withInput()
@@ -294,7 +302,7 @@ class PengajuanController extends Controller
         }
     }
 
-    // Member membatalkan pengajuannya sendiri.
+    // Member membatalkan pengajuan sendiri.
     public function batalkan(Pengajuan $pengajuan)
     {
         try {
@@ -312,7 +320,10 @@ class PengajuanController extends Controller
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                if ((int) $pengajuan->user_id !== (int) $userId) {
+                if (
+                    (int) $pengajuan->user_id !==
+                    (int) $userId
+                ) {
                     throw new Exception(
                         'Kamu tidak memiliki akses ke pengajuan ini.'
                     );
@@ -343,8 +354,11 @@ class PengajuanController extends Controller
                     ->get()
                     ->keyBy('id');
 
+                // Pastikan semua jumlah dan stok valid.
                 foreach ($detail as $item) {
-                    $buku = $bukuTerkunci->get($item->buku_id);
+                    $buku = $bukuTerkunci->get(
+                        $item->buku_id
+                    );
 
                     if (!$buku) {
                         throw new Exception(
@@ -352,7 +366,7 @@ class PengajuanController extends Controller
                         );
                     }
 
-                    if ($item->jumlah < 1) {
+                    if ((int) $item->jumlah < 1) {
                         throw new Exception(
                             'Jumlah buku tidak valid.'
                         );
@@ -367,11 +381,15 @@ class PengajuanController extends Controller
                             $buku->judul
                         );
                     }
+                }
 
-                    $buku->increment(
-                        'stok_tersedia',
-                        $item->jumlah
-                    );
+                foreach ($detail as $item) {
+                    $bukuTerkunci
+                        ->get($item->buku_id)
+                        ->increment(
+                            'stok_tersedia',
+                            $item->jumlah
+                        );
                 }
 
                 $pengajuan->update([
@@ -383,6 +401,7 @@ class PengajuanController extends Controller
                 'success',
                 'Pengajuan berhasil dibatalkan dan stok buku dikembalikan.'
             );
+
         } catch (Exception $e) {
             return back()->with(
                 'error',

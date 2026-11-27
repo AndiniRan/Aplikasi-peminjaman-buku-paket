@@ -1,181 +1,187 @@
 <!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <title>Laporan Pengembalian</title>
-        <style>
-            @page {
-                margin: 25px;
-            }
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Pengembalian</title>
 
-            body {
-                margin: 0;
-                color: #222222;
-                font-family: DejaVu Sans, sans-serif;
-                font-size: 9px;
-            }
+    <style>
+        @page {
+            margin: 25px;
+        }
 
-            .header {
-                margin-bottom: 18px;
-                text-align: center;
-            }
+        body {
+            margin: 0;
+            color: #222222;
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 9px;
+        }
 
-            .header h2 {
-                margin: 0 0 5px;
-                font-size: 18px;
-            }
+        .header {
+            margin-bottom: 18px;
+            text-align: center;
+        }
 
-            .header p {
-                margin: 0;
-                color: #666666;
-                font-size: 10px;
-            }
+        .header h2 {
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
 
-            .filter-info {
-                margin-bottom: 12px;
-                padding: 8px 10px;
-                border: 1px solid #dddddd;
-                background: #f7f7f7;
-            }
+        .header p {
+            margin: 0;
+            color: #666666;
+            font-size: 10px;
+        }
 
-            .filter-info p {
-                margin: 2px 0;
-            }
+        .filter-info {
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            border: 1px solid #dddddd;
+            background: #f7f7f7;
+        }
 
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
+        .filter-info p {
+            margin: 2px 0;
+        }
 
-            th,
-            td {
-                padding: 5px 4px;
-                border: 1px solid #777777;
-                vertical-align: middle;
-            }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-            th {
-                background: #d9edf9;
-                font-size: 8px;
-                text-align: center;
-            }
+        th,
+        td {
+            padding: 5px 4px;
+            border: 1px solid #777777;
+            vertical-align: middle;
+        }
 
-            td {
-                font-size: 8px;
-            }
+        th {
+            background: #d9edf9;
+            font-size: 8px;
+            text-align: center;
+        }
 
-            .text-center {
-                text-align: center;
-            }
+        td {
+            font-size: 8px;
+        }
 
-            .footer {
-                margin-top: 12px;
-                color: #666666;
-                font-size: 8px;
-                text-align: right;
-            }
-        </style>
-    </head>
+        .text-center {
+            text-align: center;
+        }
 
-    <body>
-        <div class="header">
-            <h2>Laporan Pengembalian Buku</h2>
-            <p>Perpustakaan Peminjaman Buku Paket</p>
+        .footer {
+            margin-top: 12px;
+            color: #666666;
+            font-size: 8px;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h2>Laporan Pengembalian Buku</h2>
+        <p>Perpustakaan Peminjaman Buku Paket</p>
+    </div>
+
+    @if(request('tanggal_awal') || request('tanggal_akhir'))
+        <div class="filter-info">
+            <p>
+                <strong>Periode:</strong>
+
+                {{ request('tanggal_awal')
+                    ? \Carbon\Carbon::parse(request('tanggal_awal'))->format('d/m/Y')
+                    : 'Semua' }}
+
+                s/d
+
+                {{ request('tanggal_akhir')
+                    ? \Carbon\Carbon::parse(request('tanggal_akhir'))->format('d/m/Y')
+                    : 'Semua' }}
+            </p>
         </div>
+    @endif
 
-        @if(request('tanggal_awal') || request('tanggal_akhir'))
-            <div class="filter-info">
-                <p>
-                    <strong>Periode:</strong>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>NIS</th>
+                <th>Member</th>
+                <th>Buku</th>
+                <th>Jumlah</th>
+                <th>Tgl Pengajuan</th>
+                <th>Tgl Pinjam</th>
+                <th>Jatuh Tempo</th>
+                <th>Tgl Kembali</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-                    {{ request('tanggal_awal')
-                        ? \Carbon\Carbon::parse(request('tanggal_awal'))->format('d/m/Y')
-                        : 'Semua' }}
+        <tbody>
+            @forelse($pengembalian as $item)
+                @php
+                    $terlambat =
+                        $item->tanggal_kembali &&
+                        $item->tanggal_jatuh_tempo &&
+                        $item->tanggal_kembali->gt(
+                            $item->tanggal_jatuh_tempo
+                        );
+                @endphp
 
-                    s/d
-
-                    {{ request('tanggal_akhir')
-                        ? \Carbon\Carbon::parse(request('tanggal_akhir'))->format('d/m/Y')
-                        : 'Semua' }}
-                </p>
-            </div>
-        @endif
-
-        <table>
-            <thead>
                 <tr>
-                    <th>No</th>
-                    <th>NIS</th>
-                    <th>Member</th>
-                    <th>Buku</th>
-                    <th>Tgl Pengajuan</th>
-                    <th>Tgl Pinjam</th>
-                    <th>Jatuh Tempo</th>
-                    <th>Tgl Kembali</th>
-                    <th>Status</th>
+                    <td class="text-center">
+                        {{ $loop->iteration }}
+                    </td>
+
+                    <td>
+                        {{ $item->user?->nis ?? '-' }}
+                    </td>
+
+                    <td>
+                        {{ $item->user?->name ?? '-' }}
+                    </td>
+
+                    <td>
+                        {{ $item->buku?->judul ?? '-' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ $item->jumlah }}x
+                    </td>
+
+                    <td class="text-center">
+                        {{ $item->pengajuan?->tanggal_pengajuan?->format('d/m/Y') ?? '-' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ $item->tanggal_pinjam?->format('d/m/Y') ?? '-' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ $item->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ $item->tanggal_kembali?->format('d/m/Y') ?? '-' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ $terlambat ? 'Terlambat' : 'Selesai' }}
+                    </td>
                 </tr>
-            </thead>
+            @empty
+                <tr>
+                    <td colspan="10" class="text-center">
+                        Tidak ada data pengembalian.
+                    </td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
 
-            <tbody>
-                @forelse($pengembalian as $item)
-                    @php
-                        $terlambat =
-                            $item->tanggal_kembali &&
-                            $item->tanggal_jatuh_tempo &&
-                            $item->tanggal_kembali->gt(
-                                $item->tanggal_jatuh_tempo
-                            );
-                    @endphp
-
-                    <tr>
-                        <td class="text-center">
-                            {{ $loop->iteration }}
-                        </td>
-
-                        <td>
-                            {{ $item->user?->nis ?? '-' }}
-                        </td>
-
-                        <td>
-                            {{ $item->user?->name ?? '-' }}
-                        </td>
-
-                        <td>
-                            {{ $item->buku?->judul ?? '-' }}
-                        </td>
-
-                        <td class="text-center">
-                            {{ $item->pengajuan?->tanggal_pengajuan?->format('d/m/Y') ?? '-' }}
-                        </td>
-
-                        <td class="text-center">
-                            {{ $item->tanggal_pinjam?->format('d/m/Y') ?? '-' }}
-                        </td>
-
-                        <td class="text-center">
-                            {{ $item->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}
-                        </td>
-
-                        <td class="text-center">
-                            {{ $item->tanggal_kembali?->format('d/m/Y') ?? '-' }}
-                        </td>
-
-                        <td class="text-center">
-                            {{ $terlambat ? 'Terlambat' : 'Selesai' }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="9" class="text-center">
-                            Tidak ada data pengembalian.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-
-        <div class="footer">
-            Dicetak pada {{ now()->format('d/m/Y H:i') }}
-        </div>
-    </body>
+    <div class="footer">
+        Dicetak pada {{ now()->format('d/m/Y H:i') }}
+    </div>
+</body>
 </html>

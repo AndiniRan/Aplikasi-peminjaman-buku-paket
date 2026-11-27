@@ -5,13 +5,20 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Pengajuan;
-use App\Models\Transaksi;
+use App\Models\Peminjaman;
+use App\Services\NotifikasiMemberService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
 
 class PengajuanController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | DAFTAR PENGAJUAN
+    |--------------------------------------------------------------------------
+    */
+
     public function index(Request $request)
     {
         $query = Pengajuan::with([
@@ -21,7 +28,10 @@ class PengajuanController extends Controller
         ]);
 
         if ($request->filled('status')) {
-            $query->where('status', $request->status);
+            $query->where(
+                'status',
+                $request->status
+            );
         }
 
         if ($request->filled('tanggal_awal')) {
@@ -48,12 +58,23 @@ class PengajuanController extends Controller
 
         return view(
             'admin.pengajuan.index',
-            compact('pengajuan', 'statusFilter')
+            compact(
+                'pengajuan',
+                'statusFilter'
+            )
         );
     }
 
-    // Mengembalikan stok seluruh buku dalam pengajuan.
-    // Dipanggil hanya saat status masih menunggu/siap.
+    /*
+    |--------------------------------------------------------------------------
+    | KEMBALIKAN STOK
+    |--------------------------------------------------------------------------
+    |
+    | Digunakan saat pengajuan ditolak atau
+    | batas waktu pengambilan telah berakhir.
+    |
+    */
+
     private function kembalikanStok(Pengajuan $pengajuan)
     {
         $detail = $pengajuan->detailPengajuan()
@@ -75,8 +96,11 @@ class PengajuanController extends Controller
             ->get()
             ->keyBy('id');
 
+        // Validasi semuanya sebelum stok dikembalikan.
         foreach ($detail as $item) {
-            $buku = $bukuTerkunci->get($item->buku_id);
+            $buku = $bukuTerkunci->get(
+                $item->buku_id
+            );
 
             if (!$buku) {
                 throw new Exception(
@@ -84,7 +108,7 @@ class PengajuanController extends Controller
                 );
             }
 
-            if ($item->jumlah < 1) {
+            if ((int) $item->jumlah < 1) {
                 throw new Exception(
                     'Jumlah buku pada detail pengajuan tidak valid.'
                 );
@@ -99,15 +123,62 @@ class PengajuanController extends Controller
                     $buku->judul
                 );
             }
+        }
 
-            $buku->increment(
-                'stok_tersedia',
-                $item->jumlah
-            );
+        foreach ($detail as $item) {
+            $bukuTerkunci
+                ->get($item->buku_id)
+                ->increment(
+                    'stok_tersedia',
+                    $item->jumlah
+                );
         }
     }
 
-    // Admin mengubah pengajuan menunggu menjadi siap.
+    /*
+    |--------------------------------------------------------------------------
+    | DAFTAR JUDUL BUKU UNTUK NOTIFIKASI
+    |--------------------------------------------------------------------------
+    |
+    | Mendukung pengajuan paket berisi banyak buku.
+    |
+    */
+
+    private function daftarJudulBuku(
+        Pengajuan $pengajuan
+    ): string {
+        $detail = $pengajuan
+            ->detailPengajuan()
+            ->with('buku')
+            ->orderBy('buku_id')
+            ->get();
+
+        $daftar = $detail
+            ->map(function ($item) {
+                $judul = $item->buku?->judul
+                    ?? 'Buku tidak ditemukan';
+
+                $jumlah = (int) $item->jumlah;
+
+                return $jumlah > 1
+                    ? $judul . ' (' . $jumlah . ' eksemplar)'
+                    : $judul;
+            })
+            ->all();
+
+        return implode(', ', $daftar);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN MENYETUJUI PENGAJUAN
+    |--------------------------------------------------------------------------
+    |
+    | Status: menunggu -> siap
+    | Notifikasi: Buku Siap Diambil
+    |
+    */
+
     public function siap(Pengajuan $pengajuan)
     {
         try {
@@ -126,7 +197,9 @@ class PengajuanController extends Controller
                 }
 
                 if (
-                    !$pengajuan->detailPengajuan()->exists()
+                    !$pengajuan
+                        ->detailPengajuan()
+                        ->exists()
                 ) {
                     throw new Exception(
                         'Detail buku pengajuan tidak ditemukan.'
@@ -135,24 +208,55 @@ class PengajuanController extends Controller
 
                 $tanggalDisiapkan = now();
 
+                $batasPengambilan = $tanggalDisiapkan
+                    ->copy()
+                    ->addDays(5);
+
                 $pengajuan->update([
                     'status' => 'siap',
                     'tanggal_disiapkan' => $tanggalDisiapkan,
-                    'batas_pengambilan' => $tanggalDisiapkan
-                        ->copy()
-                        ->addDays(5),
+                    'batas_pengambilan' => $batasPengambilan,
                     'tanggal_diambil' => null,
                     'alasan_ditolak' => null,
                 ]);
 
-                // Tidak mengurangi stok di sini.
-                // Stok sudah dikurangi saat member mengajukan.
+                /*
+                |----------------------------------------------
+                | NOTIFIKASI BUKU SIAP DIAMBIL
+                |----------------------------------------------
+                */
+
+                $judulBuku = $this->daftarJudulBuku(
+                    $pengajuan
+                );
+
+                $pesan =
+                    'Pengajuan peminjaman buku kamu telah disetujui. ' .
+                    'Buku berikut sudah siap diambil: ' .
+                    $judulBuku . '. ' .
+                    'Silakan mengambil buku di perpustakaan ' .
+                    'paling lambat ' .
+                    $batasPengambilan
+                        ->locale('id')
+                        ->translatedFormat('d F Y, H:i') .
+                    ' WIB. ' .
+                    'Apabila melewati batas waktu tersebut, ' .
+                    'pengajuan akan ditolak dan stok dikembalikan.';
+
+                NotifikasiMemberService::kirim(
+                    (int) $pengajuan->user_id,
+                    'Buku Siap Diambil',
+                    $pesan,
+                    'pengingat'
+                );
+
+                // Stok sudah dikurangi saat Member mengajukan.
             }, 3);
 
             return back()->with(
-                'success',
-                'Pengajuan berhasil dikonfirmasi. Buku siap diambil dalam 5 hari.'
+                'success', 'Pengajuan berhasil dikonfirmasi. Buku siap diambil dalam 5 hari.'
             );
+
         } catch (Exception $e) {
             return back()->with(
                 'error',
@@ -161,7 +265,16 @@ class PengajuanController extends Controller
         }
     }
 
-    // Admin menolak pengajuan.
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN MENOLAK PENGAJUAN
+    |--------------------------------------------------------------------------
+    |
+    | Status: menunggu/siap -> ditolak
+    | Notifikasi: Pengajuan Ditolak
+    |
+    */
+
     public function tolak(
         Request $request,
         Pengajuan $pengajuan
@@ -186,31 +299,66 @@ class PengajuanController extends Controller
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                if (!in_array(
-                    $pengajuan->status,
-                    ['menunggu', 'siap'],
-                    true
-                )) {
+                if (
+                    !in_array(
+                        $pengajuan->status,
+                        ['menunggu', 'siap'],
+                        true
+                    )
+                ) {
                     throw new Exception(
                         'Pengajuan ini tidak dapat ditolak.'
                     );
                 }
 
-                // Kembalikan stok sebelum mengubah status.
-                $this->kembalikanStok($pengajuan);
+                $this->kembalikanStok(
+                    $pengajuan
+                );
+
+                $alasan = $request->input(
+                    'alasan_ditolak'
+                ) ?: 'Pengajuan ditolak oleh admin.';
 
                 $pengajuan->update([
                     'status' => 'ditolak',
-                    'alasan_ditolak' =>
-                        $request->input('alasan_ditolak')
-                        ?: 'Pengajuan ditolak oleh admin.',
+                    'alasan_ditolak' => $alasan,
                 ]);
+
+                /*
+                |----------------------------------------------
+                | NOTIFIKASI PENGAJUAN DITOLAK
+                |----------------------------------------------
+                */
+
+                $judulBuku = $this->daftarJudulBuku(
+                    $pengajuan
+                );
+
+                $pesan =
+                    'Maaf, pengajuan peminjaman buku kamu ' .
+                    'untuk: ' .
+                    $judulBuku .
+                    ' telah ditolak oleh admin perpustakaan.' .
+                    "\n\n" .
+                    'Alasan penolakan: ' .
+                    $alasan .
+                    "\n\n" .
+                    'Stok buku yang sebelumnya dipesan ' .
+                    'telah dikembalikan ke sistem.';
+
+                NotifikasiMemberService::kirim(
+                    (int) $pengajuan->user_id,
+                    'Pengajuan Peminjaman Ditolak',
+                    $pesan,
+                    'peringatan'
+                );
             }, 3);
 
             return back()->with(
                 'success',
                 'Pengajuan berhasil ditolak dan stok buku dikembalikan.'
             );
+
         } catch (Exception $e) {
             return back()->with(
                 'error',
@@ -219,11 +367,29 @@ class PengajuanController extends Controller
         }
     }
 
-    // Admin mengonfirmasi buku benar-benar diambil.
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN MENGONFIRMASI BUKU DIAMBIL
+    |--------------------------------------------------------------------------
+    |
+    | Jika masih dalam batas waktu:
+    |   - Membuat peminjaman
+    |   - Pengajuan menjadi disetujui
+    |   - Notifikasi Buku Telah Dipinjam
+    |
+    | Jika batas waktu sudah lewat:
+    |   - Pengajuan ditolak
+    |   - Stok dikembalikan
+    |   - Notifikasi Batas Pengambilan Berakhir
+    |
+    */
+
     public function diambil(Pengajuan $pengajuan)
     {
         try {
-            $hasil = DB::transaction(function () use ($pengajuan) {
+            $hasil = DB::transaction(function () use (
+                $pengajuan
+            ) {
                 $pengajuan = Pengajuan::where(
                     'pengajuan_id',
                     $pengajuan->pengajuan_id
@@ -237,15 +403,21 @@ class PengajuanController extends Controller
                     );
                 }
 
-                // Jika melewati batas pengambilan,
-                // langsung tolak dan kembalikan stok.
+                /*
+                |----------------------------------------------
+                | BATAS PENGAMBILAN TELAH BERAKHIR
+                |----------------------------------------------
+                */
+
                 if (
                     $pengajuan->batas_pengambilan &&
                     now()->greaterThan(
                         $pengajuan->batas_pengambilan
                     )
                 ) {
-                    $this->kembalikanStok($pengajuan);
+                    $this->kembalikanStok(
+                        $pengajuan
+                    );
 
                     $pengajuan->update([
                         'status' => 'ditolak',
@@ -253,10 +425,39 @@ class PengajuanController extends Controller
                             'Batas waktu pengambilan buku telah berakhir.',
                     ]);
 
+                    $judulBuku = $this->daftarJudulBuku(
+                        $pengajuan
+                    );
+
+                    $pesan =
+                        'Batas waktu pengambilan buku untuk ' .
+                        'pengajuan kamu telah berakhir.' .
+                        "\n\n" .
+                        'Buku: ' .
+                        $judulBuku .
+                        "\n\n" .
+                        'Pengajuan otomatis ditolak karena buku ' .
+                        'tidak diambil sampai batas waktu yang ditentukan. ' .
+                        'Stok buku telah dikembalikan ke sistem.';
+
+                    NotifikasiMemberService::kirim(
+                        (int) $pengajuan->user_id,
+                        'Batas Waktu Pengambilan Telah Berakhir',
+                        $pesan,
+                        'peringatan'
+                    );
+
                     return 'kedaluwarsa';
                 }
 
-                $detail = $pengajuan->detailPengajuan()
+                /*
+                |----------------------------------------------
+                | VALIDASI DETAIL PENGAJUAN
+                |----------------------------------------------
+                */
+
+                $detail = $pengajuan
+                    ->detailPengajuan()
                     ->orderBy('buku_id')
                     ->get();
 
@@ -266,54 +467,110 @@ class PengajuanController extends Controller
                     );
                 }
 
-                // Sementara tabel transaksi masih
-                // mendukung satu jenis dan satu
-                // eksemplar buku per transaksi.
+                foreach ($detail as $item) {
+                    if ((int) $item->jumlah < 1) {
+                        throw new Exception(
+                            'Jumlah detail pengajuan tidak valid.'
+                        );
+                    }
+                }
+
+                /*
+                |----------------------------------------------
+                | MENCEGAH PEMINJAMAN GANDA
+                |----------------------------------------------
+                */
+
                 if (
-                    $detail->count() !== 1 ||
-                    (int) $detail->first()->jumlah !== 1
+                    Peminjaman::where(
+                        'pengajuan_id',
+                        $pengajuan->pengajuan_id
+                    )->exists()
                 ) {
                     throw new Exception(
-                        'Pengajuan berisi beberapa buku atau eksemplar. ' .
-                        'Konfirmasi pengambilan belum dapat dilakukan ' .
-                        'sampai modul Peminjaman multi-buku selesai.'
+                        'Peminjaman untuk pengajuan ini sudah dibuat.'
                     );
                 }
 
-                $transaksiSudahAda = Transaksi::where(
-                    'pengajuan_id',
-                    $pengajuan->pengajuan_id
-                )->exists();
-
-                if ($transaksiSudahAda) {
-                    throw new Exception(
-                        'Transaksi untuk pengajuan ini sudah dibuat.'
-                    );
-                }
+                /*
+                |----------------------------------------------
+                | BUAT PEMINJAMAN
+                |----------------------------------------------
+                */
 
                 $tanggalDiambil = now();
 
-                // Satu buku tetap dibuatkan
-                // transaksi lama secara normal.
-                Transaksi::create([
+                $tanggalJatuhTempo = $tanggalDiambil
+                    ->copy()
+                    ->addDays(7);
+
+                // Satu pengajuan menghasilkan satu peminjaman.
+                $peminjaman = Peminjaman::create([
                     'user_id' => $pengajuan->user_id,
-                    'buku_id' => $detail->first()->buku_id,
                     'pengajuan_id' => $pengajuan->pengajuan_id,
                     'tanggal_pinjam' => $tanggalDiambil,
-                    'tanggal_jatuh_tempo' => $tanggalDiambil
-                        ->copy()
-                        ->addDays(7),
-                    'tanggal_kembali' => null,
+                    'tanggal_jatuh_tempo' => $tanggalJatuhTempo,
                     'status' => 'dipinjam',
                 ]);
+
+                // Semua buku disalin ke detail peminjaman.
+                foreach ($detail as $item) {
+                    $peminjaman
+                        ->detailPeminjaman()
+                        ->create([
+                            'buku_id' => $item->buku_id,
+                            'jumlah' => (int) $item->jumlah,
+                        ]);
+                }
 
                 $pengajuan->update([
                     'status' => 'disetujui',
                     'tanggal_diambil' => $tanggalDiambil,
                 ]);
 
-                // Stok tidak dikurangi lagi.
+                /*
+                |----------------------------------------------
+                | NOTIFIKASI BUKU TELAH DIPINJAM
+                |----------------------------------------------
+                */
+
+                $judulBuku = $this->daftarJudulBuku(
+                    $pengajuan
+                );
+
+                $pesan =
+                    'Pengambilan buku kamu telah dikonfirmasi ' .
+                    'oleh admin perpustakaan.' .
+                    "\n\n" .
+                    'Buku yang dipinjam: ' .
+                    $judulBuku .
+                    "\n\n" .
+                    'Tanggal peminjaman: ' .
+                    $tanggalDiambil
+                        ->locale('id')
+                        ->translatedFormat('d F Y') .
+                    '.' .
+                    "\n" .
+                    'Batas pengembalian: ' .
+                    $tanggalJatuhTempo
+                        ->locale('id')
+                        ->translatedFormat('d F Y') .
+                    '.' .
+                    "\n\n" .
+                    'Silakan kembalikan buku tepat waktu. ' .
+                    'Informasi peminjaman dapat dilihat ' .
+                    'melalui menu Riwayat Peminjaman.';
+
+                NotifikasiMemberService::kirim(
+                    (int) $pengajuan->user_id,
+                    'Buku Telah Dipinjam',
+                    $pesan,
+                    'informasi'
+                );
+
+                // Tidak mengurangi stok untuk kedua kalinya.
                 return 'berhasil';
+
             }, 3);
 
             if ($hasil === 'kedaluwarsa') {
@@ -326,8 +583,9 @@ class PengajuanController extends Controller
 
             return back()->with(
                 'success',
-                'Buku berhasil diambil dan transaksi peminjaman dibuat.'
+                'Buku berhasil diambil dan peminjaman dibuat.'
             );
+
         } catch (Exception $e) {
             return back()->with(
                 'error',

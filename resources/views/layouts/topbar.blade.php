@@ -34,10 +34,18 @@
 
         <!-- DROPDOWN -->
         <div class="profile-dropdown" id="profileDropdown">
-            <a  href="{{ route('admin.profile.index') }}">
-                <i class="bi bi-person"></i>
-                <span>Profil</span>
-            </a>
+
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ route('admin.profile.index') }}">
+                    <i class="bi bi-person"></i>
+                    <span>Profil</span>
+                </a>
+            @else
+                <a href="{{ route('member.profile.index') }}">
+                    <i class="bi bi-person"></i>
+                    <span>Profil</span>
+                </a>
+            @endif
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

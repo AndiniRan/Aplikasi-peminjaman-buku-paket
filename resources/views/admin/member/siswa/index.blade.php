@@ -7,7 +7,9 @@
 
 @vite([
     'resources/css/adminMember.css',
-    'resources/js/adminMember.js'
+    'resources/js/adminMember.js',
+    'resources/css/adminImportGuide.css',
+    'resources/js/adminImportGuide.js'
 ])
 
 <div class="member-page" data-member-type="siswa">
@@ -25,11 +27,17 @@
             <form action="{{ route('admin.member.siswa.import') }}" method="POST" enctype="multipart/form-data" id="importSiswaForm" class="member-import-form">
                 @csrf
                 <input type="file" name="file_excel" id="importSiswaFile" accept=".xlsx,.xls,.csv" hidden>
+
                 <button type="button" class="member-btn member-btn-import" id="importSiswaButton">
                     <i class="bi bi-file-earmark-arrow-up"></i>
                     <span>Import Excel</span>
                 </button>
             </form>
+
+            <button type="button" class="import-guide-trigger" data-import-guide-open="importGuideSiswa" aria-haspopup="dialog" aria-controls="importGuideSiswa" aria-expanded="false">
+                <i class="bi bi-info-circle"></i>
+                <span>Panduan Import</span>
+            </button>
         </div>
 
         @if(session('success'))
@@ -97,9 +105,7 @@
 
                 <tbody>
                     @forelse($siswa as $item)
-                        <tr class="member-row"
-                            data-search="{{ strtolower($item->nis . ' ' . $item->name . ' ' . $item->kelas . ' ' . $item->status) }}">
-
+                        <tr class="member-row" data-search="{{ strtolower($item->nis . ' ' . $item->name . ' ' . $item->kelas . ' ' . $item->status) }}">
                             <td class="text-center member-number"></td>
 
                             <td class="text-center">
@@ -124,18 +130,7 @@
 
                             <td>
                                 <div class="member-actions">
-                                    <button
-                                        type="button"
-                                        class="member-action-btn view member-detail"
-                                        title="Detail siswa"
-                                        data-name="{{ $item->name }}"
-                                        data-nis="{{ $item->nis }}"
-                                        data-kelas="{{ $item->kelas }}"
-                                        data-role="siswa"
-                                        data-status="{{ $item->status }}"
-                                        data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
-                                        data-edit="{{ route('admin.member.siswa.edit', $item) }}"
-                                        data-form="deletesiswa{{ $item->id }}">
+                                    <button type="button" class="member-action-btn view member-detail" title="Detail siswa" data-name="{{ $item->name }}" data-nis="{{ $item->nis }}" data-kelas="{{ $item->kelas }}" data-role="siswa" data-status="{{ $item->status }}" data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}" data-edit="{{ route('admin.member.siswa.edit', $item) }}" data-form="deleteSiswa{{ $item->id }}">
                                         <i class="bi bi-eye-fill"></i>
                                     </button>
 
@@ -198,7 +193,6 @@
             <div class="member-detail-photo-area">
                 <div class="member-detail-photo">
                     <i class="bi bi-person-fill" id="detailPhotoIcon"></i>
-
                     <img src="" alt="Foto Member" id="detailPhoto">
                 </div>
             </div>
@@ -293,5 +287,7 @@
         </div>
     </div>
 </div>
+
+@include('admin.components.importSiswa')
 
 @endsection

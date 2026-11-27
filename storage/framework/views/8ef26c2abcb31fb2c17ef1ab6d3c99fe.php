@@ -7,7 +7,9 @@
 
 <?php echo app('Illuminate\Foundation\Vite')([
     'resources/css/adminBuku.css',
-    'resources/js/adminBuku.js'
+    'resources/js/adminBuku.js',
+    'resources/css/adminImportGuide.css',
+    'resources/js/adminImportGuide.js'
 ]); ?>
 
 <div class="buku-page">
@@ -31,6 +33,11 @@
                     <span>Import Excel</span>
                 </button>
             </form>
+
+            <button type="button" class="import-guide-trigger" data-import-guide-open="importGuideBuku" aria-haspopup="dialog" aria-controls="importGuideBuku" aria-expanded="false">
+                <i class="bi bi-info-circle"></i>
+                <span>Panduan Import</span>
+            </button>
 
             <a href="<?php echo e(route('admin.buku.katalog')); ?>" class="buku-btn buku-btn-catalog">
                 <i class="bi bi-grid"></i>
@@ -67,7 +74,7 @@ endif;
 unset($__errorArgs, $__bag); ?>
 
         <div class="buku-control-row">
-           <div class="buku-show-control">
+            <div class="buku-show-control">
                 <span>Show</span>
                 <input type="hidden" id="bukuEntries" value="10">
 
@@ -111,15 +118,7 @@ unset($__errorArgs, $__bag); ?>
 
                 <tbody>
                     <?php $__empty_1 = true; $__currentLoopData = $buku; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                        <tr class="buku-row"
-                            data-search="<?php echo e(strtolower(
-                                $item->judul . ' ' .
-                                $item->kategori->nama_kategori . ' ' .
-                                $item->penerbit . ' ' .
-                                $item->pengarang . ' ' .
-                                $item->tahun_terbit
-                            )); ?>">
-
+                        <tr class="buku-row" data-search="<?php echo e(strtolower($item->judul . ' ' . $item->kategori->nama_kategori . ' ' . $item->penerbit . ' ' . $item->pengarang . ' ' . $item->tahun_terbit)); ?>">
                             <td class="buku-cover-cell">
                                 <?php if($item->sampul): ?>
                                     <img src="<?php echo e(asset('storage/' . $item->sampul)); ?>" alt="<?php echo e($item->judul); ?>" class="buku-cover-image">
@@ -246,6 +245,8 @@ unset($__errorArgs, $__bag); ?>
         </div>
     </div>
 </div>
+
+<?php echo $__env->make('admin.components.importBuku', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.dashboard', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\Aplikasi_peminjaman_buku_paket(PKL)\resources\views/admin/buku/index.blade.php ENDPATH**/ ?>

@@ -17,20 +17,30 @@ class Buku extends Model
         'tahun_terbit',
         'total_stok',
         'stok_tersedia',
-        'sampul'
+        'sampul',
     ];
 
+    // Relasi ke kategori buku
     public function kategori(): BelongsTo
     {
-        return $this->belongsTo(Kategori::class, 'kategori_id');
+        return $this->belongsTo(
+            Kategori::class,
+            'kategori_id',
+            'id'
+        );
     }
 
+    // Relasi pengajuan lama tetap dipertahankan
     public function pengajuan()
     {
-        return $this->hasMany(Pengajuan::class, 'buku_id');
+        return $this->hasMany(
+            Pengajuan::class,
+            'buku_id',
+            'id'
+        );
     }
 
-    // Relasi baru untuk detail pengajuan multi-buku
+    // Relasi ke detail pengajuan multi-buku
     public function detailPengajuan()
     {
         return $this->hasMany(
@@ -40,8 +50,13 @@ class Buku extends Model
         );
     }
 
-    public function transaksi()
+    // Relasi ke daftar buku dalam peminjaman
+    public function detailPeminjaman()
     {
-        return $this->hasMany(Transaksi::class, 'buku_id');
+        return $this->hasMany(
+            DetailPeminjaman::class,
+            'buku_id',
+            'id'
+        );
     }
 }

@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Imports\GuruImport;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
@@ -62,8 +64,7 @@ class MemberGuruController extends Controller
         return redirect()
             ->route('admin.member.guru.index')
             ->with(
-                'success',
-                'Data guru berhasil ditambahkan.'
+                'success', 'Data guru berhasil ditambahkan.'
             );
     }
 
@@ -85,7 +86,8 @@ class MemberGuruController extends Controller
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $guru->id,
+            'email' => 'required|email|unique:users,email,' .
+                $guru->id,
             'password' => 'nullable|min:6|confirmed',
             'status' => 'required|in:aktif,nonaktif',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -117,8 +119,7 @@ class MemberGuruController extends Controller
         return redirect()
             ->route('admin.member.guru.index')
             ->with(
-                'success',
-                'Data guru berhasil diperbarui.'
+                'success', 'Data guru berhasil diperbarui.'
             );
     }
 
@@ -136,37 +137,54 @@ class MemberGuruController extends Controller
         return redirect()
             ->route('admin.member.guru.index')
             ->with(
-                'success',
-                'Data guru berhasil dihapus.'
+                'success', 'Data guru berhasil dihapus.'
             );
     }
 
     public function import(Request $request)
     {
         $request->validate([
-            'file_excel' =>
-                'required|file|mimes:xlsx,xls,csv|max:5120',
+            'file_excel' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ], [
+            'file_excel.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'file_excel.mimes' => 'Format file harus XLSX, XLS, atau CSV.',
+            'file_excel.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
+        $import = new GuruImport();
+
         try {
-            Excel::import(
-                new GuruImport(),
-                $request->file('file_excel')
-            );
+            DB::transaction(function () use ($import, $request) {
+                Excel::import(
+                    $import,
+                    $request->file('file_excel')
+                );
+            });
+
         } catch (ValidationException $e) {
             throw $e;
+
         } catch (Throwable $e) {
-            return back()->with(
-                'error',
-                'Import data guru gagal. Periksa kembali format file Excel.'
-            );
+            Log::error('Import guru gagal', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
+            return back()->withErrors([
+                'file_excel' =>
+                    'Import guru gagal: ' .
+                    $e->getMessage()
+            ]);
         }
 
         return redirect()
             ->route('admin.member.guru.index')
             ->with(
                 'success',
-                'Data guru berhasil diimport.'
+                'Import guru selesai. ' .
+                $import->berhasil . ' guru berhasil ditambahkan, ' .
+                $import->dilewati . ' email duplikat dilewati.'
             );
     }
 }

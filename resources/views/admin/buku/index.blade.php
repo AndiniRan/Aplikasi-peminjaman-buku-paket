@@ -7,7 +7,9 @@
 
 @vite([
     'resources/css/adminBuku.css',
-    'resources/js/adminBuku.js'
+    'resources/js/adminBuku.js',
+    'resources/css/adminImportGuide.css',
+    'resources/js/adminImportGuide.js'
 ])
 
 <div class="buku-page">
@@ -31,6 +33,11 @@
                     <span>Import Excel</span>
                 </button>
             </form>
+
+            <button type="button" class="import-guide-trigger" data-import-guide-open="importGuideBuku" aria-haspopup="dialog" aria-controls="importGuideBuku" aria-expanded="false">
+                <i class="bi bi-info-circle"></i>
+                <span>Panduan Import</span>
+            </button>
 
             <a href="{{ route('admin.buku.katalog') }}" class="buku-btn buku-btn-catalog">
                 <i class="bi bi-grid"></i>
@@ -60,7 +67,7 @@
         @enderror
 
         <div class="buku-control-row">
-           <div class="buku-show-control">
+            <div class="buku-show-control">
                 <span>Show</span>
                 <input type="hidden" id="bukuEntries" value="10">
 
@@ -104,15 +111,7 @@
 
                 <tbody>
                     @forelse($buku as $item)
-                        <tr class="buku-row"
-                            data-search="{{ strtolower(
-                                $item->judul . ' ' .
-                                $item->kategori->nama_kategori . ' ' .
-                                $item->penerbit . ' ' .
-                                $item->pengarang . ' ' .
-                                $item->tahun_terbit
-                            ) }}">
-
+                        <tr class="buku-row" data-search="{{ strtolower($item->judul . ' ' . $item->kategori->nama_kategori . ' ' . $item->penerbit . ' ' . $item->pengarang . ' ' . $item->tahun_terbit) }}">
                             <td class="buku-cover-cell">
                                 @if($item->sampul)
                                     <img src="{{ asset('storage/' . $item->sampul) }}" alt="{{ $item->judul }}" class="buku-cover-image">
@@ -234,5 +233,7 @@
         </div>
     </div>
 </div>
+
+@include('admin.components.importBuku')
 
 @endsection

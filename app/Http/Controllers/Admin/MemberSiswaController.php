@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Imports\SiswaImport;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
@@ -63,8 +65,7 @@ class MemberSiswaController extends Controller
         return redirect()
             ->route('admin.member.siswa.index')
             ->with(
-                'success',
-                'Data siswa berhasil ditambahkan.'
+                'success', 'Data siswa berhasil ditambahkan.'
             );
     }
 
@@ -85,7 +86,8 @@ class MemberSiswaController extends Controller
         abort_if($siswa->role !== 'siswa', 404);
 
         $request->validate([
-            'nis' => 'required|string|max:50|unique:users,nis,' . $siswa->id,
+            'nis' => 'required|string|max:50|unique:users,nis,' .
+                $siswa->id,
             'name' => 'required|string|max:255',
             'kelas' => 'required|string|max:50',
             'password' => 'nullable|min:6|confirmed',
@@ -120,8 +122,7 @@ class MemberSiswaController extends Controller
         return redirect()
             ->route('admin.member.siswa.index')
             ->with(
-                'success',
-                'Data siswa berhasil diperbarui.'
+                'success', 'Data siswa berhasil diperbarui.'
             );
     }
 
@@ -139,37 +140,53 @@ class MemberSiswaController extends Controller
         return redirect()
             ->route('admin.member.siswa.index')
             ->with(
-                'success',
-                'Data siswa berhasil dihapus.'
+                'success', 'Data siswa berhasil dihapus.'
             );
     }
 
     public function import(Request $request)
     {
         $request->validate([
-            'file_excel' =>
-                'required|file|mimes:xlsx,xls,csv|max:5120',
+            'file_excel' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ], [
+            'file_excel.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'file_excel.mimes' => 'Format file harus XLSX, XLS, atau CSV.',
+            'file_excel.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
+        $import = new SiswaImport();
+
         try {
-            Excel::import(
-                new SiswaImport(),
-                $request->file('file_excel')
-            );
+            DB::transaction(function () use ($import, $request) {
+                Excel::import(
+                    $import,
+                    $request->file('file_excel')
+                );
+            });
+
         } catch (ValidationException $e) {
             throw $e;
+
         } catch (Throwable $e) {
-            return back()->with(
-                'error',
-                'Import data siswa gagal. Periksa kembali format file Excel.'
-            );
+            Log::error('Import siswa gagal', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
+            return back()->withErrors([
+                'file_excel' => 'Import siswa gagal: ' .
+                    $e->getMessage()
+            ]);
         }
 
         return redirect()
             ->route('admin.member.siswa.index')
             ->with(
                 'success',
-                'Data siswa berhasil diimport.'
+                'Import siswa selesai. ' .
+                $import->berhasil . ' siswa berhasil ditambahkan, ' .
+                $import->dilewati . ' NIS duplikat dilewati.'
             );
     }
 }

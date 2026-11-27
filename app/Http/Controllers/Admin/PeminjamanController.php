@@ -4,21 +4,24 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
-use App\Models\Transaksi;
+use App\Models\Peminjaman;
 use App\Models\User;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PeminjamanController extends Controller
 {
+    // Menampilkan daftar peminjaman
     public function index(Request $request)
     {
-        $query = Transaksi::with([
+        $query = Peminjaman::with([
             'user',
-            'buku.kategori',
             'pengajuan',
+            'detailPeminjaman.buku.kategori',
+            'pengembalian.detailPengembalian',
         ]);
 
         if ($request->filled('status')) {
@@ -26,37 +29,22 @@ class PeminjamanController extends Controller
         }
 
         if ($request->filled('tanggal_awal')) {
-            $query->whereDate(
-                'tanggal_pinjam',
-                '>=',
-                $request->tanggal_awal
-            );
+            $query->whereDate('tanggal_pinjam', '>=', $request->tanggal_awal);
         }
 
         if ($request->filled('tanggal_akhir')) {
-            $query->whereDate(
-                'tanggal_pinjam',
-                '<=',
-                $request->tanggal_akhir
-            );
+            $query->whereDate('tanggal_pinjam', '<=', $request->tanggal_akhir);
         }
 
-        $peminjaman = $query
-            ->orderByDesc('tanggal_pinjam')
-            ->get();
+        $peminjaman = $query->orderByDesc('tanggal_pinjam')->get();
 
-        return view(
-            'admin.transaksi.peminjaman.index',
-            compact('peminjaman')
-        );
+        return view('admin.transaksi.peminjaman.index', compact('peminjaman'));
     }
 
+    // Menampilkan form tambah peminjaman manual
     public function create()
     {
-        $member = User::whereIn('role', [
-            'guru',
-            'siswa',
-        ])
+        $member = User::whereIn('role', ['guru', 'siswa'])
             ->where('status', 'aktif')
             ->orderBy('name')
             ->get();
@@ -66,256 +54,111 @@ class PeminjamanController extends Controller
             ->orderBy('judul')
             ->get();
 
-        return view(
-            'admin.transaksi.peminjaman.create',
-            compact('member', 'buku')
-        );
+        return view('admin.transaksi.peminjaman.create', compact('member', 'buku'));
     }
 
+    // Menyimpan peminjaman manual
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => [
-                'required',
-                'exists:users,id',
-            ],
-            'buku_id' => [
-                'required',
-                'exists:buku,id',
-            ],
-            'tanggal_pinjam' => [
-                'required',
-                'date',
-            ],
+            'user_id' => ['required', 'exists:users,id'],
+            'tanggal_pinjam' => ['required', 'date'],
         ]);
+
+        // Mengambil daftar buku dari form
+        $daftarBuku = $this->ambilDaftarBuku($request);
 
         try {
-            DB::transaction(function () use ($request) {
-                $member = User::where(
-                    'id',
-                    $request->user_id
-                )
+            DB::transaction(function () use ($request, $daftarBuku) {
+                // Kunci data Member
+                $member = User::where('id', $request->user_id)
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                if (
-                    !in_array($member->role, ['guru', 'siswa']) ||
-                    $member->status !== 'aktif'
-                ) {
-                    throw new Exception(
-                        'Member tidak aktif atau tidak dapat melakukan peminjaman.'
-                    );
+                if (!in_array($member->role, ['guru', 'siswa']) || $member->status !== 'aktif') {
+                    throw new Exception('Member tidak aktif atau tidak dapat melakukan peminjaman.');
                 }
 
-                $buku = Buku::where(
-                    'id',
-                    $request->buku_id
-                )
+                // Kunci semua buku sesuai urutan ID
+                $bukuTerkunci = Buku::whereIn('id', array_keys($daftarBuku))
+                    ->orderBy('id')
                     ->lockForUpdate()
-                    ->firstOrFail();
+                    ->get()
+                    ->keyBy('id');
 
-                if ($buku->stok_tersedia <= 0) {
-                    throw new Exception(
-                        'Stok buku sudah tidak tersedia.'
-                    );
-                }
+                // Periksa ketersediaan stok
+                foreach ($daftarBuku as $bukuId => $jumlah) {
+                    $item = $bukuTerkunci->get($bukuId);
 
-                $tanggalPinjam = Carbon::parse(
-                    $request->tanggal_pinjam
-                )->startOfDay();
-
-                Transaksi::create([
-                    'user_id' => $member->id,
-                    'buku_id' => $buku->id,
-                    'pengajuan_id' => null,
-                    'tanggal_pinjam' => $tanggalPinjam,
-                    'tanggal_jatuh_tempo' => $tanggalPinjam
-                        ->copy()
-                        ->addDays(7),
-                    'tanggal_kembali' => null,
-                    'status' => 'dipinjam',
-                ]);
-
-                $buku->decrement('stok_tersedia');
-            });
-
-            return redirect()
-                ->route('admin.transaksi.peminjaman.index')
-                ->with(
-                    'success',
-                    'Peminjaman berhasil ditambahkan.'
-                );
-        } catch (Exception $e) {
-            return back()
-                ->withInput()
-                ->with(
-                    'error',
-                    $e->getMessage()
-                );
-        }
-    }
-
-    public function edit(Transaksi $transaksi)
-    {
-        if ($transaksi->status === 'dikembalikan') {
-            return redirect()
-                ->route('admin.transaksi.peminjaman.index')
-                ->with(
-                    'error',
-                    'Transaksi yang sudah selesai tidak dapat diedit.'
-                );
-        }
-
-        if ($transaksi->pengajuan_id !== null) {
-            return redirect()
-                ->route('admin.transaksi.peminjaman.index')
-                ->with(
-                    'error',
-                    'Transaksi dari pengajuan tidak dapat diedit secara manual.'
-                );
-        }
-
-        $transaksi->load([
-            'user',
-            'buku.kategori',
-        ]);
-
-        $member = User::whereIn('role', [
-            'guru',
-            'siswa',
-        ])
-            ->where('status', 'aktif')
-            ->orderBy('name')
-            ->get();
-
-        $buku = Buku::with('kategori')
-            ->orderBy('judul')
-            ->get();
-
-        return view(
-            'admin.transaksi.peminjaman.edit',
-            compact(
-                'transaksi',
-                'member',
-                'buku'
-            )
-        );
-    }
-
-    public function update(
-        Request $request,
-        Transaksi $transaksi
-    ) {
-        $request->validate([
-            'user_id' => [
-                'required',
-                'exists:users,id',
-            ],
-            'buku_id' => [
-                'required',
-                'exists:buku,id',
-            ],
-            'tanggal_pinjam' => [
-                'required',
-                'date',
-            ],
-        ]);
-
-        try {
-            DB::transaction(function () use (
-                $request,
-                $transaksi
-            ) {
-                $transaksi = Transaksi::where(
-                    'transaksi_id',
-                    $transaksi->transaksi_id
-                )
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
-                if ($transaksi->status === 'dikembalikan') {
-                    throw new Exception(
-                        'Transaksi yang sudah selesai tidak dapat diedit.'
-                    );
-                }
-
-                if ($transaksi->pengajuan_id !== null) {
-                    throw new Exception(
-                        'Transaksi dari pengajuan tidak dapat diedit secara manual.'
-                    );
-                }
-
-                $member = User::where(
-                    'id',
-                    $request->user_id
-                )
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
-                if (
-                    !in_array($member->role, ['guru', 'siswa']) ||
-                    $member->status !== 'aktif'
-                ) {
-                    throw new Exception(
-                        'Member tidak aktif atau tidak dapat melakukan peminjaman.'
-                    );
-                }
-
-                $bukuLamaId = (int) $transaksi->buku_id;
-                $bukuBaruId = (int) $request->buku_id;
-
-                if ($bukuLamaId !== $bukuBaruId) {
-                    $bukuLama = Buku::where(
-                        'id',
-                        $bukuLamaId
-                    )
-                        ->lockForUpdate()
-                        ->firstOrFail();
-
-                    $bukuBaru = Buku::where(
-                        'id',
-                        $bukuBaruId
-                    )
-                        ->lockForUpdate()
-                        ->firstOrFail();
-
-                    if ($bukuBaru->stok_tersedia <= 0) {
-                        throw new Exception(
-                            'Stok buku yang dipilih sudah tidak tersedia.'
-                        );
+                    if (!$item) {
+                        throw new Exception('Data buku tidak ditemukan.');
                     }
 
-                    $bukuLama->increment('stok_tersedia');
-                    $bukuBaru->decrement('stok_tersedia');
+                    if ($item->stok_tersedia < $jumlah) {
+                        throw new Exception('Stok buku "' . $item->judul . '" tidak mencukupi.');
+                    }
                 }
 
-                $tanggalPinjam = Carbon::parse(
-                    $request->tanggal_pinjam
-                )->startOfDay();
+                // Tanggal peminjaman manual
+                $tanggalPinjam = Carbon::parse($request->tanggal_pinjam)->startOfDay();
+                $jatuhTempo = $tanggalPinjam->copy()->addDays(7);
 
-                $transaksi->update([
+                // Buat satu data peminjaman
+                $peminjaman = Peminjaman::create([
                     'user_id' => $member->id,
-                    'buku_id' => $bukuBaruId,
+                    'pengajuan_id' => null,
                     'tanggal_pinjam' => $tanggalPinjam,
-                    'tanggal_jatuh_tempo' => $tanggalPinjam
-                        ->copy()
-                        ->addDays(7),
+                    'tanggal_jatuh_tempo' => $jatuhTempo,
+                    'status' => $jatuhTempo->lt(now()) ? 'terlambat' : 'dipinjam',
                 ]);
-            });
+
+                // Buat detail setiap buku
+                foreach ($daftarBuku as $bukuId => $jumlah) {
+                    $peminjaman->detailPeminjaman()->create([
+                        'buku_id' => $bukuId,
+                        'jumlah' => $jumlah,
+                    ]);
+
+                    // Peminjaman manual mengurangi stok
+                    $bukuTerkunci->get($bukuId)->decrement('stok_tersedia', $jumlah);
+                }
+            }, 3);
 
             return redirect()
                 ->route('admin.transaksi.peminjaman.index')
-                ->with(
-                    'success',
-                    'Data peminjaman berhasil diperbarui.'
-                );
+                ->with('success', 'Peminjaman berhasil ditambahkan.');
+
         } catch (Exception $e) {
             return back()
                 ->withInput()
-                ->with(
-                    'error',
-                    $e->getMessage()
-                );
+                ->with('error', $e->getMessage());
         }
+    }
+
+    // Mengubah input form menjadi daftar buku dan jumlah
+    private function ambilDaftarBuku(Request $request): array
+    {
+        $request->validate([
+            'buku_ids' => ['required', 'array', 'min:1'],
+            'buku_ids.*' => ['required', 'integer', 'distinct', 'exists:buku,id'],
+            'jumlah' => ['required', 'array'],
+        ]);
+
+        $daftarBuku = [];
+
+        foreach ($request->input('buku_ids', []) as $id) {
+            $id = (int) $id;
+            $jumlah = $request->input('jumlah.' . $id);
+
+            if (filter_var($jumlah, FILTER_VALIDATE_INT) === false || (int) $jumlah < 1) {
+                throw ValidationException::withMessages([
+                    'jumlah' => 'Jumlah setiap buku harus berupa bilangan bulat minimal 1.',
+                ]);
+            }
+
+            $daftarBuku[$id] = (int) $jumlah;
+        }
+
+        return $daftarBuku;
     }
 }

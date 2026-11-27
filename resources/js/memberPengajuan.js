@@ -1,231 +1,202 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
+    /*
+    |--------------------------------------------------------------------------
+    | ELEMENT UTAMA
+    |--------------------------------------------------------------------------
+    */
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-    const tableBody = document.getElementById('pengajuanTableBody');
-    const searchInput = document.getElementById('pengajuanSearch');
-    const infoText = document.getElementById('pengajuanInfo');
-    const pagination = document.getElementById('pengajuanPagination');
+    const tableBody = $('#pengajuanTableBody');
+    const searchInput = $('#pengajuanSearch');
+    const infoText = $('#pengajuanInfo');
+    const pagination = $('#pengajuanPagination');
+    const emptyRow = $('#pengajuan-empty-row');
 
     let entriesPerPage = 10;
     let currentPage = 1;
 
+    const statusLabels = {
+        menunggu: 'Menunggu',
+        siap: 'Siap',
+        disetujui: 'Disetujui',
+        ditolak: 'Ditolak',
+        dibatalkan: 'Dibatalkan'
+    };
 
-    /* STATUS FILTER */
-    const statusDropdown = document.getElementById('statusFilterDropdown');
-    const statusButton = document.getElementById('statusFilterButton');
-    const statusInput = document.getElementById('statusFilterInput');
-    const statusText = document.getElementById('statusFilterText');
-    const statusForm = document.getElementById('pengajuanStatusForm');
+    /*
+    |--------------------------------------------------------------------------
+    | FILTER STATUS
+    |--------------------------------------------------------------------------
+    */
+    const statusDropdown = $('#statusFilterDropdown');
+    const statusButton = $('#statusFilterButton');
+    const statusInput = $('#statusFilterInput');
+    const statusText = $('#statusFilterText');
+    const statusForm = $('#pengajuanStatusForm');
+
+    const entriesDropdown = $('#entriesDropdown');
+    const entriesButton = $('#entriesButton');
+    const entriesValue = $('#entriesValue');
 
     function closeStatusDropdown() {
         statusDropdown?.classList.remove('open');
+        statusButton?.setAttribute('aria-expanded', 'false');
     }
 
-    function getStatusLabel(value) {
-        const labels = {
-            menunggu: 'Menunggu',
-            siap: 'Siap',
-            disetujui: 'Disetujui',
-            ditolak: 'Ditolak'
-        };
-
-        return labels[value] || 'Semua';
+    function closeEntriesDropdown() {
+        entriesDropdown?.classList.remove('open');
+        entriesButton?.setAttribute('aria-expanded', 'false');
     }
 
-    if (
-        statusDropdown &&
-        statusButton &&
-        statusInput &&
-        statusText
-    ) {
-        const options = statusDropdown.querySelectorAll(
-            '.pengajuan-filter-options button'
-        );
+    function syncStatus() {
+        if (!statusInput || !statusText) return;
 
-        statusText.textContent = getStatusLabel(
-            statusInput.value
-        );
+        statusText.textContent = statusLabels[statusInput.value] || 'Semua';
 
-        options.forEach(option => {
-            option.classList.toggle(
-                'active',
-                option.dataset.value === statusInput.value
-            );
-
-            option.addEventListener('click', () => {
-                statusInput.value =
-                    option.dataset.value || '';
-
-                statusText.textContent =
-                    option.textContent.trim();
-
-                options.forEach(item => {
-                    item.classList.remove('active');
-                });
-
-                option.classList.add('active');
-
-                closeStatusDropdown();
-
-                statusForm?.submit();
-            });
+        $$('.pengajuan-filter-options button', statusDropdown || document).forEach(option => {
+            option.classList.toggle('active', option.dataset.value === statusInput.value);
         });
+    }
 
+    if (statusDropdown && statusButton && statusInput) {
         statusButton.addEventListener('click', event => {
+            event.preventDefault();
             event.stopPropagation();
 
             closeEntriesDropdown();
 
-            statusDropdown.classList.toggle('open');
+            const willOpen = !statusDropdown.classList.contains('open');
+
+            closeStatusDropdown();
+
+            if (willOpen) {
+                statusDropdown.classList.add('open');
+                statusButton.setAttribute('aria-expanded', 'true');
+            }
         });
+
+        $$('.pengajuan-filter-options button', statusDropdown).forEach(option => {
+            option.addEventListener('click', event => {
+                event.preventDefault();
+
+                statusInput.value = option.dataset.value || '';
+
+                syncStatus();
+                closeStatusDropdown();
+
+                statusForm?.requestSubmit();
+            });
+        });
+
+        syncStatus();
     }
 
-
-    /* ENTRIES */
-    const entriesDropdown =
-        document.getElementById('entriesDropdown');
-
-    const entriesButton =
-        document.getElementById('entriesButton');
-
-    const entriesValue =
-        document.getElementById('entriesValue');
-
-    function closeEntriesDropdown() {
-        entriesDropdown?.classList.remove('open');
-    }
-
-    if (
-        entriesDropdown &&
-        entriesButton &&
-        entriesValue
-    ) {
-        const options = entriesDropdown.querySelectorAll(
-            '.entries-filter-options button'
-        );
-
+    /*
+    |--------------------------------------------------------------------------
+    | SHOW ENTRIES
+    |--------------------------------------------------------------------------
+    */
+    if (entriesDropdown && entriesButton && entriesValue) {
         entriesButton.addEventListener('click', event => {
+            event.preventDefault();
             event.stopPropagation();
 
             closeStatusDropdown();
 
-            entriesDropdown.classList.toggle('open');
+            const willOpen = !entriesDropdown.classList.contains('open');
+
+            closeEntriesDropdown();
+
+            if (willOpen) {
+                entriesDropdown.classList.add('open');
+                entriesButton.setAttribute('aria-expanded', 'true');
+            }
         });
 
-        options.forEach(option => {
-            option.addEventListener('click', () => {
-                entriesPerPage = Number(
-                    option.dataset.value
-                );
+        $$('.entries-filter-options button', entriesDropdown).forEach(option => {
+            option.addEventListener('click', event => {
+                event.preventDefault();
 
-                entriesValue.textContent =
-                    option.dataset.value;
+                const value = Number(option.dataset.value);
 
-                options.forEach(item => {
-                    item.classList.remove('active');
+                entriesPerPage = Number.isInteger(value) && value > 0 ? value : 10;
+                entriesValue.textContent = String(entriesPerPage);
+
+                $$('.entries-filter-options button', entriesDropdown).forEach(item => {
+                    item.classList.toggle('active', item === option);
                 });
-
-                option.classList.add('active');
-
-                currentPage = 1;
 
                 closeEntriesDropdown();
 
+                currentPage = 1;
                 renderTable();
             });
         });
     }
 
-
-    /* CLOSE DROPDOWNS */
+    /*
+    |--------------------------------------------------------------------------
+    | TUTUP DROPDOWN SAAT KLIK DI LUAR
+    |--------------------------------------------------------------------------
+    */
     document.addEventListener('click', event => {
-        if (
-            statusDropdown &&
-            !statusDropdown.contains(event.target)
-        ) {
+        if (statusDropdown && !statusDropdown.contains(event.target)) {
             closeStatusDropdown();
         }
 
-        if (
-            entriesDropdown &&
-            !entriesDropdown.contains(event.target)
-        ) {
+        if (entriesDropdown && !entriesDropdown.contains(event.target)) {
             closeEntriesDropdown();
         }
     });
 
-
-    /* TABLE */
+    /*
+    |--------------------------------------------------------------------------
+    | DATA TABEL
+    |--------------------------------------------------------------------------
+    */
     function getRows() {
-        if (!tableBody) {
-            return [];
-        }
-
-        return Array.from(
-            tableBody.querySelectorAll('.pengajuan-row')
-        );
+        return tableBody ? $$('.pengajuan-row', tableBody) : [];
     }
 
     function getFilteredRows() {
-        const rows = getRows();
+        const keyword = (searchInput?.value || '').trim().toLowerCase();
 
-        const keyword =
-            searchInput?.value
-                .trim()
-                .toLowerCase() || '';
+        return getRows().filter(row => {
+            const searchData = (row.dataset.search || row.textContent || '').toLowerCase();
 
-        if (!keyword) {
-            return rows;
-        }
-
-        return rows.filter(row => {
-            const text =
-                (row.dataset.search || '')
-                    .toLowerCase();
-
-            return text.includes(keyword);
+            return searchData.includes(keyword);
         });
     }
 
-    function createPageButton(
-        content,
-        page,
-        active = false,
-        disabled = false
-    ) {
-        const button =
-            document.createElement('button');
+    /*
+    |--------------------------------------------------------------------------
+    | PAGINATION
+    |--------------------------------------------------------------------------
+    */
+    function createPageButton(label, page, active = false, disabled = false) {
+        const button = document.createElement('button');
 
         button.type = 'button';
-        button.className =
-            'pengajuan-page-button';
-
+        button.className = 'pengajuan-page-button';
         button.disabled = disabled;
 
         if (active) {
             button.classList.add('active');
         }
 
-        if (
-            content === 'prev' ||
-            content === 'next'
-        ) {
-            const icon =
-                document.createElement('i');
-
-            icon.className =
-                content === 'prev'
-                    ? 'bi bi-chevron-left'
-                    : 'bi bi-chevron-right';
+        if (label === 'prev' || label === 'next') {
+            const icon = document.createElement('i');
+            icon.className = label === 'prev' ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
 
             button.appendChild(icon);
         } else {
-            button.textContent = content;
+            button.textContent = label;
         }
 
-        if (!disabled && page) {
+        if (!disabled && page > 0) {
             button.addEventListener('click', () => {
                 currentPage = page;
-
                 renderTable();
             });
         }
@@ -233,149 +204,83 @@ document.addEventListener('DOMContentLoaded', () => {
         return button;
     }
 
-    function createDots() {
-        const button =
-            document.createElement('button');
-
-        button.type = 'button';
-        button.className =
-            'pengajuan-page-button';
-
-        button.textContent = '...';
-        button.disabled = true;
-
-        return button;
-    }
-
     function renderPagination(totalPages) {
-        if (!pagination) {
-            return;
-        }
+        if (!pagination) return;
 
         pagination.innerHTML = '';
 
-        if (totalPages <= 1) {
-            return;
-        }
+        if (totalPages <= 1) return;
 
-        pagination.appendChild(
-            createPageButton(
-                'prev',
-                currentPage - 1,
-                false,
-                currentPage === 1
-            )
-        );
+        pagination.appendChild(createPageButton('prev', currentPage - 1, false, currentPage <= 1));
 
         const pages = [];
 
         if (totalPages <= 7) {
-            for (
-                let page = 1;
-                page <= totalPages;
-                page++
-            ) {
-                pages.push(page);
+            for (let i = 1; i <= totalPages; i++) {
+                pages.push(i);
             }
         } else {
             pages.push(1);
 
-            if (currentPage > 4) {
-                pages.push('start-dots');
-            }
-
-            let start =
-                Math.max(
-                    2,
-                    currentPage - 1
-                );
-
-            let end =
-                Math.min(
-                    totalPages - 1,
-                    currentPage + 1
-                );
-
             if (currentPage <= 4) {
-                start = 2;
-                end = 5;
-            }
+                for (let i = 2; i <= 5; i++) {
+                    pages.push(i);
+                }
 
-            if (
-                currentPage >=
-                totalPages - 3
-            ) {
-                start = totalPages - 4;
-                end = totalPages - 1;
-            }
+                pages.push('dots-start');
+            } else if (currentPage >= totalPages - 3) {
+                pages.push('dots-start');
 
-            for (
-                let page = start;
-                page <= end;
-                page++
-            ) {
-                pages.push(page);
-            }
+                for (let i = totalPages - 4; i < totalPages; i++) {
+                    pages.push(i);
+                }
+            } else {
+                pages.push('dots-start');
 
-            if (
-                currentPage <
-                totalPages - 3
-            ) {
-                pages.push('end-dots');
+                for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+                    pages.push(i);
+                }
+
+                pages.push('dots-end');
             }
 
             pages.push(totalPages);
         }
 
         pages.forEach(page => {
-            if (
-                page === 'start-dots' ||
-                page === 'end-dots'
-            ) {
-                pagination.appendChild(
-                    createDots()
-                );
-
-                return;
+            if (page === 'dots-start' || page === 'dots-end') {
+                pagination.appendChild(createPageButton('...', 0, false, true));
+            } else {
+                pagination.appendChild(createPageButton(String(page), page, page === currentPage));
             }
-
-            pagination.appendChild(
-                createPageButton(
-                    String(page),
-                    page,
-                    page === currentPage
-                )
-            );
         });
 
-        pagination.appendChild(
-            createPageButton(
-                'next',
-                currentPage + 1,
-                false,
-                currentPage === totalPages
-            )
-        );
+        pagination.appendChild(createPageButton('next', currentPage + 1, false, currentPage >= totalPages));
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | RENDER TABEL
+    |--------------------------------------------------------------------------
+    */
     function renderTable() {
         const allRows = getRows();
-        const filteredRows =
-            getFilteredRows();
-
-        const totalItems =
-            filteredRows.length;
+        const filteredRows = getFilteredRows();
+        const totalItems = filteredRows.length;
 
         allRows.forEach(row => {
             row.style.display = 'none';
         });
 
+        if (emptyRow) {
+            emptyRow.style.display = totalItems === 0 ? '' : 'none';
+        }
+
         if (totalItems === 0) {
             currentPage = 1;
 
             if (infoText) {
-                infoText.textContent =
-                    'Belum ada data pengajuan';
+                infoText.textContent = 'Showing 0 to 0 of 0 entries';
             }
 
             if (pagination) {
@@ -385,483 +290,505 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const totalPages =
-            Math.ceil(
-                totalItems /
-                entriesPerPage
-            );
+        const totalPages = Math.ceil(totalItems / entriesPerPage);
 
-        if (currentPage > totalPages) {
-            currentPage = totalPages;
-        }
+        currentPage = Math.max(1, Math.min(currentPage, totalPages));
 
-        if (currentPage < 1) {
-            currentPage = 1;
-        }
+        const startIndex = (currentPage - 1) * entriesPerPage;
+        const endIndex = Math.min(startIndex + entriesPerPage, totalItems);
 
-        const startIndex =
-            (currentPage - 1) *
-            entriesPerPage;
-
-        const endIndex =
-            Math.min(
-                startIndex +
-                entriesPerPage,
-                totalItems
-            );
-
-        const visibleRows =
-            filteredRows.slice(
-                startIndex,
-                endIndex
-            );
-
-        visibleRows.forEach(
-            (row, index) => {
-                row.style.display = '';
-
-                const numberCell =
-                    row.querySelector(
-                        '.row-number'
-                    );
-
-                if (numberCell) {
-                    numberCell.textContent =
-                        startIndex +
-                        index +
-                        1;
-                }
-            }
-        );
+        filteredRows.slice(startIndex, endIndex).forEach(row => {
+            row.style.display = '';
+        });
 
         if (infoText) {
-            infoText.textContent =
-                `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} entries`;
+            infoText.textContent = `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} entries`;
         }
 
         renderPagination(totalPages);
     }
 
-    if (searchInput) {
-        searchInput.addEventListener(
-            'input',
-            () => {
-                currentPage = 1;
-
-                renderTable();
-            }
-        );
-    }
+    searchInput?.addEventListener('input', () => {
+        currentPage = 1;
+        renderTable();
+    });
 
     renderTable();
 
+    /*
+    |--------------------------------------------------------------------------
+    | ELEMENT MODAL DETAIL
+    |--------------------------------------------------------------------------
+    */
+    const modal = $('#pengajuanModal');
+    const closeButton = $('#closePengajuanModal');
+    const closeFooter = $('#closePengajuanModalFooter');
+    const overlay = modal ? $('.pengajuan-modal-overlay', modal) : null;
 
-    /* MODAL */
-    const modal =
-        document.getElementById(
-            'pengajuanModal'
-        );
+    const detailCover = $('#detailCover');
+    const coverPlaceholder = $('#detailCoverPlaceholder');
 
-    const closeButton =
-        document.getElementById(
-            'closePengajuanModal'
-        );
+    const detailJudul = $('#detailJudulBuku');
+    const detailPengarang = $('#detailPengarang');
+    const detailPenerbit = $('#detailPenerbit');
+    const detailKategori = $('#detailKategori');
+    const detailJumlah = $('#detailJumlahBuku');
 
-    const closeFooter =
-        document.getElementById(
-            'closePengajuanModalFooter'
-        );
+    const detailTanggalPengajuan = $('#detailTanggalPengajuan');
+    const detailTanggalDisiapkan = $('#detailTanggalDisiapkan');
+    const detailBatasPengambilan = $('#detailBatasPengambilan');
+    const detailTanggalDiambil = $('#detailTanggalDiambil');
 
-    const overlay =
-        modal?.querySelector(
-            '.pengajuan-modal-overlay'
-        );
+    const detailNama = $('#detailNama');
+    const detailKelas = $('#detailKelas');
+    const detailStatus = $('#detailStatus');
+    const detailAlasan = $('#detailAlasanDitolak');
 
-    const detailId =
-        document.getElementById(
-            'detailPengajuanId'
-        );
+    const rowDisiapkan = $('#rowTanggalDisiapkan');
+    const rowBatas = $('#rowBatasPengambilan');
+    const rowDiambil = $('#rowTanggalDiambil');
 
-    const detailCover =
-        document.getElementById(
-            'detailCover'
-        );
+    const sectionMenunggu = $('#sectionMenunggu');
+    const sectionSiap = $('#sectionSiap');
+    const sectionDisetujui = $('#sectionDisetujui');
+    const sectionDitolak = $('#sectionDitolak');
+    const sectionDibatalkan = $('#sectionDibatalkan');
 
-    const coverPlaceholder =
-        document.getElementById(
-            'detailCoverPlaceholder'
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | NAVIGASI MULTI-BUKU
+    |--------------------------------------------------------------------------
+    */
+    const bookNavigation = $('#pengajuanBookNavigation');
+    const bookCounter = $('#pengajuanBookCounter');
+    const prevBook = $('#prevPengajuanBook');
+    const nextBook = $('#nextPengajuanBook');
 
-    const detailJudul =
-        document.getElementById(
-            'detailJudulBuku'
-        );
+    let daftarBukuModal = [];
+    let indeksBukuModal = 0;
 
-    const detailPengarang =
-        document.getElementById(
-            'detailPengarang'
-        );
+    function setText(element, value, fallback = '-') {
+        if (!element) return;
 
-    const detailPenerbit =
-        document.getElementById(
-            'detailPenerbit'
-        );
+        element.textContent = value === null || value === undefined || String(value).trim() === ''
+            ? fallback
+            : String(value);
+    }
 
-    const detailKategori =
-        document.getElementById(
-            'detailKategori'
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | SAMPUL BUKU
+    |--------------------------------------------------------------------------
+    */
+    function hideCover() {
+        if (detailCover) {
+            detailCover.onload = null;
+            detailCover.onerror = null;
+            detailCover.style.display = 'none';
+            detailCover.removeAttribute('src');
+        }
 
-    const detailTanggalPengajuan =
-        document.getElementById(
-            'detailTanggalPengajuan'
-        );
+        if (coverPlaceholder) {
+            coverPlaceholder.style.display = 'flex';
+        }
+    }
 
-    const detailTanggalDisiapkan =
-        document.getElementById(
-            'detailTanggalDisiapkan'
-        );
+    function showCover(url) {
+        if (!detailCover) return;
 
-    const detailBatasPengambilan =
-        document.getElementById(
-            'detailBatasPengambilan'
-        );
+        const cover = String(url || '').trim();
 
-    const detailTanggalDiambil =
-        document.getElementById(
-            'detailTanggalDiambil'
-        );
+        if (!cover) {
+            hideCover();
+            return;
+        }
 
-    const detailNama =
-        document.getElementById(
-            'detailNama'
-        );
+        detailCover.style.display = 'none';
 
-    const detailKelas =
-        document.getElementById(
-            'detailKelas'
-        );
+        if (coverPlaceholder) {
+            coverPlaceholder.style.display = 'flex';
+        }
 
-    const detailStatus =
-        document.getElementById(
-            'detailStatus'
-        );
+        detailCover.onload = function () {
+            detailCover.style.display = 'block';
 
-    const detailAlasan =
-        document.getElementById(
-            'detailAlasanDitolak'
-        );
+            if (coverPlaceholder) {
+                coverPlaceholder.style.display = 'none';
+            }
+        };
 
-    const rowDisiapkan =
-        document.getElementById(
-            'rowTanggalDisiapkan'
-        );
+        detailCover.onerror = function () {
+            detailCover.style.display = 'none';
 
-    const rowBatas =
-        document.getElementById(
-            'rowBatasPengambilan'
-        );
+            if (coverPlaceholder) {
+                coverPlaceholder.style.display = 'flex';
+            }
+        };
 
-    const rowDiambil =
-        document.getElementById(
-            'rowTanggalDiambil'
-        );
+        detailCover.src = cover;
+    }
 
-    const sectionMenunggu =
-        document.getElementById(
-            'sectionMenunggu'
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | DATA MULTI-BUKU
+    |--------------------------------------------------------------------------
+    */
+    function getBooks(row) {
+        try {
+            const parsed = JSON.parse(row.dataset.books || '[]');
 
-    const sectionSiap =
-        document.getElementById(
-            'sectionSiap'
-        );
+            if (Array.isArray(parsed)) {
+                return parsed.filter(book =>
+                    book !== null &&
+                    typeof book === 'object' &&
+                    !Array.isArray(book)
+                );
+            }
+        } catch (error) {
+            console.error('Data buku pengajuan tidak valid:', error);
+        }
 
-    const sectionDisetujui =
-        document.getElementById(
-            'sectionDisetujui'
-        );
+        return [];
+    }
 
-    const sectionDitolak =
-        document.getElementById(
-            'sectionDitolak'
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | RENDER INFORMASI BUKU
+    |--------------------------------------------------------------------------
+    */
+    function renderBook() {
+        const buku = daftarBukuModal[indeksBukuModal];
 
+        if (!buku) {
+            setText(detailJudul, '-');
+            setText(detailPengarang, '-');
+            setText(detailPenerbit, '-');
+            setText(detailKategori, '-');
+            setText(detailJumlah, 'Jumlah: -');
+
+            hideCover();
+
+            bookNavigation?.classList.add('single-book');
+
+            if (bookCounter) {
+                bookCounter.hidden = true;
+            }
+
+            if (prevBook) prevBook.disabled = true;
+            if (nextBook) nextBook.disabled = true;
+
+            return;
+        }
+
+        setText(detailJudul, buku.judul);
+        setText(detailPengarang, buku.pengarang);
+        setText(detailPenerbit, buku.penerbit);
+        setText(detailKategori, buku.kategori);
+
+        const jumlah = Math.max(1, parseInt(buku.jumlah, 10) || 1);
+
+        setText(detailJumlah, `Jumlah: ${jumlah} eksemplar`);
+
+        showCover(buku.cover);
+
+        const total = daftarBukuModal.length;
+        const banyakBuku = total > 1;
+
+        bookNavigation?.classList.toggle('single-book', !banyakBuku);
+
+        if (bookCounter) {
+            bookCounter.hidden = !banyakBuku;
+            bookCounter.textContent = banyakBuku ? `Buku ${indeksBukuModal + 1} dari ${total}` : '';
+        }
+
+        if (prevBook) {
+            prevBook.disabled = !banyakBuku;
+        }
+
+        if (nextBook) {
+            nextBook.disabled = !banyakBuku;
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PANAH BUKU
+    |--------------------------------------------------------------------------
+    */
+    function pindahBuku(arah) {
+        const total = daftarBukuModal.length;
+
+        if (total <= 1) return;
+
+        indeksBukuModal = (indeksBukuModal + arah + total) % total;
+
+        renderBook();
+    }
+
+    prevBook?.addEventListener('click', event => {
+        event.preventDefault();
+        pindahBuku(-1);
+    });
+
+    nextBook?.addEventListener('click', event => {
+        event.preventDefault();
+        pindahBuku(1);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | STATUS DAN TANGGAL
+    |--------------------------------------------------------------------------
+    */
     function hideSections() {
         [
             sectionMenunggu,
             sectionSiap,
             sectionDisetujui,
-            sectionDitolak
+            sectionDitolak,
+            sectionDibatalkan
         ].forEach(section => {
-            if (section) {
-                section.style.display =
-                    'none';
-            }
+            if (!section) return;
+
+            section.classList.remove('active');
+            section.style.display = 'none';
         });
     }
 
-    function setRowVisibility(
-        element,
-        visible
-    ) {
-        if (!element) {
-            return;
-        }
+    function showSection(section) {
+        if (!section) return;
 
-        element.style.display =
-            visible ? '' : 'none';
+        section.classList.add('active');
+        section.style.display = 'block';
+    }
+
+    function setRowVisibility(element, value) {
+        if (!element) return;
+
+        element.style.display = value && value !== '-' ? 'grid' : 'none';
     }
 
     function setStatus(status) {
-        if (!detailStatus) {
-            return;
-        }
+        if (!detailStatus) return;
 
-        detailStatus.className =
-            `pengajuan-status ${status}`;
-
-        const labels = {
-            menunggu: 'Menunggu',
-            siap: 'Siap',
-            disetujui: 'Disetujui',
-            ditolak: 'Ditolak'
-        };
-
-        detailStatus.textContent =
-            labels[status] || status;
+        detailStatus.className = `pengajuan-status ${status}`;
+        detailStatus.textContent = statusLabels[status] || status || '-';
     }
 
-    function openModal(row) {
-        if (!modal) {
+    /*
+    |--------------------------------------------------------------------------
+    | MODAL KONFIRMASI PEMBATALAN
+    |--------------------------------------------------------------------------
+    */
+    const modalKonfirmasi = $('#modalKonfirmasiBatalkan');
+    const overlayKonfirmasi = $('#overlayKonfirmasiBatalkan');
+    const btnBukaKonfirmasi = $('#btnBukaKonfirmasiBatalkan');
+    const btnKembaliKonfirmasi = $('#btnKembaliKonfirmasiBatalkan');
+    const formBatalkan = $('#formBatalkanPengajuan');
+    const btnKonfirmasiBatalkan = $('#btnKonfirmasiBatalkan');
+
+    let urlBatalkanAktif = '';
+    let sedangMengirim = false;
+
+    function updateCancelButton(row) {
+        const status = row.dataset.status || '';
+        const url = row.dataset.urlBatalkan || '';
+
+        const bolehBatalkan = status === 'menunggu' && url !== '';
+
+        urlBatalkanAktif = bolehBatalkan ? url : '';
+
+        if (btnBukaKonfirmasi) {
+            btnBukaKonfirmasi.hidden = !bolehBatalkan;
+            btnBukaKonfirmasi.disabled = !bolehBatalkan;
+        }
+
+        if (formBatalkan) {
+            if (bolehBatalkan) {
+                formBatalkan.setAttribute('action', url);
+            } else {
+                formBatalkan.removeAttribute('action');
+            }
+        }
+    }
+
+    function bukaModalKonfirmasi() {
+        if (!modalKonfirmasi || !formBatalkan || !urlBatalkanAktif) {
             return;
         }
 
-        const status =
-            row.dataset.status || '';
+        sedangMengirim = false;
 
-        if (detailId) {
-            detailId.textContent =
-                `ID Pengajuan #${row.dataset.id}`;
+        formBatalkan.setAttribute('action', urlBatalkanAktif);
+
+        if (btnKonfirmasiBatalkan) {
+            btnKonfirmasiBatalkan.disabled = false;
+            btnKonfirmasiBatalkan.innerHTML = '<i class="bi bi-check-lg"></i> Ya, Batalkan';
         }
 
-        if (detailJudul) {
-            detailJudul.textContent =
-                row.dataset.buku || '-';
+        modalKonfirmasi.classList.add('show');
+        modalKonfirmasi.setAttribute('aria-hidden', 'false');
+
+        btnKembaliKonfirmasi?.focus();
+    }
+
+    function tutupModalKonfirmasi() {
+        if (!modalKonfirmasi || sedangMengirim) {
+            return;
         }
 
-        if (detailPengarang) {
-            detailPengarang.textContent =
-                row.dataset.pengarang || '-';
-        }
+        modalKonfirmasi.classList.remove('show');
+        modalKonfirmasi.setAttribute('aria-hidden', 'true');
 
-        if (detailPenerbit) {
-            detailPenerbit.textContent =
-                row.dataset.penerbit || '-';
+        if (modal?.classList.contains('show')) {
+            btnBukaKonfirmasi?.focus();
         }
+    }
 
-        if (detailKategori) {
-            detailKategori.textContent =
-                row.dataset.kategori || '-';
-        }
+    btnBukaKonfirmasi?.addEventListener('click', event => {
+        event.preventDefault();
+        bukaModalKonfirmasi();
+    });
 
-        if (detailNama) {
-            detailNama.textContent =
-                row.dataset.nama || '-';
-        }
+    btnKembaliKonfirmasi?.addEventListener('click', tutupModalKonfirmasi);
+    overlayKonfirmasi?.addEventListener('click', tutupModalKonfirmasi);
 
-        if (detailKelas) {
-            detailKelas.textContent =
-                row.dataset.kelas || '-';
-        }
-
-        if (detailTanggalPengajuan) {
-            detailTanggalPengajuan.textContent =
-                row.dataset.tanggalPengajuan ||
-                '-';
-        }
-
-        if (detailTanggalDisiapkan) {
-            detailTanggalDisiapkan.textContent =
-                row.dataset.tanggalDisiapkan ||
-                '-';
-        }
-
-        if (detailBatasPengambilan) {
-            detailBatasPengambilan.textContent =
-                row.dataset.batasPengambilan ||
-                '-';
-        }
-
-        if (detailTanggalDiambil) {
-            detailTanggalDiambil.textContent =
-                row.dataset.tanggalDiambil ||
-                '-';
-        }
+    /*
+    |--------------------------------------------------------------------------
+    | SUBMIT BATALKAN
+    |--------------------------------------------------------------------------
+    */
+    formBatalkan?.addEventListener('submit', event => {
+        const action = formBatalkan.getAttribute('action');
 
         if (
-            detailCover &&
-            coverPlaceholder
+            sedangMengirim ||
+            !modalKonfirmasi?.classList.contains('show') ||
+            !urlBatalkanAktif ||
+            !action ||
+            action !== urlBatalkanAktif
         ) {
-            const cover =
-                row.dataset.cover || '';
-
-            if (cover) {
-                detailCover.src = cover;
-                detailCover.style.display =
-                    'block';
-
-                coverPlaceholder.style.display =
-                    'none';
-            } else {
-                detailCover.removeAttribute(
-                    'src'
-                );
-
-                detailCover.style.display =
-                    'none';
-
-                coverPlaceholder.style.display =
-                    'flex';
-            }
+            event.preventDefault();
+            return;
         }
+
+        sedangMengirim = true;
+
+        if (btnKonfirmasiBatalkan) {
+            btnKonfirmasiBatalkan.disabled = true;
+            btnKonfirmasiBatalkan.innerHTML = '<i class="bi bi-hourglass-split"></i> Memproses...';
+        }
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | BUKA MODAL DETAIL
+    |--------------------------------------------------------------------------
+    */
+    function openModal(row) {
+        if (!modal || !row) return;
+
+        const status = row.dataset.status || '';
+
+        setText(detailNama, row.dataset.nama);
+        setText(detailKelas, row.dataset.kelas);
+
+        setText(detailTanggalPengajuan, row.dataset.tanggalPengajuan);
+        setText(detailTanggalDisiapkan, row.dataset.tanggalDisiapkan);
+        setText(detailBatasPengambilan, row.dataset.batasPengambilan);
+        setText(detailTanggalDiambil, row.dataset.tanggalDiambil);
+
+        setRowVisibility(rowDisiapkan, row.dataset.tanggalDisiapkan);
+        setRowVisibility(rowBatas, row.dataset.batasPengambilan);
+        setRowVisibility(rowDiambil, row.dataset.tanggalDiambil);
 
         setStatus(status);
-
         hideSections();
 
-        setRowVisibility(
-            rowDisiapkan,
-            Boolean(
-                row.dataset.tanggalDisiapkan
-            )
-        );
+        const sections = {
+            menunggu: sectionMenunggu,
+            siap: sectionSiap,
+            disetujui: sectionDisetujui,
+            ditolak: sectionDitolak,
+            dibatalkan: sectionDibatalkan
+        };
 
-        setRowVisibility(
-            rowBatas,
-            Boolean(
-                row.dataset.batasPengambilan
-            )
-        );
+        showSection(sections[status]);
 
-        setRowVisibility(
-            rowDiambil,
-            Boolean(
-                row.dataset.tanggalDiambil
-            )
-        );
+        setText(detailAlasan, row.dataset.alasan, 'Tidak ada alasan penolakan.');
 
-        if (
-            status === 'menunggu' &&
-            sectionMenunggu
-        ) {
-            sectionMenunggu.style.display =
-                'block';
-        }
+        daftarBukuModal = getBooks(row);
+        indeksBukuModal = 0;
 
-        if (
-            status === 'siap' &&
-            sectionSiap
-        ) {
-            sectionSiap.style.display =
-                'block';
-        }
-
-        if (
-            status === 'disetujui' &&
-            sectionDisetujui
-        ) {
-            sectionDisetujui.style.display =
-                'block';
-        }
-
-        if (
-            status === 'ditolak' &&
-            sectionDitolak
-        ) {
-            sectionDitolak.style.display =
-                'block';
-
-            if (detailAlasan) {
-                detailAlasan.textContent =
-                    row.dataset.alasan ||
-                    'Tidak ada alasan penolakan.';
-            }
-        }
+        renderBook();
+        updateCancelButton(row);
 
         modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
 
-        modal.setAttribute(
-            'aria-hidden',
-            'false'
-        );
-
-        document.body.style.overflow =
-            'hidden';
+        document.body.style.overflow = 'hidden';
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | TUTUP MODAL DETAIL
+    |--------------------------------------------------------------------------
+    */
     function closeModal() {
-        if (!modal) {
-            return;
+        if (!modal) return;
+
+        if (modalKonfirmasi?.classList.contains('show')) {
+            tutupModalKonfirmasi();
         }
 
         modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
 
-        modal.setAttribute(
-            'aria-hidden',
-            'true'
-        );
+        document.body.style.overflow = '';
 
-        document.body.style.overflow =
-            '';
+        daftarBukuModal = [];
+        indeksBukuModal = 0;
+        urlBatalkanAktif = '';
     }
 
-    document
-        .querySelectorAll(
-            '.btn-detail-pengajuan'
-        )
-        .forEach(button => {
-            button.addEventListener(
-                'click',
-                () => {
-                    const row =
-                        button.closest(
-                            '.pengajuan-row'
-                        );
+    /*
+    |--------------------------------------------------------------------------
+    | EVENT DETAIL
+    |--------------------------------------------------------------------------
+    */
+    tableBody?.addEventListener('click', event => {
+        const button = event.target.closest('.btn-detail-pengajuan');
 
-                    if (row) {
-                        openModal(row);
-                    }
-                }
-            );
-        });
+        if (!button) return;
 
-    closeButton?.addEventListener(
-        'click',
-        closeModal
-    );
+        event.preventDefault();
 
-    closeFooter?.addEventListener(
-        'click',
-        closeModal
-    );
+        const row = button.closest('.pengajuan-row');
 
-    overlay?.addEventListener(
-        'click',
-        closeModal
-    );
-
-    document.addEventListener(
-        'keydown',
-        event => {
-            if (
-                event.key === 'Escape' &&
-                modal?.classList.contains(
-                    'show'
-                )
-            ) {
-                closeModal();
-            }
+        if (row) {
+            openModal(row);
         }
-    );
+    });
+
+    closeButton?.addEventListener('click', closeModal);
+    closeFooter?.addEventListener('click', closeModal);
+    overlay?.addEventListener('click', closeModal);
+
+    /*
+    |--------------------------------------------------------------------------
+    | ESCAPE
+    |--------------------------------------------------------------------------
+    */
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+
+        if (modalKonfirmasi?.classList.contains('show')) {
+            tutupModalKonfirmasi();
+            return;
+        }
+
+        if (modal?.classList.contains('show')) {
+            closeModal();
+        }
+    });
 });

@@ -1,6 +1,7 @@
 * {
     box-sizing: border-box;
 }
+
 .landing-katalog-page {
     width: 100%;
     min-height: calc(100vh - 78px);
@@ -74,6 +75,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     padding: 0 13px 0 14px;
     border: 1px solid #67b6eb;
     border-radius: 8px;
@@ -84,16 +86,23 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .landing-katalog-filter-button i {
+    flex-shrink: 0;
     color: #3d9be0;
     font-size: 14px;
     transition: transform 0.2s ease;
 }
 
-.landing-katalog-filter-select.open
-.landing-katalog-filter-button i {
+.landing-katalog-filter-select.open .landing-katalog-filter-button {
+    background: #ffffff;
+    border-color: #41a4e8;
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
+}
+
+.landing-katalog-filter-select.open .landing-katalog-filter-button i {
     transform: rotate(180deg);
 }
 
@@ -111,10 +120,11 @@
     border-radius: 8px;
     background: #ffffff;
     box-shadow: 0 6px 16px rgba(46, 78, 102, 0.12);
+    scrollbar-width: thin;
+    scrollbar-color: #9ccded transparent;
 }
 
-.landing-katalog-filter-select.open
-.landing-katalog-filter-options {
+.landing-katalog-filter-select.open .landing-katalog-filter-options {
     display: block;
 }
 
@@ -144,6 +154,19 @@
     background: #dceeff;
     color: #318fd2;
     font-weight: 600;
+}
+
+.landing-katalog-filter-options::-webkit-scrollbar {
+    width: 4px;
+}
+
+.landing-katalog-filter-options::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.landing-katalog-filter-options::-webkit-scrollbar-thumb {
+    background: #9ccded;
+    border-radius: 10px;
 }
 
 /* CARD UTAMA */
@@ -488,25 +511,20 @@
 
 /* RESPONSIVE - LAPTOP */
 @media (max-width: 1350px) {
-
     .landing-katalog-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-
 }
 
 /* RESPONSIVE - LAPTOP KECIL */
 @media (max-width: 1150px) {
-
     .landing-katalog-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-
 }
 
 /* RESPONSIVE - TABLET */
 @media (max-width: 950px) {
-
     .landing-katalog-toolbar {
         width: 88%;
     }
@@ -514,7 +532,6 @@
     .landing-katalog-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-
 }
 
 /* RESPONSIVE */

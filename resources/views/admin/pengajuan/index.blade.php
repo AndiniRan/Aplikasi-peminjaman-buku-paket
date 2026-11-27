@@ -3,14 +3,11 @@
 @section('title', 'Pengajuan Peminjaman')
 @section('page-title', 'Pengajuan Peminjaman')
 
-@vite([
-    'resources/css/adminPengajuan.css',
-    'resources/js/adminPengajuan.js'
-])
-
 @section('content')
-<div class="pengajuan-page">
 
+@vite(['resources/css/adminPengajuan.css', 'resources/js/adminPengajuan.js'])
+
+<div class="pengajuan-page">
     <div class="pengajuan-card">
 
         <div class="pengajuan-title">
@@ -31,38 +28,18 @@
             </div>
         @endif
 
-        <form
-            action="{{ route('admin.pengajuan.index') }}"
-            method="GET"
-            class="pengajuan-filter-form"
-        >
+        <!-- FILTER -->
+        <form action="{{ route('admin.pengajuan.index') }}" method="GET" class="pengajuan-filter-form">
 
+            <!-- STATUS -->
             <div class="pengajuan-filter-group">
                 <label>Status</label>
 
-                <div
-                    class="pengajuan-filter-select"
-                    id="statusFilterDropdown"
-                >
-                    <input
-                        type="hidden"
-                        name="status"
-                        id="statusFilterInput"
-                        value="{{ $statusFilter ?? '' }}"
-                    >
+                <div class="pengajuan-filter-select" id="statusFilterDropdown">
+                    <input type="hidden" name="status" id="statusFilterInput" value="{{ $statusFilter ?? '' }}">
 
-                    <button
-                        type="button"
-                        class="pengajuan-filter-button"
-                        id="statusFilterButton"
-                    >
-                        <span
-                            id="statusFilterText"
-                            data-selected-status="{{ $statusFilter ?? '' }}"
-                        >
-                            Semua
-                        </span>
-
+                    <button type="button" class="pengajuan-filter-button" id="statusFilterButton">
+                        <span id="statusFilterText" data-selected-status="{{ $statusFilter ?? '' }}">Semua</span>
                         <i class="bi bi-chevron-down"></i>
                     </button>
 
@@ -72,48 +49,32 @@
                         <button type="button" data-value="siap">Siap</button>
                         <button type="button" data-value="disetujui">Disetujui</button>
                         <button type="button" data-value="ditolak">Ditolak</button>
+                        <button type="button" data-value="dibatalkan">Dibatalkan</button>
                     </div>
                 </div>
             </div>
 
+            <!-- TANGGAL AWAL -->
             <div class="pengajuan-filter-group">
                 <label>Tanggal Awal</label>
 
                 <div class="pengajuan-date-picker" data-date-picker>
-                    <input
-                        type="hidden"
-                        name="tanggal_awal"
-                        value="{{ request()->get('tanggal_awal') }}"
-                        data-date-value
-                    >
+                    <input type="hidden" name="tanggal_awal" value="{{ request()->get('tanggal_awal') }}" data-date-value>
 
-                    <button
-                        type="button"
-                        class="pengajuan-date-button"
-                        data-date-button
-                    >
+                    <button type="button" class="pengajuan-date-button" data-date-button>
                         <span data-date-text>Pilih tanggal</span>
                         <i class="bi bi-calendar3"></i>
                     </button>
 
                     <div class="pengajuan-calendar">
-
                         <div class="pengajuan-calendar-header">
-                            <button
-                                type="button"
-                                data-calendar-prev
-                                aria-label="Bulan sebelumnya"
-                            >
+                            <button type="button" data-calendar-prev aria-label="Bulan sebelumnya">
                                 <i class="bi bi-chevron-left"></i>
                             </button>
 
                             <strong data-calendar-title></strong>
 
-                            <button
-                                type="button"
-                                data-calendar-next
-                                aria-label="Bulan berikutnya"
-                            >
+                            <button type="button" data-calendar-next aria-label="Bulan berikutnya">
                                 <i class="bi bi-chevron-right"></i>
                             </button>
                         </div>
@@ -128,53 +89,32 @@
                             <span>Sab</span>
                         </div>
 
-                        <div
-                            class="pengajuan-calendar-grid"
-                            data-calendar-grid
-                        ></div>
-
+                        <div class="pengajuan-calendar-grid" data-calendar-grid></div>
                     </div>
                 </div>
             </div>
 
+            <!-- TANGGAL AKHIR -->
             <div class="pengajuan-filter-group">
                 <label>Tanggal Akhir</label>
 
                 <div class="pengajuan-date-picker" data-date-picker>
-                    <input
-                        type="hidden"
-                        name="tanggal_akhir"
-                        value="{{ request()->get('tanggal_akhir') }}"
-                        data-date-value
-                    >
+                    <input type="hidden" name="tanggal_akhir" value="{{ request()->get('tanggal_akhir') }}" data-date-value>
 
-                    <button
-                        type="button"
-                        class="pengajuan-date-button"
-                        data-date-button
-                    >
+                    <button type="button" class="pengajuan-date-button" data-date-button>
                         <span data-date-text>Pilih tanggal</span>
                         <i class="bi bi-calendar3"></i>
                     </button>
 
                     <div class="pengajuan-calendar">
-
                         <div class="pengajuan-calendar-header">
-                            <button
-                                type="button"
-                                data-calendar-prev
-                                aria-label="Bulan sebelumnya"
-                            >
+                            <button type="button" data-calendar-prev aria-label="Bulan sebelumnya">
                                 <i class="bi bi-chevron-left"></i>
                             </button>
 
                             <strong data-calendar-title></strong>
 
-                            <button
-                                type="button"
-                                data-calendar-next
-                                aria-label="Bulan berikutnya"
-                            >
+                            <button type="button" data-calendar-next aria-label="Bulan berikutnya">
                                 <i class="bi bi-chevron-right"></i>
                             </button>
                         </div>
@@ -189,51 +129,33 @@
                             <span>Sab</span>
                         </div>
 
-                        <div
-                            class="pengajuan-calendar-grid"
-                            data-calendar-grid
-                        ></div>
-
+                        <div class="pengajuan-calendar-grid" data-calendar-grid></div>
                     </div>
                 </div>
             </div>
 
+            <!-- TOMBOL FILTER -->
             <div class="pengajuan-filter-actions">
-
-                <button
-                    type="submit"
-                    class="pengajuan-btn-filter"
-                >
+                <button type="submit" class="pengajuan-btn-filter">
                     <i class="bi bi-search"></i>
                     Tampilkan
                 </button>
 
-                <a
-                    href="{{ route('admin.pengajuan.index') }}"
-                    class="pengajuan-btn-refresh"
-                >
+                <a href="{{ route('admin.pengajuan.index') }}" class="pengajuan-btn-refresh">
                     <i class="bi bi-arrow-clockwise"></i>
                     Refresh
                 </a>
-
             </div>
 
         </form>
 
+        <!-- SHOW ENTRIES DAN SEARCH -->
         <div class="pengajuan-control-row">
-
             <div class="pengajuan-show-control">
                 <span>Show</span>
 
-                <div
-                    class="entries-filter-select"
-                    id="entriesDropdown"
-                >
-                    <button
-                        type="button"
-                        class="entries-filter-button"
-                        id="entriesButton"
-                    >
+                <div class="entries-filter-select" id="entriesDropdown">
+                    <button type="button" class="entries-filter-button" id="entriesButton">
                         <span id="entriesValue">10</span>
                         <i class="bi bi-chevron-down"></i>
                     </button>
@@ -251,21 +173,13 @@
 
             <div class="pengajuan-search">
                 <i class="bi bi-search"></i>
-
-                <input
-                    type="text"
-                    id="pengajuanSearch"
-                    placeholder="Cari pengajuan..."
-                    autocomplete="off"
-                >
+                <input type="text" id="pengajuanSearch" placeholder="Cari pengajuan..." autocomplete="off">
             </div>
-
         </div>
 
+        <!-- TABEL PENGAJUAN -->
         <div class="pengajuan-table-wrapper">
-
             <table class="pengajuan-table">
-
                 <thead>
                     <tr>
                         <th class="col-no">No</th>
@@ -282,24 +196,47 @@
                 </thead>
 
                 <tbody id="pengajuanTableBody">
-
                     @forelse($pengajuan as $item)
+                        @php
+                            $daftarBuku = collect($item->detailPengajuan ?? [])
+                                ->map(function ($detail) {
+                                    $buku = $detail->buku;
 
-                        <tr
-                            class="pengajuan-row"
+                                    return [
+                                        'judul' => $buku->judul ?? '-',
+                                        'pengarang' => $buku->pengarang ?? '-',
+                                        'penerbit' => $buku->penerbit ?? '-',
+                                        'kategori' => $buku?->kategori?->nama_kategori ?? '-',
+                                        'cover' => $buku?->sampul ? asset('storage/' . $buku->sampul) : '',
+                                        'jumlah' => (int) ($detail->jumlah ?? 1),
+                                    ];
+                                })
+                                ->values()
+                                ->all();
 
-                            data-search="
-                                {{ $item->user->name ?? '' }}
-                                {{ $item->user->kelas ?? '' }}
-                                {{ $item->buku->judul ?? '' }}
-                                {{ $item->status }}
-                            "
+                            if (empty($daftarBuku) && $item->buku) {
+                                $daftarBuku[] = [
+                                    'judul' => $item->buku->judul ?? '-',
+                                    'pengarang' => $item->buku->pengarang ?? '-',
+                                    'penerbit' => $item->buku->penerbit ?? '-',
+                                    'kategori' => $item->buku?->kategori?->nama_kategori ?? '-',
+                                    'cover' => $item->buku->sampul ? asset('storage/' . $item->buku->sampul) : '',
+                                    'jumlah' => 1,
+                                ];
+                            }
 
+                            $jumlahJudul = count($daftarBuku);
+                            $judulPertama = $daftarBuku[0]['judul'] ?? '-';
+                            $semuaJudul = collect($daftarBuku)->pluck('judul')->implode(' ');
+                        @endphp
+
+                        <tr class="pengajuan-row"
+                            data-search="{{ $item->user->name ?? '' }} {{ $item->user->kelas ?? '' }} {{ $semuaJudul }} {{ $item->status }}"
                             data-id="{{ $item->pengajuan_id }}"
                             data-nama="{{ $item->user->name ?? '-' }}"
                             data-kelas="{{ $item->user->kelas ?? '-' }}"
-
-                            data-buku="{{ $item->buku->judul ?? '-' }}"
+                            data-buku="{{ $judulPertama }}"
+                            data-books="{{ json_encode($daftarBuku, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG) }}"
                             data-penerbit="{{ $item->buku->penerbit ?? '-' }}"
                             data-pengarang="{{ $item->buku->pengarang ?? '-' }}"
 
@@ -316,193 +253,133 @@
                             @endif
 
                             data-status="{{ $item->status }}"
-
                             data-tanggal-pengajuan="{{ $item->tanggal_pengajuan ? $item->tanggal_pengajuan->format('d/m/Y H:i') : '-' }}"
                             data-tanggal-disiapkan="{{ $item->tanggal_disiapkan ? $item->tanggal_disiapkan->format('d/m/Y H:i') : '' }}"
                             data-batas-pengambilan="{{ $item->batas_pengambilan ? $item->batas_pengambilan->format('d/m/Y H:i') : '' }}"
                             data-tanggal-diambil="{{ $item->tanggal_diambil ? $item->tanggal_diambil->format('d/m/Y H:i') : '' }}"
-
                             data-alasan="{{ $item->alasan_ditolak ?? '' }}"
-
                             data-url-siap="{{ route('admin.pengajuan.siap', $item->pengajuan_id) }}"
                             data-url-tolak="{{ route('admin.pengajuan.tolak', $item->pengajuan_id) }}"
-                            data-url-diambil="{{ route('admin.pengajuan.diambil', $item->pengajuan_id) }}"
-                        >
+                            data-url-diambil="{{ route('admin.pengajuan.diambil', $item->pengajuan_id) }}">
 
-                            <td class="text-center row-number">
-                                {{ $loop->iteration }}
-                            </td>
+                            <td class="text-center row-number">{{ $loop->iteration }}</td>
+                            <td class="text-center">{{ $item->tanggal_pengajuan ? $item->tanggal_pengajuan->format('d/m/Y') : '-' }}</td>
+                            <td class="text-center">{{ $item->tanggal_disiapkan ? $item->tanggal_disiapkan->format('d/m/Y') : '-' }}</td>
+                            <td class="text-center">{{ $item->batas_pengambilan ? $item->batas_pengambilan->format('d/m/Y') : '-' }}</td>
+                            <td class="text-center">{{ $item->tanggal_diambil ? $item->tanggal_diambil->format('d/m/Y') : '-' }}</td>
+                            <td class="pengajuan-name-cell">{{ $item->user->name ?? '-' }}</td>
+                            <td class="text-center">{{ $item->user->kelas ?? '-' }}</td>
 
-                            <td class="text-center">
-                                {{ $item->tanggal_pengajuan ? $item->tanggal_pengajuan->format('d/m/Y') : '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item->tanggal_disiapkan ? $item->tanggal_disiapkan->format('d/m/Y') : '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item->batas_pengambilan ? $item->batas_pengambilan->format('d/m/Y') : '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item->tanggal_diambil ? $item->tanggal_diambil->format('d/m/Y') : '-' }}
-                            </td>
-
-                            <td class="pengajuan-name-cell">
-                                {{ $item->user->name ?? '-' }}
-                            </td>
-
-                            <td class="text-center">
-                                {{ $item->user->kelas ?? '-' }}
-                            </td>
-
+                            <!-- JUDUL BUKU -->
                             <td class="pengajuan-book-cell">
-                                {{ $item->buku->judul ?? '-' }}
-                            </td>
+                                <span class="pengajuan-book-first">{{ $judulPertama }}</span>
 
-                            <td class="text-center">
-
-                                @if($item->status == 'menunggu')
-                                    <span class="pengajuan-status menunggu">
-                                        Menunggu
-                                    </span>
-                                @elseif($item->status == 'siap')
-                                    <span class="pengajuan-status siap">
-                                        Siap
-                                    </span>
-                                @elseif($item->status == 'disetujui')
-                                    <span class="pengajuan-status disetujui">
-                                        Disetujui
-                                    </span>
-                                @elseif($item->status == 'ditolak')
-                                    <span class="pengajuan-status ditolak">
-                                        Ditolak
-                                    </span>
+                                @if($jumlahJudul > 1)
+                                    <span class="pengajuan-more-books">+{{ $jumlahJudul - 1 }} buku lainnya</span>
                                 @endif
-
                             </td>
 
+                            <!-- STATUS -->
+                            <td class="text-center">
+                                @if($item->status == 'menunggu')
+                                    <span class="pengajuan-status menunggu">Menunggu</span>
+                                @elseif($item->status == 'siap')
+                                    <span class="pengajuan-status siap">Siap</span>
+                                @elseif($item->status == 'disetujui')
+                                    <span class="pengajuan-status disetujui">Disetujui</span>
+                                @elseif($item->status == 'ditolak')
+                                    <span class="pengajuan-status ditolak">Ditolak</span>
+                                @elseif($item->status == 'dibatalkan')
+                                    <span class="pengajuan-status dibatalkan">Dibatalkan</span>
+                                @endif
+                            </td>
+
+                            <!-- AKSI -->
                             <td>
                                 <div class="pengajuan-actions">
-
-                                    <button
-                                        type="button"
-                                        class="pengajuan-action-btn view btn-detail-pengajuan"
-                                        title="Detail"
-                                    >
-                                        <i class="bi bi-eye-fill"></i>
+                                    <button type="button" class="pengajuan-action-btn view btn-detail-pengajuan" title="Detail">
+                                        <i class="bi bi-eye"></i>
                                     </button>
-
                                 </div>
                             </td>
-
                         </tr>
-
                     @empty
-
                         <tr id="pengajuan-empty-row">
                             <td colspan="10">
                                 <div class="pengajuan-empty">
                                     <i class="bi bi-inbox"></i>
-
-                                    <strong>
-                                        Belum ada data pengajuan peminjaman
-                                    </strong>
-
-                                    <span>
-                                        Belum ada yang mengajukan buku
-                                    </span>
+                                    <strong>Belum ada data pengajuan peminjaman</strong>
+                                    <span>Belum ada yang mengajukan buku</span>
                                 </div>
                             </td>
                         </tr>
-
                     @endforelse
-
                 </tbody>
-
             </table>
-
         </div>
 
+        <!-- FOOTER TABEL -->
         <div class="pengajuan-table-footer">
-
-            <div
-                class="pengajuan-info"
-                id="pengajuanInfo"
-            >
-                Belum ada data pengajuan
-            </div>
-
-            <div
-                class="pengajuan-pagination"
-                id="pengajuanPagination"
-            ></div>
-
+            <div class="pengajuan-info" id="pengajuanInfo">Belum ada data pengajuan</div>
+            <div class="pengajuan-pagination" id="pengajuanPagination"></div>
         </div>
 
     </div>
-
 </div>
 
-
-{{-- DETAIL PENGAJUAN --}}
-<div
-    class="pengajuan-modal"
-    id="pengajuanModal"
-    aria-hidden="true"
->
-
+<!-- DETAIL PENGAJUAN -->
+<div class="pengajuan-modal" id="pengajuanModal" aria-hidden="true">
     <div class="pengajuan-modal-overlay"></div>
 
     <div class="pengajuan-modal-dialog">
 
+        <!-- HEADER -->
         <div class="pengajuan-modal-header">
             <h3>Detail Pengajuan Peminjaman</h3>
 
-            <button
-                type="button"
-                class="pengajuan-modal-close"
-                id="closePengajuanModal"
-            >
+            <button type="button" class="pengajuan-modal-close" id="closePengajuanModal">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
 
+        <!-- BODY -->
         <div class="pengajuan-modal-body">
-
             <div class="pengajuan-detail-layout">
 
-                {{-- BUKU --}}
+                <!-- BUKU -->
                 <div class="pengajuan-book-preview">
+                    <h4 class="pengajuan-book-label">Buku</h4>
 
-                    <h4 class="pengajuan-book-label">
-                        Buku
-                    </h4>
+                    <!-- NAVIGASI BUKU -->
+                    <div class="pengajuan-book-navigation" id="pengajuanBookNavigation">
+                        <button type="button" class="pengajuan-book-arrow" id="prevPengajuanBook" aria-label="Buku sebelumnya">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
 
-                    <div class="pengajuan-cover-wrapper">
+                        <div class="pengajuan-cover-wrapper">
+                            <img src="" alt="Sampul Buku" id="detailCover">
 
-                        <img
-                            src=""
-                            alt="Sampul Buku"
-                            id="detailCover"
-                        >
-
-                        <div
-                            class="pengajuan-cover-placeholder"
-                            id="detailCoverPlaceholder"
-                        >
-                            <i class="bi bi-book"></i>
+                            <div class="pengajuan-cover-placeholder" id="detailCoverPlaceholder">
+                                <i class="bi bi-book"></i>
+                            </div>
                         </div>
 
+                        <button type="button" class="pengajuan-book-arrow" id="nextPengajuanBook" aria-label="Buku berikutnya">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
                     </div>
 
-                    <h4 id="detailJudulBuku">
-                        -
-                    </h4>
+                    <!-- COUNTER BUKU -->
+                    <div class="pengajuan-book-counter" id="pengajuanBookCounter" hidden></div>
 
+                    <!-- JUDUL -->
+                    <h4 id="detailJudulBuku">-</h4>
+
+                    <!-- JUMLAH EKSEMPLAR -->
+                    <div class="pengajuan-book-quantity" id="detailJumlahBuku">Jumlah: -</div>
+
+                    <!-- INFORMASI BUKU -->
                     <div class="pengajuan-book-meta">
-
                         <div>
                             <span>Penerbit</span>
                             <b>:</b>
@@ -514,294 +391,153 @@
                             <b>:</b>
                             <span id="detailKategori">-</span>
                         </div>
-
                     </div>
 
-                    <span
-                        id="detailPengarang"
-                        hidden
-                    ></span>
-
+                    <span id="detailPengarang" hidden></span>
                 </div>
 
-
-                {{-- DETAIL --}}
+                <!-- DETAIL -->
                 <div class="pengajuan-detail-content">
-
                     <div class="pengajuan-detail-list">
 
+                        <!-- TANGGAL PENGAJUAN -->
                         <div class="pengajuan-detail-row">
                             <i class="bi bi-calendar3"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Tanggal Pengajuan
-                            </span>
-
+                            <span class="pengajuan-detail-label">Tanggal Pengajuan</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailTanggalPengajuan"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailTanggalPengajuan">-</span>
                         </div>
 
-                        <div
-                            class="pengajuan-detail-row"
-                            id="rowTanggalDisiapkan"
-                        >
+                        <!-- TANGGAL DISIAPKAN -->
+                        <div class="pengajuan-detail-row" id="rowTanggalDisiapkan">
                             <i class="bi bi-calendar3"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Tanggal Disiapkan
-                            </span>
-
+                            <span class="pengajuan-detail-label">Tanggal Disiapkan</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailTanggalDisiapkan"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailTanggalDisiapkan">-</span>
                         </div>
 
-                        <div
-                            class="pengajuan-detail-row"
-                            id="rowBatasPengambilan"
-                        >
+                        <!-- BATAS PENGAMBILAN -->
+                        <div class="pengajuan-detail-row" id="rowBatasPengambilan">
                             <i class="bi bi-calendar3"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Batas Pengambilan
-                            </span>
-
+                            <span class="pengajuan-detail-label">Batas Pengambilan</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailBatasPengambilan"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailBatasPengambilan">-</span>
                         </div>
 
-                        <div
-                            class="pengajuan-detail-row"
-                            id="rowTanggalDiambil"
-                        >
+                        <!-- TANGGAL DIAMBIL -->
+                        <div class="pengajuan-detail-row" id="rowTanggalDiambil">
                             <i class="bi bi-calendar3"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Tanggal Diambil
-                            </span>
-
+                            <span class="pengajuan-detail-label">Tanggal Diambil</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailTanggalDiambil"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailTanggalDiambil">-</span>
                         </div>
 
+                        <!-- NAMA MEMBER -->
                         <div class="pengajuan-detail-row">
                             <i class="bi bi-person"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Nama Lengkap
-                            </span>
-
+                            <span class="pengajuan-detail-label">Nama Lengkap</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailNama"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailNama">-</span>
                         </div>
 
+                        <!-- KELAS -->
                         <div class="pengajuan-detail-row">
-                            <i class="bi bi-star-fill"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Kelas
-                            </span>
-
+                            <i class="bi bi-mortarboard"></i>
+                            <span class="pengajuan-detail-label">Kelas</span>
                             <span class="pengajuan-detail-separator">:</span>
-
-                            <span
-                                class="pengajuan-detail-value"
-                                id="detailKelas"
-                            >
-                                -
-                            </span>
+                            <span class="pengajuan-detail-value" id="detailKelas">-</span>
                         </div>
 
+                        <!-- STATUS -->
                         <div class="pengajuan-detail-row">
-                            <i class="bi bi-bullseye"></i>
-
-                            <span class="pengajuan-detail-label">
-                                Status
-                            </span>
-
+                            <i class="bi bi-clipboard-check"></i>
+                            <span class="pengajuan-detail-label">Status</span>
                             <span class="pengajuan-detail-separator">:</span>
 
                             <span class="pengajuan-detail-value">
-                                <span
-                                    class="pengajuan-status"
-                                    id="detailStatus"
-                                >
-                                    -
-                                </span>
+                                <span class="pengajuan-status" id="detailStatus">-</span>
                             </span>
                         </div>
 
                     </div>
 
-
-                    {{-- MENUNGGU --}}
-                    <div
-                        class="pengajuan-figma-state menunggu"
-                        id="sectionMenunggu"
-                    >
+                    <!-- MENUNGGU -->
+                    <div class="pengajuan-figma-state menunggu" id="sectionMenunggu">
                         <div class="pengajuan-reject-title">
                             <i class="bi bi-exclamation-circle-fill"></i>
                             Alasan Ditolak
                         </div>
 
-                        <textarea
-                            id="rejectReason"
-                            placeholder="Masukan alasan ditolak (opsional)"
-                        ></textarea>
+                        <textarea id="rejectReason" placeholder="Masukan alasan ditolak (opsional)"></textarea>
 
-                        <small>
-                            Alasan akan terlihat oleh member yang mengajukan
-                        </small>
+                        <small>Alasan akan terlihat oleh member yang mengajukan</small>
                     </div>
 
+                    <!-- SIAP -->
+                    <div class="pengajuan-figma-state message" id="sectionSiap">Pengajuan ini menunggu buku diambil</div>
 
-                    {{-- SIAP --}}
-                    <div
-                        class="pengajuan-figma-state message"
-                        id="sectionSiap"
-                    >
-                        Pengajuan ini menunggu buku diambil
-                    </div>
+                    <!-- DISETUJUI -->
+                    <div class="pengajuan-figma-state message" id="sectionDisetujui">Pengajuan ini telah disetujui</div>
 
-
-                    {{-- DISETUJUI --}}
-                    <div
-                        class="pengajuan-figma-state message"
-                        id="sectionDisetujui"
-                    >
-                        Pengajuan ini telah disetujui
-                    </div>
-
-
-                    {{-- DITOLAK --}}
-                    <div
-                        class="pengajuan-figma-state ditolak"
-                        id="sectionDitolak"
-                    >
+                    <!-- DITOLAK -->
+                    <div class="pengajuan-figma-state ditolak" id="sectionDitolak">
                         <div class="pengajuan-reject-title">
                             <i class="bi bi-exclamation-circle-fill"></i>
                             Alasan Ditolak
                         </div>
 
-                        <div
-                            class="pengajuan-reject-result"
-                            id="detailAlasanDitolak"
-                        >
-                            -
+                        <div class="pengajuan-reject-result" id="detailAlasanDitolak">-</div>
+                    </div>
+
+                    <!-- DIBATALKAN -->
+                    <div class="pengajuan-figma-state dibatalkan" id="sectionDibatalkan">
+                        <div class="pengajuan-reject-title">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                            Keterangan Pembatalan
                         </div>
+
+                        <div class="pengajuan-reject-result" id="detailAlasanDibatalkan">Pengajuan ini dibatalkan oleh member.</div>
                     </div>
 
                 </div>
-
             </div>
-
         </div>
 
-
+        <!-- FOOTER MODAL -->
         <div class="pengajuan-modal-footer">
-
             <div class="pengajuan-modal-footer-left">
 
-                <form
-                    method="POST"
-                    id="formSiap"
-                    class="pengajuan-action-form"
-                >
+                <form method="POST" id="formSiap" class="pengajuan-action-form">
                     @csrf
                     @method('PATCH')
 
-                    <button
-                        type="submit"
-                        class="pengajuan-modal-btn ready"
-                    >
-                        Siap Diambil
-                    </button>
+                    <button type="submit" class="pengajuan-modal-btn ready">Siap Diambil</button>
                 </form>
 
-                <form
-                    method="POST"
-                    id="formDiambil"
-                    class="pengajuan-action-form"
-                >
+                <form method="POST" id="formDiambil" class="pengajuan-action-form">
                     @csrf
                     @method('PATCH')
 
-                    <button
-                        type="submit"
-                        class="pengajuan-modal-btn taken"
-                    >
-                        Sudah Diambil
-                    </button>
+                    <button type="submit" class="pengajuan-modal-btn taken">Sudah Diambil</button>
                 </form>
 
             </div>
 
             <div class="pengajuan-modal-footer-right">
-
-                <form
-                    method="POST"
-                    id="formTolak"
-                    class="pengajuan-action-form"
-                >
+                <form method="POST" id="formTolak" class="pengajuan-action-form">
                     @csrf
                     @method('PATCH')
 
-                    <input
-                        type="hidden"
-                        name="alasan_ditolak"
-                        id="rejectReasonInput"
-                    >
+                    <input type="hidden" name="alasan_ditolak" id="rejectReasonInput">
 
-                    <button
-                        type="submit"
-                        class="pengajuan-modal-btn reject"
-                    >
-                        Tolak
-                    </button>
+                    <button type="submit" class="pengajuan-modal-btn reject">Tolak</button>
                 </form>
 
-                <button
-                    type="button"
-                    class="pengajuan-modal-btn close"
-                    id="closePengajuanModalFooter"
-                >
-                    Tutup
-                </button>
-
+                <button type="button" class="pengajuan-modal-btn close" id="closePengajuanModalFooter">Tutup</button>
             </div>
-
         </div>
 
     </div>
-
 </div>
+
 @endsection

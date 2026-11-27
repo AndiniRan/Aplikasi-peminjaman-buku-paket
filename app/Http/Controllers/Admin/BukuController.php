@@ -7,6 +7,8 @@ use App\Imports\BukuImport;
 use App\Models\Buku;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
@@ -45,7 +47,8 @@ class BukuController extends Controller
             'judul' => 'required|string|max:255',
             'penerbit' => 'required|string|max:150',
             'pengarang' => 'required|string|max:150',
-            'tahun_terbit' => 'required|integer|min:1900|max:' . (date('Y') + 1),
+            'tahun_terbit' => 'required|integer|min:1900|max:' .
+                (date('Y') + 1),
             'total_stok' => 'required|integer|min:0|max:100000',
             'sampul' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -56,8 +59,7 @@ class BukuController extends Controller
                 ->store('sampul-buku', 'public');
         }
 
-        $validated['stok_tersedia'] =
-            $validated['total_stok'];
+        $validated['stok_tersedia'] = $validated['total_stok'];
 
         Buku::create($validated);
 
@@ -100,14 +102,13 @@ class BukuController extends Controller
             'judul' => 'required|string|max:255',
             'penerbit' => 'required|string|max:150',
             'pengarang' => 'required|string|max:150',
-            'tahun_terbit' => 'required|integer|min:1900|max:' . (date('Y') + 1),
+            'tahun_terbit' => 'required|integer|min:1900|max:' .
+                (date('Y') + 1),
             'total_stok' => 'required|integer|min:0|max:100000',
             'sampul' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        $sedangDipinjam =
-            $buku->total_stok -
-            $buku->stok_tersedia;
+        $sedangDipinjam = $buku->total_stok - $buku->stok_tersedia;
 
         if (
             $validated['total_stok'] <
@@ -116,8 +117,7 @@ class BukuController extends Controller
             return back()
                 ->withInput()
                 ->withErrors([
-                    'total_stok' =>
-                        'Total stok tidak boleh lebih kecil dari jumlah buku yang sedang dipinjam.',
+                    'total_stok' => 'Total stok tidak boleh lebih kecil dari jumlah buku yang sedang dipinjam.',
                 ]);
         }
 
@@ -126,7 +126,6 @@ class BukuController extends Controller
             $sedangDipinjam;
 
         if ($request->hasFile('sampul')) {
-
             if (
                 $buku->sampul &&
                 Storage::disk('public')
@@ -161,8 +160,7 @@ class BukuController extends Controller
             return redirect()
                 ->route('admin.buku.index')
                 ->with(
-                    'error',
-                    'Buku tidak dapat dihapus karena masih sedang dipinjam.'
+                    'error', 'Buku tidak dapat dihapus karena masih sedang dipinjam.'
                 );
         }
 
@@ -205,27 +203,46 @@ class BukuController extends Controller
     {
         $request->validate([
             'file_excel' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ], [
+            'file_excel.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'file_excel.mimes' => 'Format file harus XLSX, XLS, atau CSV.',
+            'file_excel.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
+        $import = new BukuImport();
+
         try {
-            Excel::import(
-                new BukuImport(),
-                $request->file('file_excel')
-            );
+            DB::transaction(function () use ($import, $request) {
+                Excel::import(
+                    $import,
+                    $request->file('file_excel')
+                );
+            });
+
         } catch (ValidationException $e) {
             throw $e;
+
         } catch (Throwable $e) {
-            return back()->with(
-                'error',
-                'Import buku gagal. Periksa kembali format file Excel.'
-            );
+            Log::error('Import buku gagal', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
+            return back()->withErrors([
+                'file_excel' =>
+                    'Import buku gagal: ' .
+                    $e->getMessage()
+            ]);
         }
 
         return redirect()
             ->route('admin.buku.index')
             ->with(
                 'success',
-                'Data buku berhasil diimport.'
+                'Import buku selesai. ' .
+                $import->berhasil . ' buku berhasil ditambahkan, ' .
+                $import->dilewati . ' buku duplikat dilewati.'
             );
     }
 }

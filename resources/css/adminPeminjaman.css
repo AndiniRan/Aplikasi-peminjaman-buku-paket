@@ -1,6 +1,4 @@
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 .transaksi-page,
 .transaksi-form-page {
@@ -11,7 +9,7 @@
 .transaksi-page *,
 .transaksi-form-page * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(77, 160, 219, 0.45) transparent;
+    scrollbar-color: rgba(77, 160, 219, .45) transparent;
 }
 
 .transaksi-page *::-webkit-scrollbar,
@@ -20,14 +18,9 @@
     height: 5px;
 }
 
-.transaksi-page *::-webkit-scrollbar-track,
-.transaksi-form-page *::-webkit-scrollbar-track {
-    background: transparent;
-}
-
 .transaksi-page *::-webkit-scrollbar-thumb,
 .transaksi-form-page *::-webkit-scrollbar-thumb {
-    background: rgba(77, 160, 219, 0.45);
+    background: rgba(77, 160, 219, .45);
     border-radius: 20px;
 }
 
@@ -35,13 +28,14 @@
 .transaksi-card {
     width: 100%;
     padding: 26px 28px 20px;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #84c4ee;
     border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(51, 79, 99, 0.07);
+    box-shadow: 0 4px 15px rgba(51, 79, 99, .07);
 }
 
-.transaksi-title h2 {
+.transaksi-title h2,
+.transaksi-form-title h2 {
     margin: 0;
     color: #555b60;
     font-size: 25px;
@@ -70,7 +64,7 @@
     color: #d83d46;
 }
 
-/* TOP ACTION */
+/* TOP ACTIONS */
 .transaksi-top-actions {
     display: flex;
     align-items: center;
@@ -95,30 +89,19 @@
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.transaksi-top-btn:hover {
-    transform: translateY(-1px);
-}
-
-.transaksi-top-btn:active {
-    transform: translateY(0);
-}
-
-.transaksi-top-btn i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-}
+.transaksi-top-btn:hover { transform: translateY(-1px); }
+.transaksi-top-btn:active { transform: translateY(0); }
+.transaksi-top-btn i { font-size: 16px; }
 
 .transaksi-add-loan {
     background: #ffe0cf;
     color: #ff7a38;
 }
 
-/* CONTROL */
+/* TABLE CONTROLS */
 .transaksi-controls {
     width: 100%;
     display: flex;
@@ -143,10 +126,8 @@
     font-size: 14px;
 }
 
-/* TABLE DROPDOWN */
-.transaksi-dropdown {
-    position: relative;
-}
+/* DROPDOWN TABEL */
+.transaksi-dropdown { position: relative; }
 
 .transaksi-dropdown-button {
     min-width: 67px;
@@ -159,27 +140,25 @@
     border: 1px solid #82bce6;
     border-radius: 6px;
     outline: none;
-    background: #ffffff;
+    background: #fff;
     color: #348fd0;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.transaksi-status-button {
-    min-width: 110px;
-}
+.transaksi-status-button { min-width: 110px; }
 
 .transaksi-dropdown.open .transaksi-dropdown-button {
     border-color: #41a4e8;
-    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, .10);
 }
 
 .transaksi-dropdown-button i {
     color: #348fd0;
     font-size: 11px;
-    transition: transform 0.2s ease;
+    transition: transform .2s ease;
 }
 
 .transaksi-dropdown.open .transaksi-dropdown-button i {
@@ -196,8 +175,8 @@
     padding: 4px;
     border: 1px solid #82bce6;
     border-radius: 6px;
-    background: #ffffff;
-    box-shadow: 0 5px 12px rgba(46, 78, 102, 0.12);
+    background: #fff;
+    box-shadow: 0 5px 12px rgba(46, 78, 102, .12);
 }
 
 .transaksi-dropdown.open .transaksi-dropdown-menu {
@@ -219,7 +198,7 @@
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
-    transition: 0.15s ease;
+    transition: .15s ease;
 }
 
 .transaksi-dropdown-menu button:hover {
@@ -255,23 +234,21 @@
     border: 1px solid #82bce6;
     border-radius: 6px;
     outline: none;
-    background: #ffffff;
-    color: #333333;
+    background: #fff;
+    color: #333;
     font-family: inherit;
     font-size: 13px;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.transaksi-search input::placeholder {
-    color: #5eb0e9;
-}
+.transaksi-search input::placeholder { color: #5eb0e9; }
 
 .transaksi-search input:focus {
     border-color: #41a4e8;
-    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, .1);
 }
 
-/* TABLE */
+/* TABEL PEMINJAMAN */
 .transaksi-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -309,34 +286,21 @@
 .transaksi-table tbody td {
     height: 68px;
     padding: 9px 14px;
-    background: #ffffff;
+    background: #fff;
     color: #202326;
     font-size: 14px;
     font-weight: 500;
     text-align: center;
     vertical-align: middle;
-    transition: background 0.15s ease;
+    transition: background .15s ease;
 }
 
-.transaksi-table tbody tr:nth-child(odd) td {
-    background: #f0f9ff;
-}
+.transaksi-table tbody tr:nth-child(odd) td { background: #f0f9ff; }
+.transaksi-table tbody tr:last-child td { border-bottom: 0; }
 
-.transaksi-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-.col-no {
-    width: 65px;
-}
-
-.col-status {
-    width: 115px;
-}
-
-.col-action {
-    width: 120px;
-}
+.col-no { width: 65px; }
+.col-status { width: 115px; }
+.col-action { width: 80px; }
 
 .transaksi-member-name,
 .transaksi-book-name {
@@ -370,7 +334,7 @@
     color: #26ad70;
 }
 
-/* ACTION TABLE */
+/* ACTION */
 .transaksi-actions {
     display: flex;
     align-items: center;
@@ -389,33 +353,23 @@
     border-radius: 8px;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.transaksi-action-btn:hover {
-    transform: translateY(-1px);
-}
-
-.transaksi-action-btn:active {
-    transform: translateY(0);
-}
+.transaksi-action-btn:hover { transform: translateY(-1px); }
+.transaksi-action-btn:active { transform: translateY(0); }
 
 .transaksi-action-btn.detail {
     background: #cff7e8;
     color: #27ab70;
 }
 
-.transaksi-action-btn.edit {
-    background: #ffe0cf;
-    color: #ff7937;
-}
-
 .transaksi-action-btn i {
     font-size: 20px;
-    -webkit-text-stroke: 0.35px currentColor;
+    -webkit-text-stroke: .35px currentColor;
 }
 
-/* EMPTY */
+/* EMPTY STATE */
 .transaksi-empty {
     min-height: 140px;
     display: flex;
@@ -426,23 +380,12 @@
     color: #8b949b;
 }
 
-.transaksi-empty i {
-    font-size: 28px;
-}
+.transaksi-empty i { font-size: 28px; }
+.transaksi-empty strong { font-size: 14px; }
+.transaksi-empty span { font-size: 12px; }
+.transaksi-search-empty { display: none; }
 
-.transaksi-empty strong {
-    font-size: 14px;
-}
-
-.transaksi-empty span {
-    font-size: 12px;
-}
-
-.transaksi-search-empty {
-    display: none;
-}
-
-/* FOOTER */
+/* FOOTER TABEL */
 .transaksi-footer {
     width: 100%;
     display: flex;
@@ -457,7 +400,6 @@
     font-size: 13px;
 }
 
-/* PAGINATION */
 .transaksi-pagination {
     display: flex;
     align-items: center;
@@ -469,12 +411,12 @@
     padding: 0 10px;
     border: 1px solid #79bce9;
     border-right: 0;
-    background: #ffffff;
+    background: #fff;
     color: #258ad0;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
-    transition: 0.15s ease;
+    transition: .15s ease;
 }
 
 .transaksi-page-btn:first-child {
@@ -501,7 +443,7 @@
     cursor: default;
 }
 
-/* MODAL */
+/* MODAL DETAIL */
 .transaksi-modal {
     position: fixed;
     inset: 0;
@@ -512,17 +454,14 @@
     padding: 20px;
 }
 
-.transaksi-modal.open {
-    display: flex;
-}
+.transaksi-modal.open { display: flex; }
 
 .transaksi-modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(30, 45, 55, 0.28);
+    background: rgba(30, 45, 55, .28);
 }
 
-/* MODAL BOX */
 .transaksi-modal-box {
     position: relative;
     z-index: 1;
@@ -531,13 +470,12 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #55adf0;
     border-radius: 10px;
-    box-shadow: 0 12px 35px rgba(38, 73, 99, 0.16);
+    box-shadow: 0 12px 35px rgba(38, 73, 99, .16);
 }
 
-/* MODAL HEADER */
 .transaksi-modal-header {
     flex-shrink: 0;
     min-height: 64px;
@@ -545,7 +483,7 @@
     align-items: center;
     padding: 0 28px;
     border-bottom: 1px solid #85c6ef;
-    background: #ffffff;
+    background: #fff;
 }
 
 .transaksi-modal-header h3 {
@@ -556,12 +494,8 @@
     line-height: 1.2;
 }
 
-/* HILANGKAN TOMBOL X */
-.transaksi-modal-x {
-    display: none !important;
-}
+.transaksi-modal-x { display: none !important; }
 
-/* BAGIAN YANG BOLEH SCROLL */
 .transaksi-modal-content {
     min-height: 0;
     display: grid;
@@ -570,28 +504,10 @@
     padding: 22px 28px;
     overflow-y: auto;
     overscroll-behavior: contain;
-}
-
-/* SCROLLBAR ISI MODAL */
-.transaksi-modal-content {
     scrollbar-width: thin;
-    scrollbar-color: rgba(77, 160, 219, 0.45) transparent;
+    scrollbar-color: rgba(77, 160, 219, .45) transparent;
 }
 
-.transaksi-modal-content::-webkit-scrollbar {
-    width: 5px;
-}
-
-.transaksi-modal-content::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.transaksi-modal-content::-webkit-scrollbar-thumb {
-    background: rgba(77, 160, 219, 0.45);
-    border-radius: 20px;
-}
-
-/* DETAIL KIRI */
 .transaksi-detail-left {
     min-width: 0;
     display: flex;
@@ -599,14 +515,14 @@
     gap: 14px;
 }
 
-/* CARD BUKU & MEMBER */
+/* DETAIL BUKU DAN MEMBER */
 .transaksi-book-detail,
 .transaksi-member-detail {
     padding: 14px;
     border: 1px solid #84c4ee;
     border-radius: 8px;
     background: #f5fbff;
-    box-shadow: 0 1px 4px rgba(49, 151, 219, 0.08);
+    box-shadow: 0 1px 4px rgba(49, 151, 219, .08);
 }
 
 .transaksi-book-detail h4,
@@ -618,7 +534,6 @@
     line-height: 1.3;
 }
 
-/* COVER BUKU */
 .transaksi-book-detail img {
     width: 110px;
     height: 145px;
@@ -628,7 +543,6 @@
     border-radius: 4px;
 }
 
-/* JUDUL BUKU */
 .transaksi-book-detail > strong {
     display: block;
     margin-bottom: 10px;
@@ -639,7 +553,6 @@
     text-align: center;
 }
 
-/* INFO BUKU */
 .transaksi-book-info {
     display: grid;
     grid-template-columns: 62px 8px minmax(0, 1fr);
@@ -650,7 +563,6 @@
     line-height: 1.4;
 }
 
-/* MEMBER */
 .transaksi-member-row {
     display: flex;
     align-items: center;
@@ -670,44 +582,28 @@
     color: #318fd7;
 }
 
-.transaksi-member-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.transaksi-member-avatar i {
-    font-size: 27px;
-}
+.transaksi-member-avatar i { font-size: 27px; }
 
 .transaksi-member-row strong {
     color: #202326;
     font-size: 14px;
     font-weight: 700;
-    line-height: 1.35;
 }
 
 .transaksi-member-row p {
     margin: 4px 0 0;
     color: #687c89;
     font-size: 13px;
-    line-height: 1.35;
 }
 
-/* GARIS PEMBATAS */
 .transaksi-detail-divider {
     width: 1px;
     align-self: stretch;
     background: #85c6ef;
 }
 
-/* DETAIL KANAN */
-.transaksi-detail-right {
-    min-width: 0;
-}
+.transaksi-detail-right { min-width: 0; }
 
-/* BARIS DETAIL */
 .transaksi-detail-row {
     min-height: 56px;
     display: grid;
@@ -725,18 +621,8 @@
     font-size: 20px;
 }
 
-.transaksi-detail-row span,
-.transaksi-detail-row strong {
-    min-width: 0;
-}
+.transaksi-detail-row span { min-width: 0; }
 
-.transaksi-detail-row strong {
-    color: #555e64;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-/* STATUS */
 .transaksi-detail-status {
     width: 210px;
     margin-top: 20px;
@@ -761,7 +647,6 @@
     font-size: 19px;
 }
 
-/* BADGE STATUS DI DALAM MODAL */
 .transaksi-detail-status .transaksi-badge {
     min-width: 85px;
     padding: 6px 11px;
@@ -777,10 +662,9 @@
     justify-content: flex-end;
     padding: 12px 28px 16px;
     border-top: 1px solid #d4eaf8;
-    background: #ffffff;
+    background: #fff;
 }
 
-/* TOMBOL TUTUP */
 .transaksi-close-btn {
     min-width: 92px;
     height: 40px;
@@ -796,14 +680,7 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transform: translateY(0);
-    box-shadow: 0 1px 3px rgba(49, 143, 205, 0.05);
-    transition:
-        transform 0.28s ease,
-        box-shadow 0.28s ease,
-        background-color 0.28s ease,
-        border-color 0.28s ease,
-        color 0.28s ease;
+    transition: transform .28s ease, box-shadow .28s ease, background-color .28s ease, border-color .28s ease;
 }
 
 .transaksi-close-btn:hover {
@@ -811,23 +688,46 @@
     border-color: #4fa7e5;
     background: #e2f4ff;
     color: #258fdd;
-    box-shadow: 0 5px 12px rgba(58, 159, 231, 0.13);
+    box-shadow: 0 5px 12px rgba(58, 159, 231, .13);
 }
 
-.transaksi-close-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 3px rgba(49, 143, 205, 0.05);
-    transition-duration: 0.1s;
+/* NAVIGASI BUKU PAKET */
+#transaksiDetailModal .transaksi-book-navigation {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
 }
 
-.transaksi-close-btn:focus-visible {
-    outline: none;
-    box-shadow:
-        0 0 0 3px rgba(58, 159, 231, 0.12),
-        0 4px 10px rgba(58, 159, 231, 0.10);
+#transaksiDetailModal .transaksi-book-navigation.visible {
+    display: flex;
 }
 
-/* FORM */
+#transaksiDetailModal .transaksi-book-navigation button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #82bce6;
+    border-radius: 6px;
+    background: #eef8ff;
+    color: #348fd0;
+    cursor: pointer;
+}
+
+#transaksiDetailModal [data-book-counter] {
+    font-size: 13px;
+    color: #348fd0;
+    font-weight: 600;
+}
+
+#transaksiDetailModal [data-book-quantity] {
+    margin-top: 8px;
+    color: #596269;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* FORM PEMINJAMAN */
 .transaksi-form-page {
     display: flex;
     justify-content: center;
@@ -838,21 +738,12 @@
     max-width: 950px;
     margin: auto;
     padding: 32px 40px 28px;
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #84c4ee;
     border-radius: 14px;
 }
 
-.transaksi-form-title {
-    margin-bottom: 35px;
-}
-
-.transaksi-form-title h2 {
-    margin: 0;
-    color: #555b60;
-    font-size: 25px;
-    font-weight: 700;
-}
+.transaksi-form-title { margin-bottom: 35px; }
 
 .transaksi-form-title p {
     margin: 8px 0 0;
@@ -861,9 +752,7 @@
     font-weight: 600;
 }
 
-.transaksi-form {
-    width: 100%;
-}
+.transaksi-form { width: 100%; }
 
 .transaksi-form-row {
     width: 100%;
@@ -880,6 +769,7 @@
     font-weight: 700;
 }
 
+/* INPUT FORM */
 .transaksi-input,
 .transaksi-readonly input {
     width: 100%;
@@ -889,20 +779,18 @@
     border-radius: 6px;
     outline: none;
     background: #f2f8fd;
-    color: #333333;
+    color: #333;
     font-family: inherit;
     font-size: 15px;
 }
 
 .transaksi-input:focus {
-    background: #ffffff;
+    background: #fff;
     border-color: #329ce9;
-    box-shadow: 0 0 0 3px rgba(50, 156, 233, 0.10);
+    box-shadow: 0 0 0 3px rgba(50, 156, 233, .1);
 }
 
-.transaksi-readonly {
-    position: relative;
-}
+.transaksi-readonly { position: relative; }
 
 .transaksi-readonly input {
     padding-right: 90px;
@@ -921,10 +809,11 @@
     font-weight: 600;
 }
 
-/* CUSTOM FORM DROPDOWN */
+/* DROPDOWN FORM */
 .transaksi-custom-select {
     position: relative;
     width: 100%;
+    min-width: 0;
 }
 
 .transaksi-custom-select-button {
@@ -939,18 +828,18 @@
     border-radius: 6px;
     outline: none;
     background: #f2f8fd;
-    color: #333333;
+    color: #333;
     font-family: inherit;
     font-size: 15px;
     text-align: left;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 .transaksi-custom-select.open .transaksi-custom-select-button {
-    background: #ffffff;
+    background: #fff;
     border-color: #329ce9;
-    box-shadow: 0 0 0 3px rgba(50, 156, 233, 0.10);
+    box-shadow: 0 0 0 3px rgba(50, 156, 233, .1);
 }
 
 .transaksi-custom-select-button span {
@@ -964,7 +853,7 @@
     flex-shrink: 0;
     color: #3d9ddd;
     font-size: 12px;
-    transition: transform 0.2s ease;
+    transition: transform .2s ease;
 }
 
 .transaksi-custom-select.open .transaksi-custom-select-button i {
@@ -977,45 +866,17 @@
     left: 0;
     z-index: 500;
     width: 100%;
-    max-height: 230px;
     display: none;
-    overflow-y: auto;
-    padding: 5px;
+    overflow: hidden;
+    padding: 9px;
     border: 1px solid #72b6e6;
-    border-radius: 7px;
-    background: #ffffff;
-    box-shadow: 0 8px 22px rgba(44, 89, 121, 0.14);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(44, 89, 121, .14);
 }
 
 .transaksi-custom-select.open .transaksi-custom-select-menu {
     display: block;
-}
-
-.transaksi-custom-select-option {
-    width: 100%;
-    min-height: 38px;
-    display: flex;
-    align-items: center;
-    padding: 8px 11px;
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: #3c596c;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-}
-
-.transaksi-custom-select-option:hover {
-    background: #edf7fd;
-}
-
-.transaksi-custom-select-option.active {
-    background: #dceeff;
-    color: #258ad0;
-    font-weight: 700;
 }
 
 .transaksi-hidden-select {
@@ -1026,92 +887,515 @@
     pointer-events: none;
 }
 
-/* RETURN DROPDOWN */
-.transaksi-return-menu .transaksi-custom-select-option {
-    min-height: 52px;
-    align-items: flex-start;
-    justify-content: center;
+/* TOOLBAR DROPDOWN */
+.transaksi-select-toolbar {
+    display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1edf5;
+    background: #fff;
 }
 
-.transaksi-option-main {
+/* SEARCH DROPDOWN */
+.transaksi-select-search {
+    position: relative;
     width: 100%;
-    color: inherit;
-    font-size: 14px;
+}
+
+.transaksi-select-search i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #348fd0;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.transaksi-select-search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 36px;
+    border: 1px solid #82bce6;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.transaksi-select-search input::placeholder {
+    color: #8ba9bd;
+}
+
+.transaksi-select-search input:focus {
+    border-color: #329ce9;
+    box-shadow: 0 0 0 2px rgba(50, 156, 233, .1);
+}
+
+/* FILTER ROLE */
+.transaksi-role-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.transaksi-role-filter button {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    background: #fff;
+    color: #348fd0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-role-filter button:hover {
+    background: #edf7fd;
+}
+
+.transaksi-role-filter button.active {
+    border-color: #69b5eb;
+    background: #dceeff;
+    color: #258ad0;
     font-weight: 700;
 }
 
-.transaksi-option-sub {
+/* FILTER KATEGORI */
+.transaksi-category-filter {
+    position: relative;
     width: 100%;
-    overflow: hidden;
-    color: #7a9aae;
-    font-size: 12px;
+}
+
+.transaksi-category-filter select {
+    width: 100%;
+    height: 35px;
+    padding: 0 34px 0 35px;
+    border: 1px solid #82bce6;
+    border-radius: 6px;
+    outline: none;
+    background: #f2f8fd;
+    color: #348fd0;
+    font-family: inherit;
+    font-size: 13px;
     font-weight: 500;
-    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+}
+
+.transaksi-category-filter > i:first-child {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #348fd0;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.transaksi-category-filter > i:last-child {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: #348fd0;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.transaksi-category-filter select:focus {
+    border-color: #329ce9;
+    box-shadow: 0 0 0 2px rgba(50, 156, 233, .1);
+}
+
+/* DAFTAR OPTION */
+.transaksi-select-options {
+    max-height: 250px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 5px;
+}
+
+.transaksi-custom-select-option {
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 9px;
+    border: 0;
+    border-bottom: 1px solid #edf2f5;
+    border-radius: 6px;
+    background: transparent;
+    color: #3c596c;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-custom-select-option:last-of-type {
+    border-bottom: 0;
+}
+
+.transaksi-custom-select-option:hover {
+    background: #edf7fd;
+}
+
+.transaksi-custom-select-option.active {
+    background: #dceeff;
+}
+
+.transaksi-custom-select-option[hidden] {
+    display: none !important;
+}
+
+/* ICON OPTION */
+.transaksi-option-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #edf7fe;
+    color: #348fd0;
+}
+
+.transaksi-option-icon.book {
+    border-radius: 7px;
+}
+
+.transaksi-option-icon i {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* INFORMASI OPTION */
+.transaksi-option-info {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transaksi-option-info strong {
+    color: #33383c;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-option-info small {
+    color: #7b8d99;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-option-role {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #e8f4ff;
+    color: #348fd0;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.transaksi-option-role.guru {
+    background: #e1f6eb;
+    color: #28a574;
+}
+
+.transaksi-option-stock {
+    flex-shrink: 0;
+    color: #26ad70;
+    font-size: 12px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
-.transaksi-custom-select-option.active .transaksi-option-sub {
-    color: #579bc8;
+/* HASIL PENCARIAN KOSONG */
+.transaksi-select-empty {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 15px;
+    color: #8b949b;
+    text-align: center;
+    font-size: 12px;
 }
 
-/* CUSTOM DATE FIELD */
-.transaksi-custom-date {
-    position: relative;
-    width: 100%;
+.transaksi-select-empty i {
+    color: #84b9df;
+    font-size: 23px;
 }
 
-.transaksi-custom-date-display {
-    width: 100%;
+.transaksi-select-empty[hidden] {
+    display: none !important;
+}
+
+/* PEMILIHAN BUKU */
+.transaksi-book-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.transaksi-add-book-btn {
     height: 44px;
-    padding: 0 52px 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 16px;
     border: 1px solid #55a8e7;
     border-radius: 6px;
-    outline: none;
-    background: #f2f8fd;
-    color: #333333;
+    background: #edf7fe;
+    color: #348fd0;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: .2s ease;
 }
 
-.transaksi-custom-date-display::placeholder {
-    color: #72a8ca;
+.transaksi-add-book-btn i { font-size: 16px; }
+
+.transaksi-add-book-btn:hover:not(:disabled) {
+    background: #dceeff;
+    transform: translateY(-1px);
 }
 
-.transaksi-custom-date.active .transaksi-custom-date-display {
-    background: #ffffff;
-    border-color: #329ce9;
-    box-shadow: 0 0 0 3px rgba(50, 156, 233, 0.10);
+.transaksi-add-book-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
-.transaksi-custom-date-button {
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 44px;
-    height: 42px;
+/* DAFTAR BUKU */
+.transaksi-book-list-row { align-items: start; }
+
+.transaksi-book-list-row > label { padding-top: 12px; }
+
+.transaksi-selected-books { min-width: 0; }
+
+.transaksi-selected-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #84c4ee;
+    border-radius: 8px;
+}
+
+.transaksi-selected-table {
+    width: 100%;
+    min-width: 450px;
+    border-collapse: collapse;
+}
+
+.transaksi-selected-table thead th {
+    padding: 12px 9px;
+    background: #bfe3fa;
+    color: #33383c;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.transaksi-selected-table tbody td {
+    padding: 12px 9px;
+    border-bottom: 1px solid #c5e3f6;
+    color: #33383c;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.transaksi-selected-table th:not(:last-child),
+.transaksi-selected-table td:not(:last-child) {
+    border-right: 1px solid #c5e3f6;
+}
+
+.transaksi-selected-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transaksi-selected-table tbody tr:nth-child(odd) {
+    background: #f5fbff;
+}
+
+.transaksi-selected-table th:first-child { width: 42px; }
+.transaksi-selected-table th:nth-child(3) { width: 55px; }
+.transaksi-selected-table th:nth-child(4) { width: 125px; }
+.transaksi-selected-table th:last-child { width: 58px; }
+
+.transaksi-selected-book-info {
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
+.transaksi-selected-book-info strong {
+    color: #33383c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-selected-book-info small {
+    color: #348fd0;
+    font-size: 11px;
+}
+
+/* INPUT JUMLAH */
+.transaksi-selected-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.transaksi-selected-quantity button {
+    width: 28px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    background: #edf7fe;
+    color: #348fd0;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-selected-quantity button:hover:not(:disabled) {
+    background: #dceeff;
+}
+
+.transaksi-selected-quantity button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.transaksi-selected-quantity input {
+    width: 38px;
+    height: 30px;
+    padding: 0 3px;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+    color: #33383c;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.transaksi-selected-quantity input::-webkit-inner-spin-button,
+.transaksi-selected-quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.transaksi-selected-quantity input:focus {
+    border-color: #349ee8;
+    box-shadow: 0 0 0 2px rgba(52, 158, 232, .1);
+}
+
+/* HAPUS BUKU */
+.transaksi-remove-book-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0;
-    border: 0;
-    border-left: 1px solid #9acced;
-    border-radius: 0 5px 5px 0;
-    background: #e7f3fb;
-    color: #329ce9;
-    font-size: 17px;
+    border: none;
+    border-radius: 6px;
+    background: #ffe5e7;
+    color: #e34b54;
+    font-size: 16px;
     cursor: pointer;
+    transition: .2s ease;
 }
 
-.transaksi-custom-date-button i {
+.transaksi-remove-book-btn:hover {
+    background: #ffd4d8;
+    transform: translateY(-1px);
+}
+
+/* DAFTAR BUKU KOSONG */
+.transaksi-selected-empty {
+    min-height: 120px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 6px;
+    padding: 15px;
+    color: #8b949b;
 }
 
-/* CUSTOM DATE FIELD */
+.transaksi-selected-empty i {
+    color: #84b9df;
+    font-size: 28px;
+}
+
+.transaksi-selected-empty strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.transaksi-selected-empty span { font-size: 12px; }
+
+/* TOTAL BUKU */
+.transaksi-selected-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 2px;
+    color: #348fd0;
+    font-size: 13px;
+}
+
+.transaksi-selected-footer strong { font-weight: 700; }
+
+/* VALIDASI BUKU */
+.transaksi-book-error {
+    margin: 4px 0 0;
+    color: #d83d46;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* INPUT TANGGAL */
 .transaksi-custom-date {
     position: relative;
     width: 100%;
@@ -1125,25 +1409,23 @@
     border-radius: 6px;
     outline: none;
     background: #f2f8fd;
-    color: #333333;
+    color: #333;
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
-.transaksi-custom-date-display::placeholder {
-    color: #72a8ca;
-}
+.transaksi-custom-date-display::placeholder { color: #72a8ca; }
 
 .transaksi-custom-date:hover .transaksi-custom-date-display {
     border-color: #5faee4;
 }
 
 .transaksi-custom-date.active .transaksi-custom-date-display {
-    background: #ffffff;
+    background: #fff;
     border-color: #41a4e8;
-    box-shadow: 0 0 0 3px rgba(65, 164, 232, 0.10);
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, .1);
 }
 
 .transaksi-custom-date-button {
@@ -1163,32 +1445,25 @@
     cursor: pointer;
 }
 
-.transaksi-custom-date-button i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #348fd0;
-    font-size: 16px;
-}
-
-/* CUSTOM CALENDAR */
+/* KALENDER */
 .transaksi-calendar {
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
     z-index: 1000;
     width: 280px;
+    max-width: 100%;
     display: none;
     padding: 12px;
     border: 1px solid #82bce6;
     border-radius: 10px;
-    background: #ffffff;
-    box-shadow: 0 8px 24px rgba(46, 78, 102, 0.15);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(46, 78, 102, .15);
 }
 
 .transaksi-custom-date.active .transaksi-calendar {
     display: block;
-    animation: transaksiCalendarOpen 0.18s ease;
+    animation: transaksiCalendarOpen .18s ease;
 }
 
 .transaksi-calendar-header {
@@ -1217,16 +1492,11 @@
     border-radius: 6px;
     background: transparent;
     color: #348fd0;
-    font-family: inherit;
-    font-size: 13px;
     cursor: pointer;
-    transition: 0.15s ease;
+    transition: .15s ease;
 }
 
-.transaksi-calendar-nav:hover {
-    background: #edf7fd;
-    color: #348fd0;
-}
+.transaksi-calendar-nav:hover { background: #edf7fd; }
 
 .transaksi-calendar-weekdays,
 .transaksi-calendar-days {
@@ -1235,9 +1505,7 @@
     gap: 3px;
 }
 
-.transaksi-calendar-weekdays {
-    margin-bottom: 5px;
-}
+.transaksi-calendar-weekdays { margin-bottom: 5px; }
 
 .transaksi-calendar-weekdays span {
     height: 27px;
@@ -1262,9 +1530,8 @@
     color: #39454d;
     font-family: inherit;
     font-size: 12px;
-    font-weight: 400;
     cursor: pointer;
-    transition: 0.15s ease;
+    transition: .15s ease;
 }
 
 .transaksi-calendar-day:hover {
@@ -1273,20 +1540,15 @@
 }
 
 .transaksi-calendar-day.today {
-    border: 0;
     color: #258bd0;
     font-weight: 700;
 }
 
-.transaksi-calendar-day.selected {
-    background: #349ee8;
-    color: #ffffff;
-    font-weight: 700;
-}
-
+.transaksi-calendar-day.selected,
 .transaksi-calendar-day.selected:hover {
     background: #349ee8;
-    color: #ffffff;
+    color: #fff;
+    font-weight: 700;
 }
 
 .transaksi-calendar-empty {
@@ -1295,113 +1557,11 @@
 }
 
 @keyframes transaksiCalendarOpen {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* RETURN STATUS */
-.transaksi-return-status-row {
-    align-items: start;
-}
-
-.transaksi-return-status {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.return-option {
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 14px;
-    border: 1px solid #c9dce8;
-    border-radius: 8px;
-    background: #f8fbfd;
-    opacity: 0.55;
-}
-
-.return-status-icon {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #e7eef2;
-    color: #8ba0ad;
-    font-size: 19px;
-}
-
-.return-status-text {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.return-status-text strong {
-    color: #657782;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.return-status-text span {
-    color: #91a0a9;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.35;
-}
-
-.return-option.tepat.active {
-    background: #e9faf3;
-    border-color: #76d8ae;
-    opacity: 1;
-}
-
-.return-option.tepat.active .return-status-icon {
-    background: #c9f3e1;
-    color: #28ad72;
-}
-
-.return-option.tepat.active .return-status-text strong {
-    color: #269d69;
-}
-
-.return-option.tepat.active .return-status-text span {
-    color: #65a98b;
-}
-
-.return-option.terlambat.active {
-    background: #fff0f1;
-    border-color: #ef9ca2;
-    opacity: 1;
-}
-
-.return-option.terlambat.active .return-status-icon {
-    background: #ffd9dd;
-    color: #df4b55;
-}
-
-.return-option.terlambat.active .return-status-text strong {
-    color: #d84751;
-}
-
-.return-option.terlambat.active .return-status-text span {
-    color: #ba777c;
-}
-
-/* FORM ACTION */
+/* FORM ACTIONS */
 .transaksi-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -1423,11 +1583,16 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 .transaksi-form-btn.cancel {
-    background: #ffffff;
+    background: #fff;
+    color: #3da1ed;
+}
+
+.transaksi-form-btn.save {
+    background: #edf7fe;
     color: #3da1ed;
 }
 
@@ -1437,85 +1602,48 @@
     transform: translateY(-1px);
 }
 
-.transaksi-form-btn.save {
-    background: #edf7fe;
-    color: #3da1ed;
-}
-
-.transaksi-form-btn.save:hover {
+.transaksi-form-btn.save:hover:not(:disabled) {
     background: #dff1fd;
     color: #258fdd;
     transform: translateY(-1px);
 }
 
-.transaksi-form-btn.cancel:active,
-.transaksi-form-btn.save:active {
-    transform: translateY(0);
-}
-
 .transaksi-form-btn.save:disabled {
-    opacity: 0.65;
+    opacity: .65;
     cursor: default;
     transform: none;
 }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
-    .transaksi-form-card {
-        padding: 27px 28px;
-    }
-
-    /* DETAIL TRANSAKSI */
-    .transaksi-modal-box {
-        width: min(720px, 100%);
-    }
+    .transaksi-form-card { padding: 27px 28px; }
 }
 
 @media (max-width: 700px) {
-    .transaksi-card {
-        padding: 22px 18px;
-    }
+    .transaksi-card { padding: 22px 18px; }
 
     .transaksi-controls {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .transaksi-controls-left {
-        flex-wrap: wrap;
-    }
-
-    .transaksi-search {
-        width: 100%;
-    }
+    .transaksi-controls-left { flex-wrap: wrap; }
+    .transaksi-search { width: 100%; }
 
     .transaksi-footer {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    /* DETAIL TRANSAKSI */
-    .transaksi-modal {
-        padding: 16px;
-    }
+    .transaksi-modal { padding: 16px; }
 
     .transaksi-modal-box {
         width: 100%;
         max-height: calc(100vh - 32px);
     }
 
-    .transaksi-modal-header {
-        min-height: 64px;
-        padding: 0 24px;
-    }
-
-    .transaksi-modal-header h3 {
-        font-size: 21px;
-    }
-
-    .transaksi-modal-x {
-        display: none;
-    }
+    .transaksi-modal-header { padding: 0 24px; }
+    .transaksi-modal-header h3 { font-size: 21px; }
 
     .transaksi-modal-content {
         display: flex;
@@ -1530,121 +1658,32 @@
         gap: 14px;
     }
 
-    .transaksi-book-detail,
-    .transaksi-member-detail {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .transaksi-book-detail h4,
-    .transaksi-member-detail h4 {
-        margin-bottom: 12px;
-        font-size: 17px;
-    }
-
-    .transaksi-book-detail img {
-        width: 105px;
-        height: 140px;
-    }
-
-    .transaksi-book-detail > strong {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
-    .transaksi-book-info {
-        grid-template-columns: 65px 8px minmax(0, 1fr);
-        gap: 3px;
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    .transaksi-member-row {
-        gap: 12px;
-    }
-
-    .transaksi-member-avatar {
-        width: 48px;
-        height: 48px;
-    }
-
-    .transaksi-member-avatar i {
-        font-size: 27px;
-    }
-
-    .transaksi-member-row strong {
-        font-size: 14px;
-    }
-
-    .transaksi-member-row p {
-        margin-top: 4px;
-        font-size: 13px;
-    }
-
     .transaksi-detail-divider {
         width: 100%;
         height: 1px;
-        background: #85c6ef;
     }
 
-    .transaksi-detail-right {
-        width: 100%;
-    }
+    .transaksi-detail-right { width: 100%; }
 
     .transaksi-detail-row {
-        min-height: 55px;
         grid-template-columns: 27px 145px 10px minmax(0, 1fr);
-        gap: 6px;
-        font-size: 14px;
     }
 
-    .transaksi-detail-row i {
-        font-size: 19px;
-    }
+    .transaksi-detail-status { width: 100%; }
+    .transaksi-modal-footer { padding: 0 24px 22px; }
 
-    .transaksi-detail-status {
-        width: 100%;
-        margin-top: 18px;
-        padding: 13px 14px;
-    }
-
-    .transaksi-detail-status > div {
-        font-size: 14px;
-    }
-
-    .transaksi-detail-status i {
-        font-size: 18px;
-    }
-
-    .transaksi-modal-footer {
-        padding: 0 24px 22px;
-    }
-
-    .transaksi-close-btn {
-        min-width: 95px;
-        height: 40px;
-        font-size: 15px;
-    }
-
-    /* FORM */
     .transaksi-form-row {
         grid-template-columns: 1fr;
         gap: 7px;
     }
 
-    .transaksi-return-status {
-        grid-template-columns: 1fr;
-    }
+    .transaksi-book-list-row > label { padding-top: 0; }
+    .transaksi-add-book-btn { padding: 0 12px; }
 }
 
 @media (max-width: 500px) {
-    .transaksi-card {
-        padding: 20px 14px;
-    }
-
-    .transaksi-form-card {
-        padding: 23px 17px;
-    }
+    .transaksi-card { padding: 20px 14px; }
+    .transaksi-form-card { padding: 23px 17px; }
 
     .transaksi-title h2,
     .transaksi-form-title h2 {
@@ -1652,14 +1691,11 @@
     }
 
     .transaksi-top-actions {
-        display: flex;
         flex-direction: column;
         align-items: stretch;
     }
 
-    .transaksi-top-btn {
-        width: 100%;
-    }
+    .transaksi-top-btn { width: 100%; }
 
     .transaksi-controls-left {
         align-items: flex-start;
@@ -1676,30 +1712,10 @@
         min-width: 0;
     }
 
-    /* DETAIL TRANSAKSI */
-    .transaksi-modal {
-        padding: 10px;
-    }
-
-    .transaksi-modal-box {
-        width: 100%;
-        max-height: calc(100vh - 20px);
-        border-radius: 9px;
-    }
-
-    .transaksi-modal-header {
-        min-height: 60px;
-        padding: 0 18px;
-    }
-
-    .transaksi-modal-header h3 {
-        font-size: 19px;
-        line-height: 1.3;
-    }
-
-    .transaksi-modal-x {
-        display: none;
-    }
+    .transaksi-modal { padding: 10px; }
+    .transaksi-modal-box { max-height: calc(100vh - 20px); }
+    .transaksi-modal-header { padding: 0 18px; }
+    .transaksi-modal-header h3 { font-size: 19px; }
 
     .transaksi-modal-content {
         display: flex;
@@ -1711,152 +1727,75 @@
     .transaksi-detail-left {
         display: flex;
         flex-direction: column;
-        gap: 12px;
-    }
-
-    .transaksi-book-detail,
-    .transaksi-member-detail {
-        width: 100%;
-        padding: 14px;
-    }
-
-    .transaksi-book-detail h4,
-    .transaksi-member-detail h4 {
-        margin-bottom: 11px;
-        font-size: 16px;
-    }
-
-    .transaksi-book-detail img {
-        width: 100px;
-        height: 132px;
-        margin-bottom: 10px;
-    }
-
-    .transaksi-book-detail > strong {
-        margin-bottom: 10px;
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
-    .transaksi-book-info {
-        grid-template-columns: 65px 8px minmax(0, 1fr);
-        gap: 3px;
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    .transaksi-member-row {
-        gap: 12px;
-    }
-
-    .transaksi-member-avatar {
-        width: 48px;
-        height: 48px;
-    }
-
-    .transaksi-member-avatar i {
-        font-size: 27px;
-    }
-
-    .transaksi-member-row strong {
-        font-size: 14px;
-    }
-
-    .transaksi-member-row p {
-        margin-top: 4px;
-        font-size: 13px;
-    }
-
-    .transaksi-detail-divider {
-        width: 100%;
-        height: 1px;
-        background: #85c6ef;
-    }
-
-    .transaksi-detail-right {
-        width: 100%;
     }
 
     .transaksi-detail-row {
-        min-height: 54px;
         grid-template-columns: 25px 125px 8px minmax(0, 1fr);
-        gap: 5px;
         font-size: 13px;
-    }
-
-    .transaksi-detail-row i {
-        font-size: 18px;
-    }
-
-    .transaksi-detail-status {
-        width: 100%;
-        margin-top: 16px;
-        padding: 12px;
-    }
-
-    .transaksi-detail-status > div {
-        gap: 7px;
-        margin-bottom: 8px;
-        font-size: 13px;
-    }
-
-    .transaksi-detail-status i {
-        font-size: 17px;
     }
 
     .transaksi-modal-footer {
-        display: flex;
         justify-content: flex-start;
         padding: 0 18px 18px;
     }
+}
 
-    .transaksi-close-btn {
-        min-width: 90px;
-        height: 39px;
-        font-size: 14px;
+@media (max-width: 480px) {
+    .transaksi-book-picker {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .transaksi-add-book-btn {
+        width: 100%;
+        height: 38px;
+    }
+
+    .transaksi-custom-select-menu {
+        padding: 7px;
+    }
+
+    .transaksi-select-options {
+        max-height: 220px;
+    }
+
+    .transaksi-custom-select-option {
+        gap: 7px;
+        padding: 9px 6px;
+    }
+
+    .transaksi-option-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .transaksi-option-icon i {
+        font-size: 17px;
+    }
+
+    .transaksi-option-info strong {
+        font-size: 12px;
+    }
+
+    .transaksi-option-info small {
+        font-size: 10px;
+    }
+
+    .transaksi-option-role,
+    .transaksi-option-stock {
+        font-size: 10px;
     }
 }
 
 @media (max-width: 380px) {
-    /* DETAIL TRANSAKSI */
-    .transaksi-modal {
-        padding: 7px;
-    }
-
-    .transaksi-modal-box {
-        width: 100%;
-        max-height: calc(100vh - 14px);
-    }
-
-    .transaksi-modal-header {
-        min-height: 57px;
-        padding: 0 14px;
-    }
-
-    .transaksi-modal-header h3 {
-        font-size: 18px;
-    }
-
-    .transaksi-modal-x {
-        display: none;
-    }
-
-    .transaksi-modal-content {
-        padding: 15px 14px;
-    }
-
-    .transaksi-detail-left {
-        gap: 11px;
-    }
+    .transaksi-modal { padding: 7px; }
+    .transaksi-modal-box { max-height: calc(100vh - 14px); }
+    .transaksi-modal-header { padding: 0 14px; }
+    .transaksi-modal-header h3 { font-size: 18px; }
+    .transaksi-modal-content { padding: 15px 14px; }
 
     .transaksi-book-detail,
     .transaksi-member-detail {
         padding: 12px;
-    }
-
-    .transaksi-book-detail h4,
-    .transaksi-member-detail h4 {
-        font-size: 15px;
     }
 
     .transaksi-book-detail img {
@@ -1864,64 +1803,10 @@
         height: 127px;
     }
 
-    .transaksi-book-detail > strong {
-        font-size: 13px;
-    }
-
-    .transaksi-book-info {
-        grid-template-columns: 60px 7px minmax(0, 1fr);
-        gap: 3px;
-        font-size: 12px;
-    }
-
-    .transaksi-member-avatar {
-        width: 45px;
-        height: 45px;
-    }
-
-    .transaksi-member-avatar i {
-        font-size: 25px;
-    }
-
-    .transaksi-member-row strong {
-        font-size: 13px;
-    }
-
-    .transaksi-member-row p {
-        font-size: 12px;
-    }
-
     .transaksi-detail-row {
-        min-height: 52px;
         grid-template-columns: 23px 110px 7px minmax(0, 1fr);
-        gap: 4px;
         font-size: 12px;
     }
 
-    .transaksi-detail-row i {
-        font-size: 17px;
-    }
-
-    .transaksi-detail-status {
-        margin-top: 14px;
-        padding: 11px;
-    }
-
-    .transaksi-detail-status > div {
-        font-size: 12px;
-    }
-
-    .transaksi-detail-status i {
-        font-size: 16px;
-    }
-
-    .transaksi-modal-footer {
-        padding: 0 14px 15px;
-    }
-
-    .transaksi-close-btn {
-        min-width: 86px;
-        height: 38px;
-        font-size: 13px;
-    }
+    .transaksi-modal-footer { padding: 0 14px 15px; }
 }

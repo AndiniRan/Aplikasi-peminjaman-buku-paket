@@ -6,19 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('transaksi', function (Blueprint $table) {
-            $table->id('transaksi_id');
-            $table->foreignId('user_id') ->constrained('users') ->cascadeOnUpdate() ->cascadeOnDelete();
-            $table->foreignId('buku_id') ->constrained('buku') ->cascadeOnUpdate() ->restrictOnDelete();
-            $table->unsignedBigInteger('pengajuan_id')->nullable();
+        Schema::create('peminjaman', function (Blueprint $table) {
+            $table->id('peminjaman_id');
+
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+
+            // NULL untuk peminjaman manual Admin
+            $table->unsignedBigInteger('pengajuan_id')
+                ->nullable();
+
             $table->dateTime('tanggal_pinjam');
             $table->dateTime('tanggal_jatuh_tempo');
-            $table->dateTime('tanggal_kembali')->nullable();
+
             $table->enum('status', [
                 'dipinjam',
                 'dikembalikan',
@@ -32,14 +36,13 @@ return new class extends Migration
                 ->on('pengajuan_peminjaman')
                 ->nullOnDelete()
                 ->cascadeOnUpdate();
+
+            $table->unique('pengajuan_id');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('transaksi');
+        Schema::dropIfExists('peminjaman');
     }
 };

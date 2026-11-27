@@ -1,0 +1,1203 @@
+* {
+    box-sizing: border-box;
+}
+
+.transaksi-form-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    font-family: "Figtree", sans-serif;
+}
+
+/* SCROLLBAR */
+.transaksi-form-page * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+}
+
+.transaksi-form-page *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.transaksi-form-page *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.transaksi-form-page *::-webkit-scrollbar-thumb {
+    background: #afd4ef;
+    border-radius: 20px;
+}
+
+.transaksi-form-page *::-webkit-scrollbar-thumb:hover {
+    background: #79b8e4;
+}
+
+.transaksi-form-page *::-webkit-scrollbar-thumb:active {
+    background: #348fd0;
+}
+
+.transaksi-form-page *::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* CARD FORM */
+.transaksi-form-card {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 32px 40px 28px;
+    background: #fff;
+    border: 1px solid #84c4ee;
+    border-radius: 14px;
+}
+
+.transaksi-form-title {
+    margin-bottom: 35px;
+}
+
+.transaksi-form-title h2 {
+    margin: 0;
+    color: #555b60;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.transaksi-form-title p {
+    margin: 8px 0 0;
+    color: #838383;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ALERT */
+.transaksi-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.transaksi-alert-success {
+    background: #dff5e8;
+    color: #258e62;
+}
+
+.transaksi-alert-error {
+    background: #ffe5e7;
+    color: #d83d46;
+}
+
+/* FORM */
+.transaksi-form {
+    width: 100%;
+}
+
+.transaksi-form-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+.transaksi-form-row > label {
+    color: #3fa3ef;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.transaksi-input,
+.transaksi-readonly input {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid #55a8e7;
+    border-radius: 6px;
+    outline: none;
+    background: #f2f8fd;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.transaksi-input:focus {
+    background: #fff;
+    border-color: #329ce9;
+    box-shadow: 0 0 0 3px rgba(50, 156, 233, .1);
+}
+
+.transaksi-readonly {
+    position: relative;
+}
+
+.transaksi-readonly input {
+    padding-right: 90px;
+    background: #e7f3fb;
+    color: #4b8dbd;
+    cursor: default;
+}
+
+.transaksi-readonly span {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    color: #4b9edb;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* CUSTOM DROPDOWN */
+.transaksi-custom-select {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.transaksi-custom-select-button {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 16px 0 18px;
+    border: 1px solid #55a8e7;
+    border-radius: 6px;
+    outline: none;
+    background: #f2f8fd;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.transaksi-custom-select.open .transaksi-custom-select-button {
+    background: #fff;
+    border-color: #329ce9;
+    box-shadow: 0 0 0 3px rgba(50, 156, 233, .1);
+}
+
+.transaksi-custom-select-button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transaksi-custom-select-button i {
+    flex-shrink: 0;
+    color: #3d9ddd;
+    font-size: 12px;
+    transition: transform .2s ease;
+}
+
+.transaksi-custom-select.open .transaksi-custom-select-button i {
+    transform: rotate(180deg);
+}
+
+.transaksi-custom-select-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 500;
+    width: 100%;
+    display: none;
+    overflow: hidden;
+    padding: 9px;
+    border: 1px solid #72b6e6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(44, 89, 121, .14);
+}
+
+.transaksi-custom-select.open .transaksi-custom-select-menu {
+    display: block;
+}
+
+.transaksi-hidden-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OPTION TRANSAKSI */
+.transaksi-select-options {
+    max-height: 250px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 5px;
+}
+
+.transaksi-custom-select-option {
+    width: 100%;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 9px;
+    border: 0;
+    border-bottom: 1px solid #edf2f5;
+    border-radius: 6px;
+    background: transparent;
+    color: #3c596c;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-custom-select-option:last-of-type {
+    border-bottom: 0;
+}
+
+.transaksi-custom-select-option:hover {
+    background: #edf7fd;
+}
+
+.transaksi-custom-select-option.active,
+.transaksi-custom-select-option.active:hover {
+    background: #dceeff;
+}
+
+.transaksi-custom-select-option[hidden] {
+    display: none !important;
+}
+
+.transaksi-option-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #edf7fe;
+    color: #348fd0;
+}
+
+.transaksi-option-icon i {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.transaksi-option-info {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transaksi-option-main {
+    color: #33383c;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-option-sub {
+    color: #7b8d99;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-option-book {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    color: #348fd0;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-option-book i {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.transaksi-option-role {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #e8f4ff;
+    color: #348fd0;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.transaksi-option-role.guru {
+    background: #e1f6eb;
+    color: #28a574;
+}
+
+/* SEARCH TRANSAKSI AKTIF */
+.transaksi-select-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e1edf5;
+    background: #fff;
+}
+
+.transaksi-return-search-box {
+    position: relative;
+    width: 100%;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #82bce6;
+    border-radius: 6px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.transaksi-return-search-box:focus-within {
+    border-color: #329ce9;
+    box-shadow: 0 0 0 2px rgba(50, 156, 233, .1);
+}
+
+.transaksi-return-search-box i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #348fd0;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.transaksi-return-search-input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px 0 36px;
+    border: 0;
+    border-radius: 6px;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.transaksi-return-search-input:focus {
+    outline: none;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.transaksi-return-search-input::placeholder {
+    color: #8ba9bd;
+    opacity: 1;
+}
+
+/* FILTER ROLE */
+.transaksi-role-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.transaksi-role-filter button {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    background: #fff;
+    color: #348fd0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-role-filter button:hover {
+    background: #edf7fd;
+}
+
+.transaksi-role-filter button.active,
+.transaksi-role-filter button.active:hover {
+    border-color: #69b5eb;
+    background: #dceeff;
+    color: #258ad0;
+    font-weight: 700;
+}
+
+.transaksi-return-search-empty,
+.transaksi-return-empty-option {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 15px;
+    color: #8b949b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.transaksi-return-search-empty i,
+.transaksi-return-empty-option i {
+    color: #84b9df;
+    font-size: 23px;
+}
+
+.transaksi-return-search-empty[hidden],
+.transaksi-return-empty-option[hidden] {
+    display: none !important;
+}
+
+/* KALENDER */
+.transaksi-custom-date {
+    position: relative;
+    width: 100%;
+}
+
+.transaksi-custom-date-display {
+    width: 100%;
+    height: 44px;
+    padding: 0 52px 0 18px;
+    border: 1px solid #55a8e7;
+    border-radius: 6px;
+    outline: none;
+    background: #f2f8fd;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.transaksi-custom-date-display::placeholder {
+    color: #72a8ca;
+}
+
+.transaksi-custom-date:hover .transaksi-custom-date-display {
+    border-color: #5faee4;
+}
+
+.transaksi-custom-date.active .transaksi-custom-date-display {
+    background: #fff;
+    border-color: #41a4e8;
+    box-shadow: 0 0 0 3px rgba(65, 164, 232, .1);
+}
+
+.transaksi-custom-date-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #348fd0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.transaksi-custom-date-button i {
+    color: #348fd0;
+}
+
+.transaksi-calendar {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 1000;
+    width: 280px;
+    max-width: 100%;
+    display: none;
+    padding: 12px;
+    border: 1px solid #82bce6;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(46, 78, 102, .15);
+}
+
+.transaksi-custom-date.active .transaksi-calendar {
+    display: block;
+    animation: transaksiCalendarOpen .18s ease;
+}
+
+.transaksi-calendar-header {
+    display: grid;
+    grid-template-columns: 32px 1fr 32px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.transaksi-calendar-title {
+    color: #296aa1;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.transaksi-calendar-nav {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #348fd0;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-calendar-nav:hover {
+    background: #edf7fd;
+}
+
+.transaksi-calendar-weekdays,
+.transaksi-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.transaksi-calendar-weekdays {
+    margin-bottom: 5px;
+}
+
+.transaksi-calendar-weekdays span {
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7b9db5;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.transaksi-calendar-day {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #39454d;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-calendar-day:hover {
+    background: #edf7fd;
+    color: #258bd0;
+}
+
+.transaksi-calendar-day.today {
+    color: #258bd0;
+    font-weight: 700;
+}
+
+.transaksi-calendar-day.selected,
+.transaksi-calendar-day.selected:hover {
+    background: #349ee8;
+    color: #fff;
+    font-weight: 700;
+}
+
+.transaksi-calendar-empty {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+@keyframes transaksiCalendarOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STATUS PENGEMBALIAN */
+.transaksi-return-status-row {
+    align-items: start;
+}
+
+.transaksi-return-status {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.return-option {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid #c9dce8;
+    border-radius: 8px;
+    background: #f8fbfd;
+    opacity: .55;
+}
+
+.return-status-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e7eef2;
+    color: #8ba0ad;
+    font-size: 19px;
+}
+
+.return-status-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.return-status-text strong {
+    color: #657782;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.return-status-text span {
+    color: #91a0a9;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.return-option.tepat.active {
+    background: #e9faf3;
+    border-color: #76d8ae;
+    opacity: 1;
+}
+
+.return-option.tepat.active .return-status-icon {
+    background: #c9f3e1;
+    color: #28ad72;
+}
+
+.return-option.tepat.active .return-status-text strong {
+    color: #269d69;
+}
+
+.return-option.tepat.active .return-status-text span {
+    color: #65a98b;
+}
+
+.return-option.terlambat.active {
+    background: #fff0f1;
+    border-color: #ef9ca2;
+    opacity: 1;
+}
+
+.return-option.terlambat.active .return-status-icon {
+    background: #ffd9dd;
+    color: #df4b55;
+}
+
+.return-option.terlambat.active .return-status-text strong {
+    color: #d84751;
+}
+
+.return-option.terlambat.active .return-status-text span {
+    color: #ba777c;
+}
+
+/* DAFTAR BUKU PAKET */
+.transaksi-form-page .transaksi-return-books-row {
+    align-items: start;
+}
+
+.transaksi-form-page .transaksi-return-books-row > label {
+    padding-top: 12px;
+}
+
+.transaksi-return-books-container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #84c4ee;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+}
+
+.transaksi-return-books-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #c5e3f6;
+    background: #f2f9ff;
+}
+
+.transaksi-return-books-heading strong {
+    display: block;
+    color: #348fd0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.transaksi-return-books-heading p {
+    margin: 5px 0 0;
+    color: #7a929f;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.transaksi-return-all-button {
+    min-height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #55a8e7;
+    border-radius: 6px;
+    background: #edf7fe;
+    color: #348fd0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.transaksi-return-all-button:hover:not(:disabled) {
+    background: #dceeff;
+    transform: translateY(-1px);
+}
+
+.transaksi-return-all-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.transaksi-return-all-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.transaksi-return-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.transaksi-return-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.transaksi-return-table th,
+.transaksi-return-table td {
+    border-bottom: 1px solid #c5e3f6;
+}
+
+.transaksi-return-table th:not(:last-child),
+.transaksi-return-table td:not(:last-child) {
+    border-right: 1px solid #c5e3f6;
+}
+
+.transaksi-return-table thead th {
+    height: 47px;
+    padding: 10px 7px;
+    background: #bfe3fa;
+    color: #33383c;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.transaksi-return-table thead th.return-col-no {
+    width: 42px;
+}
+
+.transaksi-return-table thead th.return-col-book {
+    width: auto;
+}
+
+.transaksi-return-table thead th:nth-child(3) {
+    width: 65px;
+}
+
+.transaksi-return-table thead th:nth-child(4) {
+    width: 78px;
+}
+
+.transaksi-return-table thead th:nth-child(5) {
+    width: 45px;
+}
+
+.transaksi-return-table thead th:last-child {
+    width: 125px;
+}
+
+.transaksi-return-table tbody td {
+    height: 62px;
+    padding: 10px 7px;
+    background: #fff;
+    color: #33383c;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.transaksi-return-table tbody tr:nth-child(odd) td {
+    background: #f5fbff;
+}
+
+.transaksi-return-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.transaksi-return-table .return-book-title {
+    text-align: left;
+    color: #33383c;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.transaksi-return-table .return-book-sisa {
+    color: #26ad70;
+    font-weight: 700;
+}
+
+/* INPUT JUMLAH */
+.transaksi-return-quantity {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.transaksi-return-quantity button {
+    width: 28px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    background: #edf7fe;
+    color: #348fd0;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.transaksi-return-quantity button:hover:not(:disabled) {
+    background: #dceeff;
+}
+
+.transaksi-return-quantity button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.transaksi-return-quantity input {
+    width: 38px;
+    height: 30px;
+    padding: 0 3px;
+    border: 1px solid #82bce6;
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+    color: #33383c;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.transaksi-return-quantity input::-webkit-inner-spin-button,
+.transaksi-return-quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.transaksi-return-quantity input:focus {
+    border-color: #349ee8;
+    box-shadow: 0 0 0 2px rgba(52, 158, 232, .1);
+}
+
+/* RINGKASAN */
+.transaksi-return-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 18px;
+    border-top: 1px solid #c5e3f6;
+    background: #f2f9ff;
+}
+
+.transaksi-return-summary span {
+    color: #348fd0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.transaksi-return-summary strong {
+    color: #348fd0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.transaksi-return-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0;
+    padding: 12px 18px;
+    border-top: 1px solid #d5eaf8;
+    background: #fff;
+    color: #6a9fc4;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.transaksi-return-help i {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+/* EMPTY STATE */
+.transaksi-return-empty {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #8b949b;
+    text-align: center;
+}
+
+.transaksi-return-empty i {
+    color: #84b9df;
+    font-size: 28px;
+}
+
+.transaksi-return-empty strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.transaksi-return-empty span {
+    font-size: 12px;
+}
+
+/* TOMBOL AKSI */
+.transaksi-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 45px;
+}
+
+.transaksi-form-btn {
+    min-width: 105px;
+    height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1px solid #5aa9e6;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.transaksi-form-btn.cancel {
+    background: #fff;
+    color: #3da1ed;
+}
+
+.transaksi-form-btn.save {
+    background: #edf7fe;
+    color: #3da1ed;
+}
+
+.transaksi-form-btn.cancel:hover {
+    background: #f3faff;
+    color: #258fdd;
+    transform: translateY(-1px);
+}
+
+.transaksi-form-btn.save:hover:not(:disabled) {
+    background: #dff1fd;
+    color: #258fdd;
+    transform: translateY(-1px);
+}
+
+.transaksi-form-btn.cancel:active,
+.transaksi-form-btn.save:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.transaksi-form-btn.save:disabled {
+    opacity: .65;
+    cursor: default;
+    transform: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .transaksi-form-card {
+        padding: 27px 28px;
+    }
+}
+
+@media (max-width: 750px) {
+    .transaksi-return-books-heading,
+    .transaksi-return-summary {
+        padding: 13px;
+    }
+
+    .transaksi-return-help {
+        padding: 12px 13px;
+    }
+
+    .transaksi-return-books-heading strong {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 700px) {
+    .transaksi-form-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .transaksi-form-page .transaksi-return-books-row > label {
+        padding-top: 0;
+    }
+
+    .transaksi-return-status {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .transaksi-return-all-button {
+        width: 100%;
+    }
+
+    .transaksi-return-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .transaksi-form-card {
+        padding: 23px 17px;
+    }
+
+    .transaksi-form-title h2 {
+        font-size: 21px;
+    }
+
+    .transaksi-form-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .transaksi-form-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .transaksi-custom-select-menu {
+        padding: 7px;
+    }
+
+    .transaksi-select-options {
+        max-height: 220px;
+    }
+
+    .transaksi-custom-select-option {
+        gap: 7px;
+        padding: 9px 6px;
+    }
+
+    .transaksi-option-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .transaksi-option-icon i {
+        font-size: 17px;
+    }
+
+    .transaksi-option-main {
+        font-size: 12px;
+    }
+
+    .transaksi-option-sub,
+    .transaksi-option-book,
+    .transaksi-option-role {
+        font-size: 10px;
+    }
+}

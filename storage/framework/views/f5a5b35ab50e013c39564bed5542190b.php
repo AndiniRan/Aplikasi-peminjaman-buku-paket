@@ -35,10 +35,18 @@
 
         <!-- DROPDOWN -->
         <div class="profile-dropdown" id="profileDropdown">
-            <a  href="<?php echo e(route('admin.profile.index')); ?>">
-                <i class="bi bi-person"></i>
-                <span>Profil</span>
-            </a>
+
+            <?php if(Auth::user()->role === 'admin'): ?>
+                <a href="<?php echo e(route('admin.profile.index')); ?>">
+                    <i class="bi bi-person"></i>
+                    <span>Profil</span>
+                </a>
+            <?php else: ?>
+                <a href="<?php echo e(route('member.profile.index')); ?>">
+                    <i class="bi bi-person"></i>
+                    <span>Profil</span>
+                </a>
+            <?php endif; ?>
 
             <form method="POST" action="<?php echo e(route('logout')); ?>">
                 <?php echo csrf_field(); ?>
@@ -50,4 +58,5 @@
             </form>
         </div>
     </div>
-</header><?php /**PATH C:\xampp\htdocs\Aplikasi_peminjaman_buku_paket(PKL)\resources\views/layouts/topbar.blade.php ENDPATH**/ ?>
+</header>
+<?php /**PATH C:\xampp\htdocs\Aplikasi_peminjaman_buku_paket(PKL)\resources\views/layouts/topbar.blade.php ENDPATH**/ ?>

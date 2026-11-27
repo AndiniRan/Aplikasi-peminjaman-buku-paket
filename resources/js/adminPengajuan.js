@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     const tableBody = document.getElementById('pengajuanTableBody');
     const searchInput = document.getElementById('pengajuanSearch');
     const infoText = document.getElementById('pengajuanInfo');
@@ -23,29 +22,20 @@ document.addEventListener('DOMContentLoaded', () => {
             menunggu: 'Menunggu',
             siap: 'Siap',
             disetujui: 'Disetujui',
-            ditolak: 'Ditolak'
+            ditolak: 'Ditolak',
+            dibatalkan: 'Dibatalkan'
         };
 
         return labels[value] || 'Semua';
     }
 
-    if (
-        statusDropdown &&
-        statusButton &&
-        statusInput &&
-        statusText
-    ) {
-        const statusOptions = statusDropdown.querySelectorAll(
-            '.pengajuan-filter-options button'
-        );
+    if (statusDropdown && statusButton && statusInput && statusText) {
+        const statusOptions = statusDropdown.querySelectorAll('.pengajuan-filter-options button');
 
         statusText.textContent = getStatusLabel(statusInput.value);
 
         statusOptions.forEach(option => {
-            option.classList.toggle(
-                'active',
-                option.dataset.value === statusInput.value
-            );
+            option.classList.toggle('active', option.dataset.value === statusInput.value);
 
             option.addEventListener('click', () => {
                 statusInput.value = option.dataset.value || '';
@@ -79,14 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
         entriesDropdown?.classList.remove('open');
     }
 
-    if (
-        entriesDropdown &&
-        entriesButton &&
-        entriesValue
-    ) {
-        const entryOptions = entriesDropdown.querySelectorAll(
-            '.entries-filter-options button'
-        );
+    if (entriesDropdown && entriesButton && entriesValue) {
+        const entryOptions = entriesDropdown.querySelectorAll('.entries-filter-options button');
 
         entriesButton.addEventListener('click', event => {
             event.stopPropagation();
@@ -107,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 option.classList.add('active');
-
                 currentPage = 1;
 
                 closeEntriesDropdown();
@@ -118,18 +101,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* DATE PICKER */
     const monthNames = [
-        'Januari',
-        'Februari',
-        'Maret',
-        'April',
-        'Mei',
-        'Juni',
-        'Juli',
-        'Agustus',
-        'September',
-        'Oktober',
-        'November',
-        'Desember'
+        'Januari', 'Februari', 'Maret', 'April',
+        'Mei', 'Juni', 'Juli', 'Agustus',
+        'September', 'Oktober', 'November', 'Desember'
     ];
 
     const datePickers = document.querySelectorAll('[data-date-picker]');
@@ -167,11 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return new Date();
         }
 
-        return new Date(
-            parts[0],
-            parts[1] - 1,
-            parts[2]
-        );
+        return new Date(parts[0], parts[1] - 1, parts[2]);
     }
 
     function dateToValue(year, month, day) {
@@ -191,15 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const prev = picker.querySelector('[data-calendar-prev]');
         const next = picker.querySelector('[data-calendar-next]');
 
-        if (
-            !input ||
-            !button ||
-            !text ||
-            !title ||
-            !grid ||
-            !prev ||
-            !next
-        ) {
+        if (!input || !button || !text || !title || !grid || !prev || !next) {
             return;
         }
 
@@ -220,7 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             for (let index = 0; index < firstDay; index++) {
                 const empty = document.createElement('span');
-
                 empty.className = 'pengajuan-calendar-empty';
 
                 grid.appendChild(empty);
@@ -230,7 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             for (let day = 1; day <= totalDays; day++) {
                 const value = dateToValue(year, month, day);
-
                 const dayButton = document.createElement('button');
 
                 dayButton.type = 'button';
@@ -258,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     text.textContent = formatDate(value);
 
                     picker.classList.remove('open');
-
                     renderCalendar();
                 });
 
@@ -275,7 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const willOpen = !picker.classList.contains('open');
 
             closeDatePickers(picker);
-
             picker.classList.toggle('open', willOpen);
 
             if (willOpen) {
@@ -287,11 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         prev.addEventListener('click', event => {
             event.stopPropagation();
 
-            viewDate = new Date(
-                viewDate.getFullYear(),
-                viewDate.getMonth() - 1,
-                1
-            );
+            viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
 
             renderCalendar();
         });
@@ -299,11 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         next.addEventListener('click', event => {
             event.stopPropagation();
 
-            viewDate = new Date(
-                viewDate.getFullYear(),
-                viewDate.getMonth() + 1,
-                1
-            );
+            viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
 
             renderCalendar();
         });
@@ -317,17 +267,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* CLOSE DROPDOWNS */
     document.addEventListener('click', event => {
-        if (
-            statusDropdown &&
-            !statusDropdown.contains(event.target)
-        ) {
+        if (statusDropdown && !statusDropdown.contains(event.target)) {
             closeStatusDropdown();
         }
 
-        if (
-            entriesDropdown &&
-            !entriesDropdown.contains(event.target)
-        ) {
+        if (entriesDropdown && !entriesDropdown.contains(event.target)) {
             closeEntriesDropdown();
         }
 
@@ -340,35 +284,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return [];
         }
 
-        return Array.from(
-            tableBody.querySelectorAll('.pengajuan-row')
-        );
+        return Array.from(tableBody.querySelectorAll('.pengajuan-row'));
     }
 
     function getFilteredRows() {
         const rows = getRows();
-        const keyword = searchInput?.value
-            .trim()
-            .toLowerCase() || '';
+        const keyword = searchInput?.value.trim().toLowerCase() || '';
 
         if (!keyword) {
             return rows;
         }
 
         return rows.filter(row => {
-            const text = (row.dataset.search || '')
-                .toLowerCase();
+            const text = (row.dataset.search || '').toLowerCase();
 
             return text.includes(keyword);
         });
     }
 
-    function createPageButton(
-        content,
-        page,
-        active = false,
-        disabled = false
-    ) {
+    function createPageButton(content, page, active = false, disabled = false) {
         const button = document.createElement('button');
 
         button.type = 'button';
@@ -381,10 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (content === 'prev' || content === 'next') {
             const icon = document.createElement('i');
-
-            icon.className = content === 'prev'
-                ? 'bi bi-chevron-left'
-                : 'bi bi-chevron-right';
+            icon.className = content === 'prev' ? 'bi bi-chevron-left' : 'bi bi-chevron-right';
 
             button.appendChild(icon);
         } else {
@@ -423,14 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        pagination.appendChild(
-            createPageButton(
-                'prev',
-                currentPage - 1,
-                false,
-                currentPage === 1
-            )
-        );
+        pagination.appendChild(createPageButton('prev', currentPage - 1, false, currentPage === 1));
 
         const pages = [];
 
@@ -470,31 +394,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         pages.forEach(page => {
-            if (
-                page === 'start-dots' ||
-                page === 'end-dots'
-            ) {
+            if (page === 'start-dots' || page === 'end-dots') {
                 pagination.appendChild(createDots());
                 return;
             }
 
-            pagination.appendChild(
-                createPageButton(
-                    String(page),
-                    page,
-                    page === currentPage
-                )
-            );
+            pagination.appendChild(createPageButton(String(page), page, page === currentPage));
         });
 
-        pagination.appendChild(
-            createPageButton(
-                'next',
-                currentPage + 1,
-                false,
-                currentPage === totalPages
-            )
-        );
+        pagination.appendChild(createPageButton('next', currentPage + 1, false, currentPage === totalPages));
     }
 
     function renderTable() {
@@ -506,12 +414,17 @@ document.addEventListener('DOMContentLoaded', () => {
             row.style.display = 'none';
         });
 
+        const emptyRow = document.getElementById('pengajuan-empty-row');
+
+        if (emptyRow) {
+            emptyRow.style.display = totalItems === 0 ? '' : 'none';
+        }
+
         if (totalItems === 0) {
             currentPage = 1;
 
             if (infoText) {
-                infoText.textContent =
-                    'Belum ada data pengajuan';
+                infoText.textContent = 'Belum ada data pengajuan';
             }
 
             if (pagination) {
@@ -521,9 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const totalPages = Math.ceil(
-            totalItems / entriesPerPage
-        );
+        const totalPages = Math.ceil(totalItems / entriesPerPage);
 
         if (currentPage > totalPages) {
             currentPage = totalPages;
@@ -533,34 +444,22 @@ document.addEventListener('DOMContentLoaded', () => {
             currentPage = 1;
         }
 
-        const startIndex =
-            (currentPage - 1) * entriesPerPage;
-
-        const endIndex = Math.min(
-            startIndex + entriesPerPage,
-            totalItems
-        );
-
-        const visibleRows = filteredRows.slice(
-            startIndex,
-            endIndex
-        );
+        const startIndex = (currentPage - 1) * entriesPerPage;
+        const endIndex = Math.min(startIndex + entriesPerPage, totalItems);
+        const visibleRows = filteredRows.slice(startIndex, endIndex);
 
         visibleRows.forEach((row, index) => {
             row.style.display = '';
 
-            const numberCell =
-                row.querySelector('.row-number');
+            const numberCell = row.querySelector('.row-number');
 
             if (numberCell) {
-                numberCell.textContent =
-                    startIndex + index + 1;
+                numberCell.textContent = startIndex + index + 1;
             }
         });
 
         if (infoText) {
-            infoText.textContent =
-                `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} entries`;
+            infoText.textContent = `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} entries`;
         }
 
         renderPagination(totalPages);
@@ -577,136 +476,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* MODAL */
     const modal = document.getElementById('pengajuanModal');
+    const closeModalButton = document.getElementById('closePengajuanModal');
+    const closeModalFooter = document.getElementById('closePengajuanModalFooter');
+    const modalOverlay = modal?.querySelector('.pengajuan-modal-overlay');
 
-    const closeModalButton =
-        document.getElementById('closePengajuanModal');
+    const detailId = document.getElementById('detailPengajuanId');
+    const detailCover = document.getElementById('detailCover');
+    const detailCoverPlaceholder = document.getElementById('detailCoverPlaceholder');
+    const detailJudul = document.getElementById('detailJudulBuku');
+    const detailPengarang = document.getElementById('detailPengarang');
+    const detailPenerbit = document.getElementById('detailPenerbit');
+    const detailKategori = document.getElementById('detailKategori');
 
-    const closeModalFooter =
-        document.getElementById(
-            'closePengajuanModalFooter'
-        );
+    const detailTanggalPengajuan = document.getElementById('detailTanggalPengajuan');
+    const detailTanggalDisiapkan = document.getElementById('detailTanggalDisiapkan');
+    const detailBatasPengambilan = document.getElementById('detailBatasPengambilan');
+    const detailTanggalDiambil = document.getElementById('detailTanggalDiambil');
 
-    const modalOverlay =
-        modal?.querySelector('.pengajuan-modal-overlay');
+    const detailNama = document.getElementById('detailNama');
+    const detailKelas = document.getElementById('detailKelas');
+    const detailStatus = document.getElementById('detailStatus');
+    const detailAlasanDitolak = document.getElementById('detailAlasanDitolak');
 
-    const detailId =
-        document.getElementById('detailPengajuanId');
+    /* MULTI-BUKU DAN DIBATALKAN */
+    const detailAlasanDibatalkan = document.getElementById('detailAlasanDibatalkan');
+    const detailJumlahBuku = document.getElementById('detailJumlahBuku');
 
-    const detailCover =
-        document.getElementById('detailCover');
+    const pengajuanBookNavigation = document.getElementById('pengajuanBookNavigation');
+    const pengajuanBookCounter = document.getElementById('pengajuanBookCounter');
+    const prevPengajuanBook = document.getElementById('prevPengajuanBook');
+    const nextPengajuanBook = document.getElementById('nextPengajuanBook');
 
-    const detailCoverPlaceholder =
-        document.getElementById(
-            'detailCoverPlaceholder'
-        );
+    let daftarBukuModal = [];
+    let indeksBukuModal = 0;
 
-    const detailJudul =
-        document.getElementById('detailJudulBuku');
+    const rowTanggalDisiapkan = document.getElementById('rowTanggalDisiapkan');
+    const rowBatasPengambilan = document.getElementById('rowBatasPengambilan');
+    const rowTanggalDiambil = document.getElementById('rowTanggalDiambil');
 
-    const detailPengarang =
-        document.getElementById('detailPengarang');
+    const sectionMenunggu = document.getElementById('sectionMenunggu');
+    const sectionSiap = document.getElementById('sectionSiap');
+    const sectionDisetujui = document.getElementById('sectionDisetujui');
+    const sectionDitolak = document.getElementById('sectionDitolak');
+    const sectionDibatalkan = document.getElementById('sectionDibatalkan');
 
-    const detailPenerbit =
-        document.getElementById('detailPenerbit');
+    const formSiap = document.getElementById('formSiap');
+    const formTolak = document.getElementById('formTolak');
+    const formDiambil = document.getElementById('formDiambil');
 
-    const detailKategori =
-        document.getElementById('detailKategori');
-
-    const detailTanggalPengajuan =
-        document.getElementById(
-            'detailTanggalPengajuan'
-        );
-
-    const detailTanggalDisiapkan =
-        document.getElementById(
-            'detailTanggalDisiapkan'
-        );
-
-    const detailBatasPengambilan =
-        document.getElementById(
-            'detailBatasPengambilan'
-        );
-
-    const detailTanggalDiambil =
-        document.getElementById(
-            'detailTanggalDiambil'
-        );
-
-    const detailNama =
-        document.getElementById('detailNama');
-
-    const detailKelas =
-        document.getElementById('detailKelas');
-
-    const detailStatus =
-        document.getElementById('detailStatus');
-
-    const detailAlasanDitolak =
-        document.getElementById(
-            'detailAlasanDitolak'
-        );
-
-    const rowTanggalDisiapkan =
-        document.getElementById(
-            'rowTanggalDisiapkan'
-        );
-
-    const rowBatasPengambilan =
-        document.getElementById(
-            'rowBatasPengambilan'
-        );
-
-    const rowTanggalDiambil =
-        document.getElementById(
-            'rowTanggalDiambil'
-        );
-
-    const sectionMenunggu =
-        document.getElementById('sectionMenunggu');
-
-    const sectionSiap =
-        document.getElementById('sectionSiap');
-
-    const sectionDisetujui =
-        document.getElementById(
-            'sectionDisetujui'
-        );
-
-    const sectionDitolak =
-        document.getElementById('sectionDitolak');
-
-    const formSiap =
-        document.getElementById('formSiap');
-
-    const formTolak =
-        document.getElementById('formTolak');
-
-    const formDiambil =
-        document.getElementById('formDiambil');
-
-    const rejectReason =
-        document.getElementById('rejectReason');
-
-    const rejectReasonInput =
-        document.getElementById(
-            'rejectReasonInput'
-        );
+    const rejectReason = document.getElementById('rejectReason');
+    const rejectReasonInput = document.getElementById('rejectReasonInput');
 
     function hideStatusSections() {
         [
             sectionMenunggu,
             sectionSiap,
             sectionDisetujui,
-            sectionDitolak
+            sectionDitolak,
+            sectionDibatalkan
         ].forEach(section => {
             section?.classList.remove('active');
         });
 
-        [
-            formSiap,
-            formTolak,
-            formDiambil
-        ].forEach(form => {
+        [formSiap, formTolak, formDiambil].forEach(form => {
             form?.classList.remove('active');
         });
     }
@@ -736,7 +568,8 @@ document.addEventListener('DOMContentLoaded', () => {
             menunggu: 'Menunggu',
             siap: 'Siap',
             disetujui: 'Disetujui',
-            ditolak: 'Ditolak'
+            ditolak: 'Ditolak',
+            dibatalkan: 'Dibatalkan'
         };
 
         if (!statuses[status]) {
@@ -749,10 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showCover(url) {
-        if (
-            !detailCover ||
-            !detailCoverPlaceholder
-        ) {
+        if (!detailCover || !detailCoverPlaceholder) {
             return;
         }
 
@@ -773,12 +603,63 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const text = typeof value === 'string'
-            ? value.trim()
-            : '';
+        const text = value == null ? '' : String(value).trim();
 
         element.textContent = text || '-';
     }
+
+    /* NAVIGASI BUKU MODAL */
+    function renderBukuModal() {
+        const total = daftarBukuModal.length;
+        const buku = daftarBukuModal[indeksBukuModal] || null;
+
+        setText(detailJudul, buku?.judul);
+        setText(detailPengarang, buku?.pengarang);
+        setText(detailPenerbit, buku?.penerbit);
+        setText(detailKategori, buku?.kategori);
+        setText(detailJumlahBuku, buku ? `Jumlah: ${buku.jumlah} eksemplar` : 'Jumlah: -');
+
+        showCover(buku?.cover || '');
+
+        const banyakBuku = total > 1;
+
+        pengajuanBookNavigation?.classList.toggle('single-book', !banyakBuku);
+
+        if (pengajuanBookCounter) {
+            pengajuanBookCounter.hidden = !banyakBuku;
+            pengajuanBookCounter.textContent = banyakBuku ? `${indeksBukuModal + 1} / ${total}` : '';
+        }
+
+        if (prevPengajuanBook) {
+            prevPengajuanBook.disabled = !banyakBuku;
+        }
+
+        if (nextPengajuanBook) {
+            nextPengajuanBook.disabled = !banyakBuku;
+        }
+    }
+
+    function geserBuku(arah) {
+        if (daftarBukuModal.length <= 1) {
+            return;
+        }
+
+        indeksBukuModal = (indeksBukuModal + arah + daftarBukuModal.length) % daftarBukuModal.length;
+
+        renderBukuModal();
+    }
+
+    prevPengajuanBook?.addEventListener('click', () => {
+        geserBuku(-1);
+    });
+
+    nextPengajuanBook?.addEventListener('click', () => {
+        geserBuku(1);
+    });
+
+    detailCover?.addEventListener('error', () => {
+        showCover('');
+    });
 
     function openModal(row) {
         if (!modal || !row) {
@@ -787,41 +668,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const status = row.dataset.status || '';
 
-        setText(
-            detailId,
-            `ID Pengajuan #${row.dataset.id}`
-        );
+        setText(detailId, `ID Pengajuan #${row.dataset.id}`);
 
-        setText(detailJudul, row.dataset.buku);
-        setText(detailPengarang, row.dataset.pengarang);
-        setText(detailPenerbit, row.dataset.penerbit);
-        setText(detailKategori, row.dataset.kategori);
+        try {
+            const parsed = JSON.parse(row.dataset.books || '[]');
+            daftarBukuModal = Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            daftarBukuModal = [];
+        }
 
-        setText(
-            detailTanggalPengajuan,
-            row.dataset.tanggalPengajuan
-        );
+        indeksBukuModal = 0;
+        renderBukuModal();
 
-        setText(
-            detailTanggalDisiapkan,
-            row.dataset.tanggalDisiapkan
-        );
-
-        setText(
-            detailBatasPengambilan,
-            row.dataset.batasPengambilan
-        );
-
-        setText(
-            detailTanggalDiambil,
-            row.dataset.tanggalDiambil
-        );
-
+        setText(detailTanggalPengajuan, row.dataset.tanggalPengajuan);
+        setText(detailTanggalDisiapkan, row.dataset.tanggalDisiapkan);
+        setText(detailBatasPengambilan, row.dataset.batasPengambilan);
+        setText(detailTanggalDiambil, row.dataset.tanggalDiambil);
         setText(detailNama, row.dataset.nama);
         setText(detailKelas, row.dataset.kelas);
 
         setDetailStatus(status);
-        showCover(row.dataset.cover);
 
         hideStatusSections();
         hideDateRows();
@@ -830,17 +696,21 @@ document.addEventListener('DOMContentLoaded', () => {
             rejectReason.value = '';
         }
 
+        if (rejectReasonInput) {
+            rejectReasonInput.value = '';
+        }
+
         if (status === 'menunggu') {
             sectionMenunggu?.classList.add('active');
             formSiap?.classList.add('active');
             formTolak?.classList.add('active');
 
             if (formSiap) {
-                formSiap.action = row.dataset.urlSiap;
+                formSiap.action = row.dataset.urlSiap || '';
             }
 
             if (formTolak) {
-                formTolak.action = row.dataset.urlTolak;
+                formTolak.action = row.dataset.urlTolak || '';
             }
         }
 
@@ -857,7 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (formDiambil) {
-                formDiambil.action = row.dataset.urlDiambil;
+                formDiambil.action = row.dataset.urlDiambil || '';
             }
         }
 
@@ -876,24 +746,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (status === 'ditolak') {
             sectionDitolak?.classList.add('active');
 
-            setText(
-                detailAlasanDitolak,
-                row.dataset.alasan
-            );
+            setText(detailAlasanDitolak, row.dataset.alasan);
 
-            if (
-                row.dataset.tanggalDisiapkan &&
-                rowTanggalDisiapkan
-            ) {
+            if (row.dataset.tanggalDisiapkan && rowTanggalDisiapkan) {
                 rowTanggalDisiapkan.style.display = 'grid';
             }
 
-            if (
-                row.dataset.batasPengambilan &&
-                rowBatasPengambilan
-            ) {
+            if (row.dataset.batasPengambilan && rowBatasPengambilan) {
                 rowBatasPengambilan.style.display = 'grid';
             }
+        }
+
+        if (status === 'dibatalkan') {
+            sectionDibatalkan?.classList.add('active');
+
+            setText(detailAlasanDibatalkan, 'Pengajuan ini dibatalkan oleh member.');
         }
 
         modal.classList.add('show');
@@ -913,50 +780,28 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = '';
     }
 
-    document
-        .querySelectorAll('.btn-detail-pengajuan')
-        .forEach(button => {
-            button.addEventListener('click', () => {
-                const row = button.closest('.pengajuan-row');
+    document.querySelectorAll('.btn-detail-pengajuan').forEach(button => {
+        button.addEventListener('click', () => {
+            const row = button.closest('.pengajuan-row');
 
-                openModal(row);
-            });
+            openModal(row);
         });
+    });
 
-    closeModalButton?.addEventListener(
-        'click',
-        closeModal
-    );
-
-    closeModalFooter?.addEventListener(
-        'click',
-        closeModal
-    );
-
-    modalOverlay?.addEventListener(
-        'click',
-        closeModal
-    );
+    closeModalButton?.addEventListener('click', closeModal);
+    closeModalFooter?.addEventListener('click', closeModal);
+    modalOverlay?.addEventListener('click', closeModal);
 
     document.addEventListener('keydown', event => {
-        if (
-            event.key === 'Escape' &&
-            modal?.classList.contains('show')
-        ) {
+        if (event.key === 'Escape' && modal?.classList.contains('show')) {
             closeModal();
         }
     });
 
     /* REJECT REASON */
-    if (
-        formTolak &&
-        rejectReason &&
-        rejectReasonInput
-    ) {
+    if (formTolak && rejectReason && rejectReasonInput) {
         formTolak.addEventListener('submit', () => {
-            rejectReasonInput.value =
-                rejectReason.value.trim();
+            rejectReasonInput.value = rejectReason.value.trim();
         });
     }
-
 });
